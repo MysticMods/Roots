@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "R": {
+      "tag": "roots:pillars/runed_obsidian/short"
+    }
+  },
+  "pattern": [
+    "R",
+    "R",
+    "R"
+  ],
+  "result": {
+    "count": 1,
+    "id": "roots:tall_runed_obsidian_pillar"
+  }
+}

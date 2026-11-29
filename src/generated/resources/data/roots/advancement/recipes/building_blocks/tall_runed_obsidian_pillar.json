@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_short_pillar": {
+      "conditions": {
+        "items": [
+          {
+            "items": "roots:short_runed_obsidian_pillar"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "roots:tall_runed_obsidian_pillar"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_short_pillar"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "roots:tall_runed_obsidian_pillar"
+    ]
+  }
+}

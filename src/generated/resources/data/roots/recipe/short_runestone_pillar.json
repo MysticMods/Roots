@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": {
+      "item": "roots:chiseled_runestone"
+    },
+    "R": {
+      "tag": "roots:pillars/runes/rune"
+    }
+  },
+  "pattern": [
+    "C",
+    "R",
+    "R"
+  ],
+  "result": {
+    "count": 1,
+    "id": "roots:short_runestone_pillar"
+  }
+}

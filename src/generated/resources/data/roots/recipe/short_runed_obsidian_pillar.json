@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "C": {
+      "item": "roots:chiseled_runed_obsidian"
+    },
+    "R": {
+      "tag": "roots:pillars/runes/runed"
+    }
+  },
+  "pattern": [
+    "C",
+    "R",
+    "R"
+  ],
+  "result": {
+    "count": 1,
+    "id": "roots:short_runed_obsidian_pillar"
+  }
+}

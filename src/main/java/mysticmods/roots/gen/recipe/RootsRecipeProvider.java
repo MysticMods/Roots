@@ -71,6 +71,44 @@ public final class RootsRecipeProvider extends RecipeProvider {
         .unlockedBy("has_wheat", has(Items.WHEAT))
         .save(c);
 
+    ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS,
+            ModBlocks.SHORT_RUNESTONE_PILLAR.get(), 1)
+        .pattern("C")
+        .pattern("R")
+        .pattern("R")
+        .define('C', ModBlocks.CHISELED_RUNESTONE.get())
+        .define('R', RootsTags.Items.RUNE_PILLARS)
+        .unlockedBy("has_chiseled_runestone", has(ModBlocks.CHISELED_RUNESTONE.get()))
+        .save(c);
+
+    ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS,
+            ModBlocks.TALL_RUNESTONE_PILLAR.get(), 1)
+        .pattern("R")
+        .pattern("R")
+        .pattern("R")
+        .define('R', RootsTags.Items.SHORT_RUNESTONE_PILLARS)
+        .unlockedBy("has_short_pillar", has(ModBlocks.SHORT_RUNESTONE_PILLAR.get()))
+        .save(c);
+
+    ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS,
+            ModBlocks.SHORT_RUNED_OBSIDIAN_PILLAR.get(), 1)
+        .pattern("C")
+        .pattern("R")
+        .pattern("R")
+        .define('C', ModBlocks.CHISELED_RUNED_OBSIDIAN.get())
+        .define('R', RootsTags.Items.RUNED_PILLARS)
+        .unlockedBy("has_chiseled_runed_obsidian", has(ModBlocks.CHISELED_RUNED_OBSIDIAN.get()))
+        .save(c);
+
+    ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS,
+            ModBlocks.TALL_RUNED_OBSIDIAN_PILLAR.get(), 1)
+        .pattern("R")
+        .pattern("R")
+        .pattern("R")
+        .define('R', RootsTags.Items.SHORT_RUNED_OBSIDIAN_PILLARS)
+        .unlockedBy("has_short_pillar", has(ModBlocks.SHORT_RUNED_OBSIDIAN_PILLAR.get()))
+        .save(c);
+
     ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNESTONE.get(), 3)
         .pattern("SSS")
         .pattern("SHS")
@@ -2520,18 +2558,18 @@ public final class RootsRecipeProvider extends RecipeProvider {
             ), c, RootsAPI.rl("grove/wildwood_quiver"));
 
     RecipeSaver.saver().unlockedBy("has_quartz", has(Tags.Items.GEMS_QUARTZ))
-            .save(GroveRecipe.Builder.create()
-                .build(BaseRecipeData.Builder.create()
-                    .result(ModItems.FURNACE_SPEED_AMPLIFIER.get(), 1)
-                    .requires(RootsTags.Items.RUNESTONE)
-                    .requires(RootsTags.Items.RUNESTONE)
-                    .requires(RootsTags.Items.RUNESTONE)
-                    .requires(Tags.Items.GEMS_QUARTZ)
-                    .requires(Items.FURNACE)
-                    .requires(Items.FURNACE)
-                    .requires(Items.FURNACE)
-                    .condition(conditionLookup.getOrThrow(ModConditions.ANY_GROVE_STONE_ACTIVE))
-                ), c, RootsAPI.rl("grove/furnace_amplifier"));
+        .save(GroveRecipe.Builder.create()
+            .build(BaseRecipeData.Builder.create()
+                .result(ModItems.FURNACE_SPEED_AMPLIFIER.get(), 1)
+                .requires(RootsTags.Items.RUNESTONE)
+                .requires(RootsTags.Items.RUNESTONE)
+                .requires(RootsTags.Items.RUNESTONE)
+                .requires(Tags.Items.GEMS_QUARTZ)
+                .requires(Items.FURNACE)
+                .requires(Items.FURNACE)
+                .requires(Items.FURNACE)
+                .condition(conditionLookup.getOrThrow(ModConditions.ANY_GROVE_STONE_ACTIVE))
+            ), c, RootsAPI.rl("grove/furnace_amplifier"));
 
     GENERATING_RECIPES.set(false);
   }
