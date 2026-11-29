@@ -11,6 +11,7 @@ import mezz.jei.api.ingredients.IIngredientType;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mysticmods.roots.api.condition.ConditionIngredient;
 import mysticmods.roots.api.recipe.output.ChanceOutput;
+import mysticmods.roots.init.ModAttachments;
 import mysticmods.roots.integration.jei.categories.defaulted.IPositioned;
 import mysticmods.roots.util.Pos;
 import mysticmods.roots.integration.jei.ingredient.condition.RootsConditionRenderer;
@@ -19,7 +20,9 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
@@ -35,10 +38,7 @@ public record CustomIngredient<I>(
     BiConsumer<List<I>, IRecipeSlotBuilder> multiBuilder) {
 
   public static final BiConsumer<List<ConditionIngredient>, IRecipeSlotBuilder> CONDITION_ITEM_STACK_BUILDER = (conditions, builder) -> {
-    List<ItemStack> items = new ArrayList<>();
-    for (int k = 0; k < conditions.size(); k++) {
-      items.add(conditions.get(k).getVisual().copyWithCount(k + 1));
-    }
+    List<ItemStack> items = conditions.stream().map(ConditionIngredient::visual).map(ItemStack::copy).toList();
     builder.addItemStacks(items)
         .setCustomRenderer(VanillaTypes.ITEM_STACK, new RootsConditionRenderer(conditions));
   };

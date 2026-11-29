@@ -3,6 +3,7 @@ package mysticmods.roots.init;
 import com.mojang.serialization.Codec;
 import mysticmods.roots.api.RootsAPI;
 import mysticmods.roots.api.attachment.*;
+import mysticmods.roots.api.datacomponent.RitualInstance;
 import mysticmods.roots.api.datacomponent.SpellInstance;
 import mysticmods.roots.api.datacomponent.SpellStorage;
 import mysticmods.roots.api.datamap.AugmentationInfo;
@@ -11,7 +12,6 @@ import mysticmods.roots.item.GramaryItem;
 import mysticmods.roots.item.util.DyeableWithDefault;
 import mysticmods.roots.recipe.AnimalHarvestRecipe;
 import mysticmods.roots.recipe.pyre.PyrePedestalRecipe;
-import mysticmods.roots.api.datacomponent.RitualInstance;
 import mysticmods.roots.spell.mode.AOEGrowthMode;
 import mysticmods.roots.spell.mode.HarvestMode;
 import mysticmods.roots.util.SpatialMap;
@@ -23,7 +23,6 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.item.component.ItemContainerContents;
@@ -83,7 +82,8 @@ public class ModAttachments {
   public static final DeferredHolder<AttachmentType<?>, AttachmentType<GrovePowerEntityFlag>> GROVE_POWER_ENTITY_FLAG = ATTACHMENTS.register("grove_power_entity_flag", () -> AttachmentType.builder(() -> GrovePowerEntityFlag.DEFAULT)
       .serialize(GrovePowerEntityFlag.CODEC).sync(GrovePowerEntityFlag.STREAM_CODEC).build());
 
-  public static final DeferredHolder<AttachmentType<?>, AttachmentType<KeybindsNotified>> NOTIFIED_KEYBINDS = ATTACHMENTS.register("notified_keybinds", () -> AttachmentType.<KeybindsNotified>builder(() -> KeybindsNotified.EMPTY).serialize(KeybindsNotified.CODEC).sync(KeybindsNotified.STREAM_CODEC).copyOnDeath().build());
+  public static final DeferredHolder<AttachmentType<?>, AttachmentType<KeybindsNotified>> NOTIFIED_KEYBINDS = ATTACHMENTS.register("notified_keybinds", () -> AttachmentType.<KeybindsNotified>builder(() -> KeybindsNotified.EMPTY)
+      .serialize(KeybindsNotified.CODEC).sync(KeybindsNotified.STREAM_CODEC).copyOnDeath().build());
 
   private static AttachmentType<Integer> createIntegerAttachmentType() {
     return AttachmentType.builder(() -> -1).serialize(Codec.INT).build();
@@ -93,7 +93,8 @@ public class ModAttachments {
       .networkSynchronized(SpellStorage.STREAM_CODEC).build());
   public static final DeferredHolder<DataComponentType<?>, DataComponentType<SpellInstance>> SPELL_INSTANCE = COMPONENTS.register("spell_slot", () -> new DataComponentType.Builder<SpellInstance>().persistent(SpellInstance.CODEC)
       .networkSynchronized(SpellInstance.STREAM_CODEC).build());
-  public static final DeferredHolder<DataComponentType<?>, DataComponentType<RitualInstance>> RITUAL_INSTANCE = COMPONENTS.register("ritual_instance", () -> new DataComponentType.Builder<RitualInstance>().persistent(RitualInstance.CODEC).networkSynchronized(RitualInstance.STREAM_CODEC).build());
+  public static final DeferredHolder<DataComponentType<?>, DataComponentType<RitualInstance>> RITUAL_INSTANCE = COMPONENTS.register("ritual_instance", () -> new DataComponentType.Builder<RitualInstance>().persistent(RitualInstance.CODEC)
+      .networkSynchronized(RitualInstance.STREAM_CODEC).build());
   public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemContainerContents>> QUIVER_CONTENTS = COMPONENTS.register("quiver_contents", () -> new DataComponentType.Builder<ItemContainerContents>().persistent(ItemContainerContents.CODEC)
       .networkSynchronized(ItemContainerContents.STREAM_CODEC).build());
   // 9 only herb slots

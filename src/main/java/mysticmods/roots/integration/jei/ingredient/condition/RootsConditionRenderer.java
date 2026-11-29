@@ -20,8 +20,7 @@ public class RootsConditionRenderer implements IIngredientRenderer<ItemStack> {
 
   @Nullable
   private ConditionIngredient ingredientFromStack(ItemStack stack) {
-    int index = stack.getCount() - 1;
-    return index >= 0 && index < conditions.size() ? conditions.get(index) : null;
+    return conditions.stream().filter(o -> ItemStack.isSameItemSameComponents(o.getVisual(), stack)).findFirst().orElse(null);
   }
 
   @Override
