@@ -341,7 +341,7 @@ public class RootsCommand {
         for (int i = 0; i < conditions.size(); i++) {
           Holder<ICondition> condition = conditions.get(i);
           if (condition.value() instanceof ILevelCondition levelCondition) {
-            if (levelCondition.place(level, pos.relative(Direction.NORTH, i + 1))) {
+            if (!levelCondition.place(level, pos.relative(Direction.NORTH, i + 1))) {
               c.getSource()
                   .sendFailure(Component.translatable("roots.commands.pyre.failed_condition", ICondition.getName(condition)));
               return 1;
@@ -416,7 +416,7 @@ public class RootsCommand {
         for (int i = 0; i < conditions.size(); i++) {
           Holder<ICondition> condition = conditions.get(i);
           if (condition.value() instanceof ILevelCondition levelCondition) {
-            if (levelCondition.place(level, pos.relative(Direction.NORTH, i + 1))) {
+            if (!levelCondition.place(level, pos.relative(Direction.NORTH, i + 1))) {
               c.getSource()
                   .sendFailure(Component.translatable("roots.commands.pyre.failed_condition", ICondition.getName(condition)));
               return 1;

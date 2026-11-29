@@ -1,5 +1,6 @@
 {
   "type": "roots:block_state_property_condition",
+  "supporting": "minecraft:farmland",
   "test": {
     "partial_block_state": {
       "block": "roots:wildroot_crop",
