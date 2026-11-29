@@ -277,14 +277,14 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
     if (result.anyFailed()) {
       result.report(player);
       // Needs to be a success or it sets things on fire
-      return InteractionResult.FAIL;
+      return InteractionResult.SUCCESS_NO_ITEM_USED;
     }
     UnlockResult failedGrants = recipe.value().checkUnlocks(level, (ServerPlayer) player);
     if (failedGrants.anyFailed() && !recipe.value().hasOutput(level.registryAccess())) {
       RootsAPI.LOG.info("Grants failed and recipe has no output");
       failedGrants.failedUnlocks().forEach(o -> RootsAPI.LOG.info("Failed unlock {}", o));
       failedGrants.report();
-      return InteractionResult.FAIL;
+      return InteractionResult.SUCCESS_NO_ITEM_USED;
     }
 
     setCurrentRitual(recipe);
