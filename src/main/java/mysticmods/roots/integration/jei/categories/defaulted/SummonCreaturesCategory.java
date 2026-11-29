@@ -38,7 +38,7 @@ public class SummonCreaturesCategory extends RootsDefaultCategory<SummonCreature
 
     List<RootsEntityType> types = List.of(new RootsEntityType(entityType.type()));
 
-    builder.addSlot(RecipeIngredientRole.OUTPUT, 117, 26)
+    builder.addSlot(RecipeIngredientRole.OUTPUT, 128, 16 + getOutputYPadding())
         .setCustomRenderer(RootsJEIPlugin.ENTITY_TYPE, RootsJEIPlugin.MAIN_ENTITY_RENDERER)
         .addIngredients(RootsJEIPlugin.ENTITY_TYPE, types);
   }
