@@ -41,7 +41,7 @@ public class EntityInteractionCategory extends RootsDefaultCategory<FakeEntityIn
 
     List<RootsEntityType> types = recipe.entity().getEntityTypes().stream().map(RootsEntityType::new).toList();
 
-    builder.addSlot(RecipeIngredientRole.INPUT, 12, 26)
+    builder.addSlot(RecipeIngredientRole.INPUT, getIngredientXPadding() + 16, getIngredientYPadding() + 16)
         .setCustomRenderer(RootsJEIPlugin.ENTITY_TYPE, RootsJEIPlugin.MAIN_ENTITY_RENDERER)
         .addIngredients(RootsJEIPlugin.ENTITY_TYPE, types);
   }
