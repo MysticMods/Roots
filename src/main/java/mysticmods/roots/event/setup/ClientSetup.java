@@ -266,7 +266,7 @@ public class ClientSetup {
       if (index == 1) {
         return GRASS.getColor(Blocks.GRASS_BLOCK.defaultBlockState(), null, null, index);
       } else if (index == 2) {
-        return WATER.getColor(Blocks.WATER.defaultBlockState(), null, null, index);
+        return 4020182;
       } else {
         return -1;
       }

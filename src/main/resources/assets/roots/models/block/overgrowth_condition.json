@@ -8,8 +8,10 @@
 		"2": "block/dirt",
 		"3": "block/water_still",
 		"4": "block/water_flow",
+		"5": "block/grass_block_side_overlay",
 		"particle": "block/grass_block_side"
 	},
+	"render_type": "minecraft:cutout",
 	"elements": [
 		{
 			"from": [8, 0, 4],
@@ -20,8 +22,19 @@
 				"east": {"uv": [0, 0, 16, 16], "texture": "#0"},
 				"south": {"uv": [0, 0, 16, 16], "texture": "#0"},
 				"west": {"uv": [0, 0, 16, 16], "texture": "#0"},
-				"up": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#1"},
+				"up": {"uv": [0, 0, 16, 16], "rotation": 90, "texture": "#1", "tintindex": 1},
 				"down": {"uv": [0, 0, 16, 16], "rotation": 270, "texture": "#2"}
+			}
+		},
+		{
+			"from": [8, 0, 4],
+			"to": [16, 8, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [16, 0, 4]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 16], "texture": "#5", "tintindex": 1},
+				"east": {"uv": [0, 0, 16, 16], "texture": "#5", "tintindex": 1},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#5", "tintindex": 1},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#5", "tintindex": 1}
 			}
 		},
 		{
@@ -29,12 +42,44 @@
 			"to": [8, 8, 12],
 			"rotation": {"angle": 0, "axis": "y", "origin": [8, 0, 4]},
 			"faces": {
-				"north": {"uv": [0, 0, 16, 16], "texture": "#4"},
-				"south": {"uv": [0, 0, 16, 16], "texture": "#4"},
-				"west": {"uv": [0, 0, 16, 16], "texture": "#4"},
-				"up": {"uv": [0, 0, 16, 16], "rotation": 180, "texture": "#3"},
-				"down": {"uv": [0, 0, 16, 16], "rotation": 270, "texture": "#3"}
+				"north": {"uv": [0, 0, 16, 16], "texture": "#4", "tintindex": 2},
+				"south": {"uv": [0, 0, 16, 16], "texture": "#4", "tintindex": 2},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#4", "tintindex": 2},
+				"up": {"uv": [0, 0, 16, 16], "rotation": 180, "texture": "#3", "tintindex": 2},
+				"down": {"uv": [0, 0, 16, 16], "rotation": 270, "texture": "#3", "tintindex": 2}
 			}
 		}
-	]
+	],
+	"display": {
+		"gui": {
+			"rotation": [ 30, 225, 0 ],
+			"translation": [ 0, 0, 0],
+			"scale":[ 0.825, 0.825, 0.825 ]
+		},
+		"ground": {
+			"rotation": [ 0, 0, 0 ],
+			"translation": [ 0, 3, 0],
+			"scale":[ 0.25, 0.25, 0.25 ]
+		},
+		"fixed": {
+			"rotation": [ 0, 0, 0 ],
+			"translation": [ 0, 0, 0],
+			"scale":[ 0.5, 0.5, 0.5 ]
+		},
+		"thirdperson_righthand": {
+			"rotation": [ 75, 45, 0 ],
+			"translation": [ 0, 2.5, 0],
+			"scale": [ 0.375, 0.375, 0.375 ]
+		},
+		"firstperson_righthand": {
+			"rotation": [ 0, 45, 0 ],
+			"translation": [ 0, 0, 0 ],
+			"scale": [ 0.40, 0.40, 0.40 ]
+		},
+		"firstperson_lefthand": {
+			"rotation": [ 0, 225, 0 ],
+			"translation": [ 0, 0, 0 ],
+			"scale": [ 0.40, 0.40, 0.40 ]
+		}
+	}
 }
