@@ -126,7 +126,7 @@ public class GroveCrafterBlockEntity extends UseDelegatedBlockEntity implements 
   }
 
   protected List<Pair<BlockPos, PedestalBlockEntity>> getPedestals() {
-    return pedestals(RootsTags.Blocks.GROVE_PEDESTALS, RootsTags.Blocks.DISPLAY_PEDESTALS, false);
+    return pedestals(RootsTags.Blocks.GROVE_PEDESTALS, RootsTags.Blocks.DISPLAY_PEDESTALS, false, false);
   }
 
   @Override

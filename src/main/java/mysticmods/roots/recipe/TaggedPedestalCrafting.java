@@ -21,12 +21,14 @@ public abstract class TaggedPedestalCrafting<T extends BaseBoundedBlockEntity> e
   private final TagKey<Block> includeTag;
   private final TagKey<Block> excludeTag;
   private final boolean allowEmpty;
+  private final boolean allowAnimating;
 
-  public TaggedPedestalCrafting(TagKey<Block> includeTag, TagKey<Block> excludeTag, T blockEntity, @Nullable Player player, boolean allowEmpty) {
-    super(new PedestalInventoryWrapper(blockEntity.pedestals(includeTag, excludeTag, allowEmpty)), blockEntity, player);
+  public TaggedPedestalCrafting(TagKey<Block> includeTag, TagKey<Block> excludeTag, T blockEntity, @Nullable Player player, boolean allowEmpty, boolean allowAnimating) {
+    super(new PedestalInventoryWrapper(blockEntity.pedestals(includeTag, excludeTag, allowEmpty, allowAnimating)), blockEntity, player);
     this.includeTag = includeTag;
     this.excludeTag = excludeTag;
     this.allowEmpty = allowEmpty;
+    this.allowAnimating = allowAnimating;
   }
 
   public TagKey<Block> getIncludeTag() {
@@ -49,7 +51,7 @@ public abstract class TaggedPedestalCrafting<T extends BaseBoundedBlockEntity> e
     if (getBlockEntity() == null) {
       return Collections.emptyList();
     }
-    for (Pair<BlockPos, PedestalBlockEntity> entry : getBlockEntity().pedestals(getIncludeTag(), getExcludeTag(), allowEmpty)) {
+    for (Pair<BlockPos, PedestalBlockEntity> entry : getBlockEntity().pedestals(getIncludeTag(), getExcludeTag(), allowEmpty, allowAnimating)) {
       itemsAndPositions.add(new ItemPosition(entry.getFirst(), entry.getSecond().getOne()));
     }
     return itemsAndPositions;
@@ -60,7 +62,7 @@ public abstract class TaggedPedestalCrafting<T extends BaseBoundedBlockEntity> e
     if (getBlockEntity() == null) {
       return result;
     }
-    for (Pair<BlockPos, PedestalBlockEntity> entry : getBlockEntity().pedestals(getIncludeTag(), getExcludeTag(), allowEmpty)) {
+    for (Pair<BlockPos, PedestalBlockEntity> entry : getBlockEntity().pedestals(getIncludeTag(), getExcludeTag(), allowEmpty, allowAnimating)) {
       result.add(entry.getSecond().popOne());
     }
     return result;
@@ -71,7 +73,7 @@ public abstract class TaggedPedestalCrafting<T extends BaseBoundedBlockEntity> e
     if (getBlockEntity() == null) {
       return result;
     }
-    for (Pair<BlockPos, PedestalBlockEntity> entry : getBlockEntity().pedestals(getIncludeTag(), getExcludeTag(), allowEmpty)) {
+    for (Pair<BlockPos, PedestalBlockEntity> entry : getBlockEntity().pedestals(getIncludeTag(), getExcludeTag(), allowEmpty, allowAnimating)) {
       entry.getSecond().animate();
       result.add(entry.getSecond().popOne());
     }

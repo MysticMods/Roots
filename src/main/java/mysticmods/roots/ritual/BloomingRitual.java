@@ -63,7 +63,7 @@ public class BloomingRitual extends Ritual {
     assert pCache != null;
 
     if (duration % instance.getInterval() == 0) {
-      List<Pair<BlockPos, PedestalBlockEntity>> pedestals = blockEntity.pedestals(RootsTags.Blocks.RITUAL_PEDESTALS, RootsTags.Blocks.DISPLAY_PEDESTALS, false);
+      List<Pair<BlockPos, PedestalBlockEntity>> pedestals = blockEntity.pedestals(RootsTags.Blocks.RITUAL_PEDESTALS, RootsTags.Blocks.DISPLAY_PEDESTALS, false, true);
 
       BlockItem flowerToPlace = null;
 

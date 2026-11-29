@@ -66,11 +66,11 @@ public abstract class BaseBoundedBlockEntity extends BaseBlockEntity implements 
   }
 
   public List<Pair<BlockPos, PedestalBlockEntity>> pedestals(TagKey<Block> include, TagKey<Block> exclude) {
-    return pedestals(include, exclude, false);
+    return pedestals(include, exclude, false, false);
   }
 
   // TODO: Some sort of caching
-  public List<Pair<BlockPos, PedestalBlockEntity>> pedestals(TagKey<Block> include, TagKey<Block> exclude, boolean allowEmpty) {
+  public List<Pair<BlockPos, PedestalBlockEntity>> pedestals(TagKey<Block> include, TagKey<Block> exclude, boolean allowEmpty, boolean allowAnimating) {
     List<Pair<BlockPos, PedestalBlockEntity>> pedestalPositions = new ArrayList<>();
     if (getPedestalBoundingBox() != null) {
       BlockPos start = getBlockPos();
@@ -80,7 +80,7 @@ public abstract class BaseBoundedBlockEntity extends BaseBlockEntity implements 
         if (state.is(include) && !state.is(exclude)) {
           if (getLevel().getBlockEntity(pos) instanceof PedestalBlockEntity pedestal) {
             // Already checks for empty
-            if (!pedestal.getHeldItem().isEmpty() || allowEmpty) {
+            if ((!pedestal.getHeldItem().isEmpty() || allowEmpty) && (!pedestal.isAnimating() || allowAnimating)) {
               pedestalPositions.add(new Pair<>(pos.immutable(), pedestal));
             }
           }
