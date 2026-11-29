@@ -6,6 +6,7 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mysticmods.roots.init.ModBlocks;
 import mysticmods.roots.integration.jei.RootsJEIPlugin;
+import mysticmods.roots.integration.jei.categories.RootsDefaultCategory;
 import mysticmods.roots.recipe.grove.GroveRecipe;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;

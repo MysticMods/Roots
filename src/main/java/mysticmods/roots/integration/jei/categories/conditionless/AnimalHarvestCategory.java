@@ -7,7 +7,7 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mysticmods.roots.init.ModItems;
 import mysticmods.roots.init.ModRituals;
 import mysticmods.roots.integration.jei.RootsJEIPlugin;
-import mysticmods.roots.integration.jei.categories.defaulted.RootsDefaultCategory;
+import mysticmods.roots.integration.jei.categories.RootsDefaultCategory;
 import mysticmods.roots.integration.jei.ingredient.entity.RootsEntityType;
 import mysticmods.roots.recipe.fake.FakeAnimalHarvestRecipe;
 import mysticmods.roots.util.Pos;

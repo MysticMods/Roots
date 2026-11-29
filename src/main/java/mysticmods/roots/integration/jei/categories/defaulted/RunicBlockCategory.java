@@ -9,6 +9,7 @@ import mysticmods.roots.api.RootsTags;
 import mysticmods.roots.init.ModItems;
 import mysticmods.roots.integration.jei.RootsJEIPlugin;
 import mysticmods.roots.integration.jei.WorldRecipeUtil;
+import mysticmods.roots.integration.jei.categories.RootsDefaultCategory;
 import mysticmods.roots.recipe.runic.RunicBlockRecipe;
 import mysticmods.roots.util.Pos;
 import net.minecraft.network.chat.Component;
@@ -34,7 +35,7 @@ public class RunicBlockCategory extends RootsDefaultCategory<RunicBlockRecipe> {
   }
 
   @Override
-  protected ItemStack getTool() {
-    return new ItemStack(ModItems.RUNIC_SHEARS);
+  protected Ingredient getTool() {
+    return Ingredient.of(RootsTags.Items.RUNIC_SHEARS);
   }
 }

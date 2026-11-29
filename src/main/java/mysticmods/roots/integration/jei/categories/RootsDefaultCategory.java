@@ -1,4 +1,4 @@
-package mysticmods.roots.integration.jei.categories.defaulted;
+package mysticmods.roots.integration.jei.categories;
 
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -14,8 +14,9 @@ import mysticmods.roots.api.recipe.RootsRecipe;
 import mysticmods.roots.api.recipe.output.ChanceOutput;
 import mysticmods.roots.api.recipe.output.Cooldown;
 import mysticmods.roots.integration.jei.RootsJEIPlugin;
-import mysticmods.roots.integration.jei.categories.RootsRecipeBaseCategory;
+import mysticmods.roots.integration.jei.categories.defaulted.IPositioned;
 import mysticmods.roots.integration.jei.ingredient.CustomIngredient;
+import mysticmods.roots.integration.jei.ingredient.durability.RootsDurabilityRenderer;
 import mysticmods.roots.integration.jei.ingredient.grove.GroveGeneratedPower;
 import mysticmods.roots.util.Pos;
 import net.minecraft.client.Minecraft;
@@ -131,8 +132,8 @@ public abstract class RootsDefaultCategory<T extends RootsRecipe<?, ?>> extends 
 
   protected abstract void addDevice(IRecipeLayoutBuilder builder, T recipe, IFocusGroup iFocusGroup);
 
-  protected ItemStack getTool () {
-    return ItemStack.EMPTY;
+  protected Ingredient getTool () {
+    return Ingredient.EMPTY;
   }
 
   public List<CustomIngredient<?>> gatherInputs(T recipe) {
@@ -190,14 +191,13 @@ public abstract class RootsDefaultCategory<T extends RootsRecipe<?, ?>> extends 
 
 
     if (recipe.hasDurabilityCost()) {
-      ItemStack tool = getTool();
+      Ingredient tool = getTool();
       if (tool.isEmpty()) {
         throw new IllegalStateException("Recipe has a durability cost but no tool: " + recipe);
       }
 
       // TODO: Custom renderer
-      tool.setDamageValue(tool.getMaxDamage() - recipe.getDurabilityCost());
-      outputs.add(new CustomIngredient<>(RecipeIngredientRole.INPUT, VanillaTypes.ITEM_STACK, List.of(tool)));
+      outputs.add(new CustomIngredient<>(RecipeIngredientRole.INPUT, VanillaTypes.ITEM_STACK, List.of(tool.getItems()), new RootsDurabilityRenderer(recipe.getDurabilityCost())));
     }
 
     return outputs;

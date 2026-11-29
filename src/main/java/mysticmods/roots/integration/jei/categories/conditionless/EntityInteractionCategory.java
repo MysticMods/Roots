@@ -1,16 +1,12 @@
 package mysticmods.roots.integration.jei.categories.conditionless;
 
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
-import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import mysticmods.roots.api.recipe.output.ChanceOutput;
 import mysticmods.roots.integration.jei.RootsJEIPlugin;
-import mysticmods.roots.integration.jei.categories.defaulted.RootsDefaultCategory;
+import mysticmods.roots.integration.jei.categories.RootsDefaultCategory;
 import mysticmods.roots.integration.jei.ingredient.entity.RootsEntityType;
-import mysticmods.roots.integration.jei.widget.CooldownWidget;
-import mysticmods.roots.recipe.fake.EntityInteractionRecipe;
 import mysticmods.roots.recipe.fake.FakeEntityInteractionRecipe;
 import mysticmods.roots.util.Pos;
 import net.minecraft.network.chat.Component;

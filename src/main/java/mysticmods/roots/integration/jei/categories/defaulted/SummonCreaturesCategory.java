@@ -9,6 +9,7 @@ import mysticmods.roots.api.RootsTags;
 import mysticmods.roots.api.recipe.ComplexEntityType;
 import mysticmods.roots.init.ModItems;
 import mysticmods.roots.integration.jei.RootsJEIPlugin;
+import mysticmods.roots.integration.jei.categories.RootsDefaultCategory;
 import mysticmods.roots.integration.jei.ingredient.CustomIngredient;
 import mysticmods.roots.integration.jei.ingredient.entity.RootsEntityType;
 import mysticmods.roots.recipe.pyre.SummonCreaturesRecipe;

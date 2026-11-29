@@ -7,6 +7,7 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mysticmods.roots.api.RootsTags;
 import mysticmods.roots.init.ModItems;
 import mysticmods.roots.integration.jei.RootsJEIPlugin;
+import mysticmods.roots.integration.jei.categories.RootsDefaultCategory;
 import mysticmods.roots.integration.jei.ingredient.entity.RootsEntityType;
 import mysticmods.roots.recipe.runic.RunicEntityRecipe;
 import mysticmods.roots.util.Pos;
@@ -49,7 +50,7 @@ public class RunicEntityCategory extends RootsDefaultCategory<RunicEntityRecipe>
   }
 
   @Override
-  protected ItemStack getTool() {
-    return new ItemStack(ModItems.RUNIC_SHEARS);
+  protected Ingredient getTool() {
+    return Ingredient.of(RootsTags.Items.RUNIC_SHEARS);
   }
 }

@@ -46,6 +46,8 @@ public class RootsCooldownIngredientRenderer implements IIngredientRenderer<Cool
     List<Component> result = new ArrayList<>();
     result.add(ingredient.asComponent());
     result.add(Component.empty());
+    result.add(ingredient.asTooltip());
+    result.add(Component.empty());
     return result;
   }
 
