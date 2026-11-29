@@ -6,6 +6,7 @@
     "roots:runed_tile",
     "roots:silver_ore",
     "roots:deepslate_silver_ore",
-    "roots:silver_block"
+    "roots:silver_block",
+    "#roots:pillars/runed_obsidian"
   ]
 }
