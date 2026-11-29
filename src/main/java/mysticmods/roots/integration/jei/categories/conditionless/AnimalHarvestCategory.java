@@ -36,7 +36,7 @@ public class AnimalHarvestCategory extends RootsDefaultCategory<FakeAnimalHarves
 
     List<RootsEntityType> types = List.of(new RootsEntityType(recipe.entity()));
 
-    builder.addSlot(RecipeIngredientRole.INPUT, 12, 26)
+    builder.addSlot(RecipeIngredientRole.INPUT, getIngredientXPadding() + 16, getIngredientYPadding() + 16)
         .setCustomRenderer(RootsJEIPlugin.ENTITY_TYPE, RootsJEIPlugin.MAIN_ENTITY_RENDERER)
         .addIngredients(RootsJEIPlugin.ENTITY_TYPE, types);
   }
