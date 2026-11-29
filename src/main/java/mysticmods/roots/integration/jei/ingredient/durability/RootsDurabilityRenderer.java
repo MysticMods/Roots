@@ -33,14 +33,15 @@ public record RootsDurabilityRenderer(int damage) implements IIngredientRenderer
       guiGraphics.renderFakeItem(ingredient, 0, 0);
       guiGraphics.pose().pushPose();
       guiGraphics.pose().translate(0.0F, 0.0F, 200.0F);
-      Component text = asNumber();
-      guiGraphics.drawString(font, text, 19 - 2 - font.width(text), 6 + 3, 16777215, false);
-      int l = Math.round(13.0F - (float)damage * 13.0F / (float)ingredient.getMaxDamage());
+      float calDamage = ingredient.getMaxDamage() - damage;
+      int l = Math.max(1, Math.round(13.0F - calDamage * 13.0F / (float)ingredient.getMaxDamage()));
       int i = 0xff0000;
       int j = 2;
       int k = 13;
       guiGraphics.fill(RenderType.guiOverlay(), j, k, j + 13, k + 2, -16777216);
       guiGraphics.fill(RenderType.guiOverlay(), j, k, j + l, k + 1, i | 0xFF000000);
+      Component text = asNumber();
+      guiGraphics.drawString(font, text, 19 - 2 - font.width(text), 6 + 3, 16777215, false);
       guiGraphics.pose().popPose();
       RenderSystem.disableBlend();
     }

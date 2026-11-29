@@ -18,6 +18,6 @@ public record Cooldown(int ticks) implements IOutput {
   }
 
   public Component asTooltip () {
-    return Component.translatable("roots.text.cooldown.tooltip", String.valueOf(ticks / 20));
+    return Component.translatable("roots.text.cooldown.description", String.valueOf(ticks / 20));
   }
 }

@@ -197,7 +197,7 @@ public abstract class RootsDefaultCategory<T extends RootsRecipe<?, ?>> extends 
       }
 
       // TODO: Custom renderer
-      outputs.add(new CustomIngredient<>(RecipeIngredientRole.INPUT, VanillaTypes.ITEM_STACK, List.of(tool.getItems()), new RootsDurabilityRenderer(recipe.getDurabilityCost())));
+      outputs.add(new CustomIngredient<>(RecipeIngredientRole.OUTPUT, VanillaTypes.ITEM_STACK, List.of(tool.getItems()), new RootsDurabilityRenderer(recipe.getDurabilityCost())));
     }
 
     return outputs;
