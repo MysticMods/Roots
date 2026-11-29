@@ -21,6 +21,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -29,23 +30,22 @@ import java.util.Optional;
 public class PyreRecipe extends RootsTileRecipe<PyreInventory, PyreBlockEntity, PyreCrafting> {
   public static MapCodec<PyreRecipe> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
       BaseRecipeData.CODEC.fieldOf("data").forGetter((o) -> o.data),
-      RootsRegistries.RITUALS.byNameCodec().optionalFieldOf("ritual").forGetter((o) -> Optional.ofNullable(o.ritual))
+      RootsRegistries.RITUALS.byNameCodec().fieldOf("ritual").forGetter((o) -> o.ritual)
   ).apply(instance, PyreRecipe::new));
   public static StreamCodec<RegistryFriendlyByteBuf, PyreRecipe> STREAM_CODEC = StreamCodec.composite(
       BaseRecipeData.STREAM_CODEC, o -> o.data,
-      ByteBufCodecs.optional(ByteBufCodecs.registry(RootsRegistries.Keys.RITUALS)), o -> Optional.ofNullable(o.ritual),
+      ByteBufCodecs.registry(RootsRegistries.Keys.RITUALS), o -> o.ritual,
       PyreRecipe::new
   );
 
   private final Ritual ritual;
 
-  @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-  public PyreRecipe(BaseRecipeData data, Optional<Ritual> ritual) {
+  public PyreRecipe(BaseRecipeData data, Ritual ritual) {
     super(data);
-    this.ritual = ritual.orElse(null);
+    this.ritual = ritual;
   }
 
-  // Technically this is now nonnull
+  @NotNull
   public Ritual getRitual() {
     return ritual;
   }
@@ -69,7 +69,7 @@ public class PyreRecipe extends RootsTileRecipe<PyreInventory, PyreBlockEntity, 
   public List<ItemStack> getOtherOutputs() {
     List<ItemStack> others = super.getOtherOutputs();
     var ritual = this.getRitual();
-    if (ritual != null && !ritual.is(RootsTags.Rituals.EMPTY) && !ritual.is(ModRituals.CRAFTING)) {
+    if (!ritual.is(RootsTags.Rituals.EMPTY) && !ritual.is(ModRituals.CRAFTING)) {
       others.add(ritual.simple().getRitualIcon());
     }
     return others;
@@ -103,7 +103,7 @@ public class PyreRecipe extends RootsTileRecipe<PyreInventory, PyreBlockEntity, 
     }
 
     public PyreRecipe build(BaseRecipeData data) {
-      return new PyreRecipe(data, Optional.ofNullable(this.ritual));
+      return new PyreRecipe(data, this.ritual);
     }
 
     public PyreRecipe build(BaseRecipeData.Builder data) {

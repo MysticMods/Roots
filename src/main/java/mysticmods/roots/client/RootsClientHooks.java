@@ -19,6 +19,7 @@ import mysticmods.roots.init.ModEffects;
 import mysticmods.roots.item.TokenItem;
 import mysticmods.roots.mixin.client.accessor.AccessorMixinGui;
 import mysticmods.roots.recipe.AnimalHarvestRecipe;
+import mysticmods.roots.recipe.fake.FakeAnimalHarvestRecipe;
 import mysticmods.roots.util.LightDrifterUtil;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -51,7 +52,7 @@ public class RootsClientHooks {
     if (ConfigManager.DEBUG_JEI.getAsBoolean()) {
       RootsAPI.LOG.error("Setting animal harvest recipes on client: {}", recipes);
     }
-    ClientRecipes.ANIMAL_HARVEST_RECIPES = recipes;
+    recipes.forEach(o -> ClientRecipes.ANIMAL_HARVEST_RECIPES.add(new FakeAnimalHarvestRecipe(o)));
   }
 
   public static void setGrantStorage(GrantStorage storage) {

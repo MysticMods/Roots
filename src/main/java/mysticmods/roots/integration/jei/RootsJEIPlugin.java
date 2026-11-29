@@ -134,10 +134,10 @@ public class RootsJEIPlugin implements IModPlugin {
   public static final RecipeType<RunicEntityRecipe> RUNIC_ENTITY_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("runic_entity_recipe"), RunicEntityRecipe.class);
   public static final RecipeType<SproutGiftRecipe> SPROUT_GIFTS_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("sprout_gift_recipe"), SproutGiftRecipe.class);
   public static final RecipeType<SummonCreaturesRecipe> SUMMON_CREATURES_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("summon_creatures_recipe"), SummonCreaturesRecipe.class);
-  public static final RecipeType<AnimalHarvestRecipe> ANIMAL_HARVEST_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("animal_harvest_recipe"), AnimalHarvestRecipe.class);
+  public static final RecipeType<FakeAnimalHarvestRecipe> ANIMAL_HARVEST_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("animal_harvest_recipe"), FakeAnimalHarvestRecipe.class);
   public static final RecipeType<TransmutationRecipe> TRANSMUTATION_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("transmutation_recipe"), TransmutationRecipe.class);
   public static final RecipeType<GroveWithReputation> GROVE_REPUTATION_ENTRY_TYPE = new RecipeType<>(RootsAPI.rl("grove_reputation_entry"), GroveWithReputation.class);
-  public static final RecipeType<EntityInteractionRecipe> ENTITY_INTERACTION_TYPE = new RecipeType<>(RootsAPI.rl("entity_interaction_recipe"), EntityInteractionRecipe.class);
+  public static final RecipeType<FakeEntityInteractionRecipe> ENTITY_INTERACTION_TYPE = new RecipeType<>(RootsAPI.rl("entity_interaction_recipe"), FakeEntityInteractionRecipe.class);
   public static final RecipeType<GroveBlockPowerRecipe> GROVE_POWER_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("grove_power_recipe"), GroveBlockPowerRecipe.class);
   public static final RecipeType<GroveEntityPowerRecipe> GROVE_ENTITY_POWER_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("grove_entity_power_recipe"), GroveEntityPowerRecipe.class);
 
@@ -217,10 +217,10 @@ public class RootsJEIPlugin implements IModPlugin {
 
     ResolvedRecipes.PYRE.getRecipes(level).stream().sorted(RECIPE_COMPARATOR).forEach(
         recipe -> {
-          if (recipe.value().getRitual() != null) {
-            ritualRecipes.add(recipe.value());
-          } else {
+          if (recipe.value().getRitual().is(RootsTags.Rituals.CRAFTING)) {
             pyreRecipes.add(recipe.value());
+          } else {
+            ritualRecipes.add(recipe.value());
           }
         }
     );
@@ -263,8 +263,9 @@ public class RootsJEIPlugin implements IModPlugin {
       }
     }
     registration.addRecipes(GROVE_REPUTATION_ENTRY_TYPE, recipes);
-    List<EntityInteractionRecipe> entityInteractionRecipes = new ArrayList<>();
-    entityInteractionRecipes.add(new EntityInteractionRecipe(new EntityTagTest(RootsTags.Entities.SQUID), Ingredient.of(RootsTags.Items.BOTTLES), List.of(new ChanceOutput(new ItemStack(ModItems.INK_BOTTLE), 1.0f)), 20 * 15));
+    // TODO: why are these not data driven?
+    List<FakeEntityInteractionRecipe> entityInteractionRecipes = new ArrayList<>();
+    entityInteractionRecipes.add(new FakeEntityInteractionRecipe(new EntityInteractionRecipe(new EntityTagTest(RootsTags.Entities.SQUID), Ingredient.of(RootsTags.Items.BOTTLES), List.of(new ChanceOutput(new ItemStack(ModItems.INK_BOTTLE), 1.0f)), 20 * 15)));
     registration.addRecipes(ENTITY_INTERACTION_TYPE, entityInteractionRecipes);
     registration.addRecipes(GROVE_POWER_RECIPE_TYPE, GroveBlockPowerRecipe.generate());
     registration.addRecipes(GROVE_ENTITY_POWER_RECIPE_TYPE, GroveEntityPowerRecipe.generate());

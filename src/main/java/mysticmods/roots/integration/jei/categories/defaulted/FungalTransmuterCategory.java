@@ -2,6 +2,7 @@ package mysticmods.roots.integration.jei.categories.defaulted;
 
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mysticmods.roots.init.ModBlocks;
 import mysticmods.roots.init.ModItems;
@@ -17,7 +18,7 @@ public class FungalTransmuterCategory extends RootsDefaultCategory<Transmutation
   }
 
   @Override
-  protected void addDevice(IRecipeLayoutBuilder builder) {
+  protected void addDevice(IRecipeLayoutBuilder builder, TransmutationRecipe recipe, IFocusGroup iFocusGroup) {
     builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 80, 26)
         .addIngredients(Ingredient.of(ModItems.FUNGAL_TRANSMUTER.get()));
   }

@@ -1,18 +1,16 @@
 package mysticmods.roots.integration.jei.categories.conditionless;
 
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
-import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
-import mysticmods.roots.api.RootsAPI;
-import mysticmods.roots.api.recipe.output.ChanceOutput;
 import mysticmods.roots.init.ModItems;
+import mysticmods.roots.init.ModRituals;
 import mysticmods.roots.integration.jei.RootsJEIPlugin;
-import mysticmods.roots.integration.jei.categories.RootsRecipeBaseCategory;
+import mysticmods.roots.integration.jei.categories.defaulted.RootsDefaultCategory;
 import mysticmods.roots.integration.jei.ingredient.entity.RootsEntityType;
-import mysticmods.roots.integration.jei.widget.InfoWidget;
-import mysticmods.roots.recipe.AnimalHarvestRecipe;
+import mysticmods.roots.recipe.fake.FakeAnimalHarvestRecipe;
+import mysticmods.roots.util.Pos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
@@ -22,18 +20,15 @@ import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import java.util.List;
 
 // TODO: Conditions
-public class AnimalHarvestCategory extends RootsRecipeBaseCategory<AnimalHarvestRecipe> {
+public class AnimalHarvestCategory extends RootsDefaultCategory<FakeAnimalHarvestRecipe> {
   public AnimalHarvestCategory(IGuiHelper helper) {
-    super(RootsJEIPlugin.ANIMAL_HARVEST_RECIPE_TYPE, helper, 165, 83, RootsAPI.rl("textures/gui/jei/animal_harvest.png"), () -> new ItemStack(ModItems.RITUAL_ANIMAL_HARVEST.get()), Component.translatable("roots.jei.animal_harvest"));
+    super(RootsJEIPlugin.ANIMAL_HARVEST_RECIPE_TYPE, helper, () -> new ItemStack(ModItems.RITUAL_ANIMAL_HARVEST.get()), Component.translatable("roots.jei.animal_harvest"));
   }
 
   @Override
-  public List<ChanceOutput> getChanceOutputs(AnimalHarvestRecipe recipe) {
-    return recipe.loot();
-  }
+  protected void addInputs(IRecipeLayoutBuilder builder, FakeAnimalHarvestRecipe recipe, IFocusGroup iFocusGroup, Pos pos) {
+    super.addInputs(builder, recipe, iFocusGroup, pos);
 
-  @Override
-  public void setRecipe(IRecipeLayoutBuilder builder, AnimalHarvestRecipe recipe, IFocusGroup iFocusGroup) {
     var collector = builder.addInvisibleIngredients(RecipeIngredientRole.INPUT);
 
     SpawnEggItem inputItem = DeferredSpawnEggItem.byId(recipe.entity());
@@ -44,26 +39,11 @@ public class AnimalHarvestCategory extends RootsRecipeBaseCategory<AnimalHarvest
     builder.addSlot(RecipeIngredientRole.INPUT, 12, 26)
         .setCustomRenderer(RootsJEIPlugin.ENTITY_TYPE, RootsJEIPlugin.MAIN_ENTITY_RENDERER)
         .addIngredients(RootsJEIPlugin.ENTITY_TYPE, types);
-
-    int row = 0;
-    int column = 0;
-
-    for (int i = 0; i < recipe.loot().size(); i++) {
-      if (i % 4 == 0 && i != 0) {
-        row++;
-        column = 0;
-      }
-      builder.addSlot(RecipeIngredientRole.OUTPUT, 105 + column * 17, 2 + row * 17)
-          .addItemStack(recipe.loot().get(i).output()).setSlotName(String.valueOf(i))
-          .addRichTooltipCallback(this.richestTooltip(recipe));
-      column++;
-    }
   }
 
   @Override
-  public void createRecipeExtras(IRecipeExtrasBuilder builder, AnimalHarvestRecipe recipe, IFocusGroup focuses) {
-    super.createRecipeExtras(builder, recipe, focuses);
-
-    builder.addWidget(new InfoWidget(104 - 11, 2, Component.translatable("roots.jei.animal_harvest.info")));
+  protected void addDevice(IRecipeLayoutBuilder builder, FakeAnimalHarvestRecipe recipe, IFocusGroup iFocusGroup) {
+    builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 80, 26)
+        .addIngredients(Ingredient.of(ModRituals.ANIMAL_HARVEST.get().simple().getRitualIcon()));
   }
 }

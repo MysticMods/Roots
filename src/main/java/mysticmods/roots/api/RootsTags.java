@@ -608,6 +608,8 @@ public class RootsTags {
     public static final TagKey<Ritual> NYI = modTag("nyi");
     public static final TagKey<Ritual> WIP = modTag("wip");
 
+    public static final TagKey<Ritual> CRAFTING = modTag("crafting");
+
     public static final TagKey<Ritual> WILD = modTag("wild");
     public static final TagKey<Ritual> UNITY = modTag("unity");
     public static final TagKey<Ritual> TWILIGHT = modTag("twilight");

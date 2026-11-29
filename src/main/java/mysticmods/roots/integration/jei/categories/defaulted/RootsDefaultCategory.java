@@ -48,7 +48,7 @@ public abstract class RootsDefaultCategory<T extends RootsRecipe<?, ?>> extends 
   public void setRecipe(IRecipeLayoutBuilder builder, T recipe, IFocusGroup iFocusGroup) {
     addInputs(builder, recipe, iFocusGroup, new Pos());
     addOutputs(builder, recipe, iFocusGroup, new Pos());
-    addDevice(builder);
+    addDevice(builder, recipe, iFocusGroup);
   }
 
   protected void addInputs(IRecipeLayoutBuilder builder, T recipe, IFocusGroup iFocusGroup, Pos pos) {
@@ -129,7 +129,7 @@ public abstract class RootsDefaultCategory<T extends RootsRecipe<?, ?>> extends 
     return 4;
   }
 
-  protected abstract void addDevice(IRecipeLayoutBuilder builder);
+  protected abstract void addDevice(IRecipeLayoutBuilder builder, T recipe, IFocusGroup iFocusGroup);
 
   protected ItemStack getTool () {
     return ItemStack.EMPTY;
@@ -154,17 +154,6 @@ public abstract class RootsDefaultCategory<T extends RootsRecipe<?, ?>> extends 
       if (values != null && !values.isEmpty()) {
         ingredients.add(new CustomIngredient<>(RecipeIngredientRole.INPUT, RootsJEIPlugin.CONDITION_INGREDIENT, values, RootsJEIPlugin.CONDITION_RENDERER, CustomIngredient.CONDITION_ITEM_STACK_BUILDER));
       }
-    }
-
-    if (recipe.hasDurabilityCost()) {
-      ItemStack tool = getTool();
-      if (tool.isEmpty()) {
-        throw new IllegalStateException("Recipe has a durability cost but no tool: " + recipe);
-      }
-
-      // TODO: Custom renderer
-      tool.setDamageValue(tool.getMaxDamage() - recipe.getDurabilityCost());
-      ingredients.add(new CustomIngredient<>(RecipeIngredientRole.INPUT, VanillaTypes.ITEM_STACK, List.of(tool)));
     }
 
     return ingredients;
@@ -197,6 +186,18 @@ public abstract class RootsDefaultCategory<T extends RootsRecipe<?, ?>> extends 
       for (ItemStack item : recipe.getOtherOutputs()) {
         outputs.add(new CustomIngredient<>(RecipeIngredientRole.OUTPUT, VanillaTypes.ITEM_STACK, List.of(item)));
       }
+    }
+
+
+    if (recipe.hasDurabilityCost()) {
+      ItemStack tool = getTool();
+      if (tool.isEmpty()) {
+        throw new IllegalStateException("Recipe has a durability cost but no tool: " + recipe);
+      }
+
+      // TODO: Custom renderer
+      tool.setDamageValue(tool.getMaxDamage() - recipe.getDurabilityCost());
+      outputs.add(new CustomIngredient<>(RecipeIngredientRole.INPUT, VanillaTypes.ITEM_STACK, List.of(tool)));
     }
 
     return outputs;

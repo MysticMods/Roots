@@ -2,6 +2,7 @@ package mysticmods.roots.integration.jei.categories.defaulted;
 
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mysticmods.roots.api.RootsTags;
@@ -18,7 +19,7 @@ public abstract class PyreCategory extends RootsDefaultCategory<PyreRecipe> {
   }
 
   @Override
-  protected void addDevice(IRecipeLayoutBuilder builder) {
+  protected void addDevice(IRecipeLayoutBuilder builder, PyreRecipe recipe, IFocusGroup iFocusGroup) {
     builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 80, 26)
         .addIngredients(Ingredient.of(RootsTags.Items.FUNCTIONAL_PYRES));
   }

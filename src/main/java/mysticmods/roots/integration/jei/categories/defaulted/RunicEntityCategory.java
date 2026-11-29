@@ -43,7 +43,7 @@ public class RunicEntityCategory extends RootsDefaultCategory<RunicEntityRecipe>
   }
 
   @Override
-  protected void addDevice(IRecipeLayoutBuilder builder) {
+  protected void addDevice(IRecipeLayoutBuilder builder, RunicEntityRecipe recipe, IFocusGroup iFocusGroup) {
     builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 80, 26)
         .addIngredients(Ingredient.of(RootsTags.Items.RUNIC_SHEARS));
   }

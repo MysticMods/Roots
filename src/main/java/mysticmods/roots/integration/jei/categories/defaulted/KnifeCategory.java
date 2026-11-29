@@ -44,7 +44,7 @@ public class KnifeCategory extends RootsDefaultCategory<KnifeRecipe> {
   }
 
   @Override
-  protected void addDevice(IRecipeLayoutBuilder builder) {
+  protected void addDevice(IRecipeLayoutBuilder builder, KnifeRecipe recipe, IFocusGroup iFocusGroup) {
     builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 47, 25)
         .addIngredients(Ingredient.of(RootsTags.Items.KNIVES));
   }

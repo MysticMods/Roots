@@ -28,7 +28,7 @@ public class RunicBlockCategory extends RootsDefaultCategory<RunicBlockRecipe> {
   }
 
   @Override
-  protected void addDevice(IRecipeLayoutBuilder builder) {
+  protected void addDevice(IRecipeLayoutBuilder builder, RunicBlockRecipe recipe, IFocusGroup iFocusGroup) {
     builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 47, 25)
         .addIngredients(Ingredient.of(RootsTags.Items.RUNIC_SHEARS));
   }
