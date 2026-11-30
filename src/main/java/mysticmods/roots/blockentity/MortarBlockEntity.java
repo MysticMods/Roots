@@ -238,6 +238,7 @@ public class MortarBlockEntity extends UseDelegatedBlockEntity implements Server
       ItemStack popped = inventory.pop();
       if (!popped.isEmpty()) {
         ItemUtil.Spawn.spawnItem(level, getBlockPos(), popped);
+        revalidateRecipe();
       }
       // TODO: This only ever fires IF the hand is empty as otherwise the item consumes the event
     } else if (/*inHand.isEmpty() && */player.isCrouching()) {
@@ -316,6 +317,7 @@ public class MortarBlockEntity extends UseDelegatedBlockEntity implements Server
     } else if ((!onlyMortar() && !cooldowns.isOnCooldown(inHand.getItem())) || (!onlyMortar() && inventory.isEmpty() && inHand.is(RootsTags.Items.MORTAR_ACTIVATION))) {
       // insert
       player.setItemInHand(hand, inventory.insert(inHand));
+      revalidateRecipe();
     } else {
       return InteractionResult.FAIL;
     }
