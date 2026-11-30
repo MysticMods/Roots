@@ -253,7 +253,7 @@ public class GroveCrafterBlockEntity extends UseDelegatedBlockEntity implements 
   }
 
   public GroveCrafting getCrafting(@Nullable Player player, boolean allowEmpty) {
-    return new GroveCrafting(this, player, allowEmpty);
+    return new GroveCrafting(this, player, allowEmpty, false);
   }
 
   @Override
