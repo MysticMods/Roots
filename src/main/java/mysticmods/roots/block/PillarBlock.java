@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -139,6 +140,8 @@ public abstract class PillarBlock extends Block implements SimpleWaterloggedBloc
     }
   }
 
+  public abstract Vec3 getParticleCenter(BlockPos p, BlockState state);
+
   public static class Short extends PillarBlock {
     public static final MapCodec<Block> CODEC = simpleCodec(Short::new);
 
@@ -148,6 +151,7 @@ public abstract class PillarBlock extends Block implements SimpleWaterloggedBloc
         Block.box(3, 0, 3, 13, 3, 13)
     };
 
+
     public Short(Properties builder) {
       super(builder);
     }
@@ -155,6 +159,11 @@ public abstract class PillarBlock extends Block implements SimpleWaterloggedBloc
     @Override
     protected VoxelShape[] getParts() {
       return SHAPES;
+    }
+
+    @Override
+    public Vec3 getParticleCenter(BlockPos p, BlockState state) {
+      return Vec3.atBottomCenterOf(p).subtract(0, (2.5/16), 0);
     }
 
     @Override
@@ -179,6 +188,11 @@ public abstract class PillarBlock extends Block implements SimpleWaterloggedBloc
     @Override
     protected VoxelShape[] getParts() {
       return SHAPES;
+    }
+
+    @Override
+    public Vec3 getParticleCenter(BlockPos p, BlockState state) {
+      return Vec3.atBottomCenterOf(p).add(0, (5.5/16), 0);
     }
 
     @Override

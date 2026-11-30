@@ -42,13 +42,16 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.ItemAbility;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class PyreBlock extends UseDelegatedBlock implements EntityBlock, SimpleWaterloggedBlock {
   // Active -> flames of some description
@@ -200,25 +203,24 @@ public class PyreBlock extends UseDelegatedBlock implements EntityBlock, SimpleW
       }
 
       BoundingBox bb = PyreBlockEntity.getPyreBoundingBox().moved(pPos.getX(), pPos.getY(), pPos.getZ());
-      List<BlockPos> positions = BlockPos.betweenClosedStream(bb).filter(p -> {
+      Set<Vec3> particleSources = new HashSet<>();
+      BlockPos.betweenClosedStream(bb).forEach(p -> {
         BlockState state = pLevel.getBlockState(p);
-        return state.is(RootsTags.Blocks.PILLARS) && state.hasProperty(StateProperties.GroveStone.PART) && state.getValue(StateProperties.GroveStone.PART) == StateProperties.Part.TOP;
-      }).map(BlockPos::immutable).toList();
+        if (state.is(RootsTags.Blocks.PILLARS) && state.hasProperty(PillarBlock.PART) && state.getValue(PillarBlock.PART) == StateProperties.Part.TOP) {
+          particleSources.add(((PillarBlock) state.getBlock()).getParticleCenter(p, state));
+        }
+      });
 
-      for (BlockPos pos : positions) {
+      for (Vec3 pos : particleSources) {
         if (pRandom.nextInt(16) == 0) {
-          double nx = (float) pos.getX() + 0.5f + pRandom.nextFloat() - 0.5f;
-          double ny = (float) pos.getY() + 0.5f + pRandom.nextFloat() - 0.5f;
-          double nz = (float) pos.getZ() + 0.5f + pRandom.nextFloat() - 0.5f;
+          double ty = y + 1.2;
           pLevel.addParticle(
-              RootsParticleOptions.builder(
-                  ModParticles.PYRE_LEAF).color(pRandom.nextBoolean() ? 0x7abb75 : 0x2b6322).build(),
-              x,
-              y + 1.5,
-              z,
-              (nx - x),
-              (ny - y),
-              (nz - z)
+              RootsParticleOptions.builder(ModParticles.PYRE_LEAF)
+                  .color(pRandom.nextBoolean() ? 0x7abb75 : 0x2b6322).build(),
+              x, ty, z,
+              pos.x - x,
+              pos.y - ty,
+              pos.z - z
           );
         }
       }

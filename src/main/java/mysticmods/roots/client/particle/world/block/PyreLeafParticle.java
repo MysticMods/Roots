@@ -26,6 +26,11 @@ public class PyreLeafParticle extends FlyTowardsPositionParticle {
   }
 
   @Override
+  public int getLightColor(float partialTick) {
+    return 240;
+  }
+
+  @Override
   public void tick() {
     super.tick();
     if (!this.removed) {
