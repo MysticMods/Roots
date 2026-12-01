@@ -25,15 +25,13 @@ import java.util.stream.Stream;
 public class FakeBloomingRecipe extends RootsRecipe<ItemStackHandler, SimpleWorldCrafting> {
   private final TagKey<Block> tag;
   private final NonNullList<Ingredient> input;
-  private final List<ItemStack> output;
+  private final Ingredient output;
 
-  public FakeBloomingRecipe(@Nullable Ingredient input, List<ItemStack> output, TagKey<Block> tag) {
+  public FakeBloomingRecipe(@Nullable Ingredient input, Ingredient output, TagKey<Block> tag) {
     super(new BaseRecipeData());
     this.tag = tag;
     this.input = input == null ? NonNullList.create() : NonNullList.copyOf(List.of(input));
     this.output = output;
-/*    this.input = Ingredient.of(BuiltInRegistries.BLOCK.getTag(tag).map(HolderSet::stream).orElse(Stream.empty())
-        .map(Holder::value).map(ItemStack::new).filter(o -> !o.isEmpty()));*/
   }
 
   @Override
@@ -55,8 +53,7 @@ public class FakeBloomingRecipe extends RootsRecipe<ItemStackHandler, SimpleWorl
     return null;
   }
 
-  @Override
-  public List<ItemStack> getOtherOutputs() {
+  public Ingredient getOutput () {
     return output;
   }
 
@@ -71,11 +68,9 @@ public class FakeBloomingRecipe extends RootsRecipe<ItemStackHandler, SimpleWorl
     List<ItemStack> mainOutput = BuiltInRegistries.BLOCK.getTag(RootsTags.Blocks.BLOOMING_ELIGIBLE_FLOWERS)
         .map(HolderSet::stream).orElse(Stream.empty()).filter(o -> !o.is(RootsTags.Blocks.BLOOMING_INELIGIBLE_BLOCKS))
         .map(Holder::value).map(ItemStack::new).filter(o -> !o.isEmpty()).toList();
-    result.add(new FakeBloomingRecipe(null, mainOutput, RootsTags.Blocks.BLOOMING_ELIGIBLE_FLOWERS));
+    result.add(new FakeBloomingRecipe(null, Ingredient.of(mainOutput.toArray(ItemStack[]::new)), RootsTags.Blocks.BLOOMING_ELIGIBLE_FLOWERS));
 
-    BuiltInRegistries.BLOCK.getTag(RootsTags.Blocks.BLOOMING_ELIGIBLE_PEDESTAL_FLOWERS).map(HolderSet::stream).orElse(Stream.empty()).filter(o -> !o.is(RootsTags.Blocks.BLOOMING_INELIGIBLE_BLOCKS)).map(Holder::value).forEach(o -> {
-      result.add(new FakeBloomingRecipe(Ingredient.of(o), List.of(new ItemStack(o)), RootsTags.Blocks.BLOOMING_ELIGIBLE_PEDESTAL_FLOWERS));
-    });
+    BuiltInRegistries.BLOCK.getTag(RootsTags.Blocks.BLOOMING_ELIGIBLE_PEDESTAL_FLOWERS).map(HolderSet::stream).orElse(Stream.empty()).filter(o -> !o.is(RootsTags.Blocks.BLOOMING_INELIGIBLE_BLOCKS)).map(Holder::value).forEach(o -> result.add(new FakeBloomingRecipe(Ingredient.of(o), Ingredient.of(new ItemStack(o)), RootsTags.Blocks.BLOOMING_ELIGIBLE_PEDESTAL_FLOWERS)));
 
     return result;
   }
