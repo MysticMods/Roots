@@ -56,7 +56,6 @@ import mysticmods.roots.inventory.fake.GroveContainer;
 import mysticmods.roots.inventory.fake.MortarContainer;
 import mysticmods.roots.inventory.fake.PyreContainer;
 import mysticmods.roots.inventory.fake.TransmuterContainer;
-import mysticmods.roots.recipe.AnimalHarvestRecipe;
 import mysticmods.roots.recipe.fake.*;
 import mysticmods.roots.recipe.grove.GroveRecipe;
 import mysticmods.roots.recipe.knife.KnifeRecipe;
@@ -140,6 +139,7 @@ public class RootsJEIPlugin implements IModPlugin {
   public static final RecipeType<FakeEntityInteractionRecipe> ENTITY_INTERACTION_TYPE = new RecipeType<>(RootsAPI.rl("entity_interaction_recipe"), FakeEntityInteractionRecipe.class);
   public static final RecipeType<GroveBlockPowerRecipe> GROVE_POWER_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("grove_power_recipe"), GroveBlockPowerRecipe.class);
   public static final RecipeType<GroveEntityPowerRecipe> GROVE_ENTITY_POWER_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("grove_entity_power_recipe"), GroveEntityPowerRecipe.class);
+  public static final RecipeType<FakeBloomingRecipe> BLOOMING_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("blooming_ritual_recipe"), FakeBloomingRecipe.class);
 
   private static final Map<Class<?>, RecipeType<?>> recipeTypeMap = Map.of(
       MortarContainer.class, MORTAR_RECIPE_TYPE,
@@ -174,6 +174,7 @@ public class RootsJEIPlugin implements IModPlugin {
     registration.addRecipeCategories(new EntityInteractionCategory(guiHelper));
     registration.addRecipeCategories(new GrovePowerCategory(guiHelper));
     registration.addRecipeCategories(new EntityGrovePowerCategory(guiHelper));
+    registration.addRecipeCategories(new BloomingCategory(guiHelper));
 
     INFO_DRAWABLE = guiHelper.drawableBuilder(RootsAPI.rl("textures/gui/jei/info.png"), 0, 0, 9, 11)
         .setTextureSize(9, 11).build();
@@ -269,6 +270,7 @@ public class RootsJEIPlugin implements IModPlugin {
     registration.addRecipes(ENTITY_INTERACTION_TYPE, entityInteractionRecipes);
     registration.addRecipes(GROVE_POWER_RECIPE_TYPE, GroveBlockPowerRecipe.generate());
     registration.addRecipes(GROVE_ENTITY_POWER_RECIPE_TYPE, GroveEntityPowerRecipe.generate());
+    registration.addRecipes(BLOOMING_RECIPE_TYPE, FakeBloomingRecipe.getRecipes());
   }
 
   @Override
@@ -288,6 +290,7 @@ public class RootsJEIPlugin implements IModPlugin {
     registration.addRecipeCatalyst(Items.GLASS_BOTTLE, ENTITY_INTERACTION_TYPE);
     registration.addRecipeCatalysts(GROVE_POWER_RECIPE_TYPE, ModItems.ELEMENTAL_GROVE_STONE.get(), ModItems.UNITY_GROVE_STONE.get(), ModItems.WILD_GROVE_STONE.get(), ModItems.TWILIGHT_GROVE_STONE.get(), ModItems.ANIMATE_GROVE_STONE.get(), ModItems.CULTIVATION_GROVE_STONE.get(), ModItems.FUNGAL_GROVE_STONE.get());
     registration.addRecipeCatalysts(GROVE_ENTITY_POWER_RECIPE_TYPE, ModItems.ELEMENTAL_GROVE_STONE.get(), ModItems.UNITY_GROVE_STONE.get(), ModItems.WILD_GROVE_STONE.get(), ModItems.TWILIGHT_GROVE_STONE.get(), ModItems.ANIMATE_GROVE_STONE.get(), ModItems.CULTIVATION_GROVE_STONE.get(), ModItems.FUNGAL_GROVE_STONE.get());
+    registration.addRecipeCatalysts(BLOOMING_RECIPE_TYPE, ModItems.RITUAL_PEDESTAL.get(), ModItems.REINFORCED_RITUAL_PEDESTAL.get(), ModItems.RITUAL_BLOOMING.get());
   }
 
   @Override

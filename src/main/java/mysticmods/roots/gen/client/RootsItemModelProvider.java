@@ -1,7 +1,7 @@
 package mysticmods.roots.gen.client;
 
 import mysticmods.roots.api.RootsAPI;
-import mysticmods.roots.event.setup.ClientSetup;
+import mysticmods.roots.client.ClientSetup;
 import mysticmods.roots.init.ModBlocks;
 import mysticmods.roots.init.ModItems;
 import mysticmods.roots.init.ModSpells;

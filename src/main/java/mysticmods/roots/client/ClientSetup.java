@@ -1,4 +1,4 @@
-package mysticmods.roots.event.setup;
+package mysticmods.roots.client;
 
 import com.google.common.collect.Maps;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
@@ -9,10 +9,6 @@ import mysticmods.roots.api.block.ExtraSkullTypes;
 import mysticmods.roots.api.client.RootsClientAPI;
 import mysticmods.roots.api.datacomponent.SpellStorage;
 import mysticmods.roots.api.spell.ISpellInstance;
-import mysticmods.roots.client.RenderTickHandler;
-import mysticmods.roots.client.RenderUtil;
-import mysticmods.roots.client.RootsRenderTypes;
-import mysticmods.roots.client.RootsShaders;
 import mysticmods.roots.client.blockentity.*;
 import mysticmods.roots.client.gui.layer.*;
 import mysticmods.roots.client.gui.screen.*;
