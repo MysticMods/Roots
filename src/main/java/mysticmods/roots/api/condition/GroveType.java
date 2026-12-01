@@ -16,6 +16,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
 public record GroveType(String name, TagKey<Grove> grove, TagKey<Block> tag, TagKey<Item> itemTag) {
+  public static final GroveType ACTIVATABLE = new GroveType("activatable", RootsTags.Groves.ANY_ACTIVATABLE, RootsTags.Blocks.GROVE_STONES_ACTIVATABLE, RootsTags.Items.GROVE_STONES_ACTIVATABLE);
   public static final GroveType ANY = new GroveType("any", RootsTags.Groves.ANY, RootsTags.Blocks.GROVE_STONES, RootsTags.Items.GROVE_STONES);
   public static final GroveType ANIMATE = new GroveType("animate", RootsTags.Groves.ANIMATE, RootsTags.Blocks.GROVE_STONE_ANIMATE, RootsTags.Items.GROVE_STONE_ANIMATE);
   public static final GroveType ELEMENTAL = new GroveType("elemental", RootsTags.Groves.ELEMENTAL, RootsTags.Blocks.GROVE_STONE_ELEMENTAL, RootsTags.Items.GROVE_STONE_ELEMENTAL);

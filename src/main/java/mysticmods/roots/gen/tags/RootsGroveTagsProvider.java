@@ -31,7 +31,9 @@ public final class RootsGroveTagsProvider extends IntrinsicHolderTagsProvider<Gr
     tag(RootsTags.Groves.FUNGAL).add(ModGroves.FUNGAL.get());
     //noinspection unchecked
     tag(RootsTags.Groves.ANY).addTags(RootsTags.Groves.UNITY, RootsTags.Groves.ELEMENTAL, RootsTags.Groves.ANIMATE, RootsTags.Groves.TWILIGHT, RootsTags.Groves.CULTIVATION, RootsTags.Groves.FUNGAL, RootsTags.Groves.WILD);
-    tag(RootsTags.Groves.ANY_POWERABLE).addTag(RootsTags.Groves.ANY);
+    //noinspection unchecked
+    tag(RootsTags.Groves.ANY_ACTIVATABLE).addTags(RootsTags.Groves.UNITY, RootsTags.Groves.ELEMENTAL, RootsTags.Groves.ANIMATE, RootsTags.Groves.TWILIGHT, RootsTags.Groves.CULTIVATION, RootsTags.Groves.FUNGAL);
+    tag(RootsTags.Groves.ANY_POWERABLE).addTag(RootsTags.Groves.ANY_ACTIVATABLE).addTag(RootsTags.Groves.WILD);
     //noinspection unchecked
     tag(RootsTags.Groves.CARES_ABOUT_PACIFIST).addTags(RootsTags.Groves.ANIMATE, RootsTags.Groves.TWILIGHT);
   }

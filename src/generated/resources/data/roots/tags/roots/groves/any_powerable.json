@@ -1,5 +1,6 @@
 {
   "values": [
-    "#roots:any"
+    "#roots:any_activatable",
+    "#roots:wild"
   ]
 }

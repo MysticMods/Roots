@@ -1,0 +1,9 @@
+{
+  "type": "roots:grove_stone_condition",
+  "itemTag": "roots:grove_stones/activatable",
+  "rankRange": {
+    "maximum": "third"
+  },
+  "state": "any",
+  "tag": "roots:grove_stones/activatable"
+}

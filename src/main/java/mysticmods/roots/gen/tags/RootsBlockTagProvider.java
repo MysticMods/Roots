@@ -68,7 +68,8 @@ public final class RootsBlockTagProvider extends BlockTagsProvider {
     this.tag(BlockTags.WOODEN_TRAPDOORS).add(WILDWOOD_TRAPDOOR.get());
     this.tag(BlockTags.BEACON_BASE_BLOCKS).add(SILVER_BLOCK.get());
     this.tag(BlockTags.NEEDS_IRON_TOOL)
-        .add(RUNED_OBSIDIAN.get(), CHISELED_RUNED_OBSIDIAN.get(), RUNED_BRICK.get(), RUNED_TILE.get(), SILVER_ORE.get(), DEEPSLATE_SILVER_ORE.get(), SILVER_BLOCK.get()).addTag(RootsTags.Blocks.RUNED_OBSIDIAN_PILLARS);
+        .add(RUNED_OBSIDIAN.get(), CHISELED_RUNED_OBSIDIAN.get(), RUNED_BRICK.get(), RUNED_TILE.get(), SILVER_ORE.get(), DEEPSLATE_SILVER_ORE.get(), SILVER_BLOCK.get())
+        .addTag(RootsTags.Blocks.RUNED_OBSIDIAN_PILLARS);
     this.tag(BlockTags.DRAGON_IMMUNE)
         .add(RUNED_OBSIDIAN.get(), CHISELED_RUNED_OBSIDIAN.get(), RUNED_BRICK.get(), RUNED_TILE.get(), RUNED_STAIRS.get(), RUNED_TILE_STAIRS.get(), RUNED_BRICK_STAIRS.get(), RUNED_SLAB.get(), RUNED_BRICK_SLAB.get(), RUNED_TILE_SLAB.get(), RUNED_BUTTON.get(), RUNED_TILE_BUTTON.get(), RUNED_BRICK_BUTTON.get(), RUNED_PRESSURE_PLATE.get(), RUNED_TILE_PRESSURE_PLATE.get(), RUNED_BRICK_PRESSURE_PLATE.get(), RUNED_WALL.get(), RUNED_BRICK_WALL.get(), RUNED_TILE_WALL.get(), REINFORCED_RITUAL_PEDESTAL.get(), REINFORCED_PYRE.get(), REINFORCED_SOUL_PYRE.get(), SHORT_RUNED_OBSIDIAN_PILLAR.get(), TALL_RUNED_OBSIDIAN_PILLAR.get());
     this.tag(BlockTags.WITHER_IMMUNE)
@@ -126,11 +127,15 @@ public final class RootsBlockTagProvider extends BlockTagsProvider {
 
     this.tag(RootsTags.Blocks.GROVE_MOSS).add(CREEPING_GROVE_MOSS.get(), HANGING_GROVE_MOSS.get());
 
-    this.tag(RootsTags.Blocks.RUNED_OBSIDIAN_PILLARS).addTag(RootsTags.Blocks.SHORT_RUNED_OBSIDIAN_PILLARS).addTag(RootsTags.Blocks.TALL_RUNED_OBSIDIAN_PILLARS);
-    this.tag(RootsTags.Blocks.RUNESTONE_PILLARS).addTag(RootsTags.Blocks.SHORT_RUNESTONE_PILLARS).addTag(RootsTags.Blocks.TALL_RUNESTONE_PILLARS);
+    this.tag(RootsTags.Blocks.RUNED_OBSIDIAN_PILLARS).addTag(RootsTags.Blocks.SHORT_RUNED_OBSIDIAN_PILLARS)
+        .addTag(RootsTags.Blocks.TALL_RUNED_OBSIDIAN_PILLARS);
+    this.tag(RootsTags.Blocks.RUNESTONE_PILLARS).addTag(RootsTags.Blocks.SHORT_RUNESTONE_PILLARS)
+        .addTag(RootsTags.Blocks.TALL_RUNESTONE_PILLARS);
     this.tag(RootsTags.Blocks.PILLARS).addTag(RootsTags.Blocks.SHORT_PILLARS).addTag(RootsTags.Blocks.TALL_PILLARS);
-    this.tag(RootsTags.Blocks.SHORT_PILLARS).addTag(RootsTags.Blocks.SHORT_RUNED_OBSIDIAN_PILLARS).addTag(RootsTags.Blocks.SHORT_RUNESTONE_PILLARS);
-    this.tag(RootsTags.Blocks.TALL_PILLARS).addTag(RootsTags.Blocks.TALL_RUNED_OBSIDIAN_PILLARS).addTag(RootsTags.Blocks.TALL_RUNESTONE_PILLARS);
+    this.tag(RootsTags.Blocks.SHORT_PILLARS).addTag(RootsTags.Blocks.SHORT_RUNED_OBSIDIAN_PILLARS)
+        .addTag(RootsTags.Blocks.SHORT_RUNESTONE_PILLARS);
+    this.tag(RootsTags.Blocks.TALL_PILLARS).addTag(RootsTags.Blocks.TALL_RUNED_OBSIDIAN_PILLARS)
+        .addTag(RootsTags.Blocks.TALL_RUNESTONE_PILLARS);
 
     this.tag(RootsTags.Blocks.SHORT_RUNESTONE_PILLARS).add(SHORT_RUNESTONE_PILLAR.get());
     this.tag(RootsTags.Blocks.SHORT_RUNED_OBSIDIAN_PILLARS).add(SHORT_RUNED_OBSIDIAN_PILLAR.get());
@@ -145,7 +150,9 @@ public final class RootsBlockTagProvider extends BlockTagsProvider {
     this.tag(RootsTags.Blocks.GROVE_STONE_FUNGAL).add(FUNGAL_GROVE_STONE.get());
     this.tag(RootsTags.Blocks.GROVE_STONE_ELEMENTAL).add(ELEMENTAL_GROVE_STONE.get());
     this.tag(RootsTags.Blocks.GROVE_STONES)
-        .addTags(RootsTags.Blocks.GROVE_STONE_WILD, RootsTags.Blocks.GROVE_STONE_ANIMATE, RootsTags.Blocks.GROVE_STONE_UNITY, RootsTags.Blocks.GROVE_STONE_CULTIVATION, RootsTags.Blocks.GROVE_STONE_TWILIGHT, RootsTags.Blocks.GROVE_STONE_FUNGAL, RootsTags.Blocks.GROVE_STONE_ELEMENTAL);
+        .addTags(RootsTags.Blocks.GROVE_STONE_WILD, RootsTags.Blocks.GROVE_STONES_ACTIVATABLE);
+    this.tag(RootsTags.Blocks.GROVE_STONES_ACTIVATABLE)
+        .addTags(RootsTags.Blocks.GROVE_STONE_ANIMATE, RootsTags.Blocks.GROVE_STONE_UNITY, RootsTags.Blocks.GROVE_STONE_CULTIVATION, RootsTags.Blocks.GROVE_STONE_TWILIGHT, RootsTags.Blocks.GROVE_STONE_FUNGAL, RootsTags.Blocks.GROVE_STONE_ELEMENTAL);
     this.tag(RootsTags.Blocks.RED_HUTS).add(RED_FAIRY_HUT.get());
     this.tag(RootsTags.Blocks.BROWN_HUTS).add(BROWN_FAIRY_HUT.get());
     this.tag(RootsTags.Blocks.BAFFLECAP_HUTS).add(BAFFLECAP_FAIRY_HUT.get());
@@ -305,7 +312,8 @@ public final class RootsBlockTagProvider extends BlockTagsProvider {
     tag(RootsTags.Blocks.GROVE_CONSUMERS).addTag(RootsTags.Blocks.HUTS)
         .add(ENCHANTED_TURF.get(), FUNGAL_TRANSMUTER.get(), FURNACE_AMPLIFIER.get());
     tag(RootsTags.Blocks.TEMPORARY_GROVE_CONSUMERS).add(FUNGAL_TRANSMUTER.get());
-    tag(RootsTags.Blocks.CONSTANT_GROVE_CONSUMERS).addTag(RootsTags.Blocks.HUTS).add(ENCHANTED_TURF.get(), FURNACE_AMPLIFIER.get());
+    tag(RootsTags.Blocks.CONSTANT_GROVE_CONSUMERS).addTag(RootsTags.Blocks.HUTS)
+        .add(ENCHANTED_TURF.get(), FURNACE_AMPLIFIER.get());
 
     tag(RootsTags.Blocks.NETHER_DOORS).add(Blocks.CRIMSON_DOOR, Blocks.WARPED_DOOR);
 

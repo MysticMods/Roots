@@ -156,6 +156,7 @@ public final class RootsItemTagsProvider extends ItemTagsProvider {
     this.copy(RootsTags.Blocks.WILDWOOD_PLANKS, RootsTags.Items.WILDWOOD_PLANKS);
     this.copy(RootsTags.Blocks.WILDWOOD_CHESTS, RootsTags.Items.WILDWOOD_CHESTS);
     this.copy(RootsTags.Blocks.GROVE_STONES, RootsTags.Items.GROVE_STONES);
+    this.copy(RootsTags.Blocks.GROVE_STONES_ACTIVATABLE, RootsTags.Items.GROVE_STONES_ACTIVATABLE);
     this.copy(RootsTags.Blocks.GROVE_STONE_ANIMATE, RootsTags.Items.GROVE_STONE_ANIMATE);
     this.copy(RootsTags.Blocks.GROVE_STONE_ELEMENTAL, RootsTags.Items.GROVE_STONE_ELEMENTAL);
     this.copy(RootsTags.Blocks.GROVE_STONE_UNITY, RootsTags.Items.GROVE_STONE_UNITY);

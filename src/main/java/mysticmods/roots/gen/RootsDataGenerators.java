@@ -7,6 +7,7 @@ import mysticmods.roots.api.RootsTags;
 import mysticmods.roots.api.condition.GroveType;
 import mysticmods.roots.api.condition.PillarType;
 import mysticmods.roots.api.grove.Rank;
+import mysticmods.roots.api.grove.RankRange;
 import mysticmods.roots.api.registry.RootsRegistries;
 import mysticmods.roots.api.test.world.PartialBlockState;
 import mysticmods.roots.api.test.world.PartialBlockStateMatchWorldTest;
@@ -360,6 +361,7 @@ public final class RootsDataGenerators {
                   bootstrap.register(ModConditions.TWILIGHT_RANK_4, new GroveRankReputation(ModGroves.TWILIGHT.get(), Rank.FOURTH));
 
                   bootstrap.register(ModConditions.ANY_GROVE_STONE, new GroveStoneCondition(GroveType.ANY, GroveStoneCondition.GroveStoneState.ANY));
+                  bootstrap.register(ModConditions.ANY_ACTIVATABLE_GROVE_STONE, new GroveStoneCondition(GroveType.ACTIVATABLE, GroveStoneCondition.GroveStoneState.ANY, RankRange.maximum(Rank.THIRD)));
                   bootstrap.register(ModConditions.ANY_GROVE_STONE_ACTIVE, new GroveStoneCondition(GroveType.ANY, GroveStoneCondition.GroveStoneState.ACTIVE));
                   bootstrap.register(ModConditions.ANY_GROVE_STONE_INACTIVE, new GroveStoneCondition(GroveType.ANY, GroveStoneCondition.GroveStoneState.INACTIVE));
                   bootstrap.register(ModConditions.FUNGAL_GROVE_STONE_ACTIVE, new GroveStoneCondition(GroveType.FUNGAL, GroveStoneCondition.GroveStoneState.ACTIVE));

@@ -30,6 +30,7 @@ public class ModConditions {
   public static final ResourceKey<ICondition> TALL_PILLAR = key("tall_pillar");
   public static final ResourceKey<ICondition> ANY_PILLAR = key("any_pillar");
 
+  public static final ResourceKey<ICondition> ANY_ACTIVATABLE_GROVE_STONE = key("activatable_grove_stone");
   public static final ResourceKey<ICondition> ANY_GROVE_STONE_ACTIVE = key("active_grove_stone");
   public static final ResourceKey<ICondition> UNITY_GROVE_STONE_ACTIVE = key("active_unity_grove_stone");
   public static final ResourceKey<ICondition> FUNGAL_GROVE_STONE_ACTIVE = key("active_fungal_grove_stone");

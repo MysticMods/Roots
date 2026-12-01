@@ -142,6 +142,8 @@
   "block.roots.witch_head": "Witch Head",
   "block.roots.zombie_villager_head": "Zombie Villager Head",
   "block.roots.zombified_piglin_head": "Zombified Piglin Head",
+  "condition.roots.activatable_grove_stone": "Any Inactive Or Upgradeable Grove Stone",
+  "condition.roots.activatable_grove_stone.description": "Any active Grove Stone below the fourth rank, or any non-wild inactive Grove Stone.",
   "condition.roots.active_fungal_grove_stone": "Active Fungal Grove Stone",
   "condition.roots.active_fungal_grove_stone.description": "A Fungal Grove Stone that has been activated by the ritual Grove Supplication.",
   "condition.roots.active_grove_stone": "Active Grove Stone",

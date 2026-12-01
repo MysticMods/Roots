@@ -321,6 +321,8 @@ public final class RootsLangProvider extends LanguageProvider {
     addCondition(ModConditions.ANY_GROVE_STONE_INACTIVE, "description", "A Grove Stone that has not yet been activated.");
     addCondition(ModConditions.ANY_GROVE_STONE, "Any Grove Stone");
     addCondition(ModConditions.ANY_GROVE_STONE, "description", "A Grove Stone of any kind, active or inactive.");
+    addCondition(ModConditions.ANY_ACTIVATABLE_GROVE_STONE, "Any Inactive Or Upgradeable Grove Stone");
+    addCondition(ModConditions.ANY_ACTIVATABLE_GROVE_STONE, "description", "Any active Grove Stone below the fourth rank, or any non-wild inactive Grove Stone.");
     addCondition(ModConditions.TALL_PILLAR, "Tall Pillar");
     addCondition(ModConditions.TALL_PILLAR, "description", "A tall pillar constructed from runestone or runed obsidian.");
     addCondition(ModConditions.SHORT_PILLAR, "Short Pillar");

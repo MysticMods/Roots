@@ -46,6 +46,10 @@ itemTag, Optional<RankRange> rankRange)
     this(grove.tag(), state, grove.itemTag(), Optional.of(RankRange.minimum(minimumRank)));
   }
 
+  public GroveStoneCondition(GroveType grove, GroveStoneState state, RankRange maximum) {
+    this(grove.tag(), state, grove.itemTag(), Optional.of(maximum));
+  }
+
   @Override
   public MapCodec<? extends ICondition> codec() {
     return MAP_CODEC;

@@ -87,6 +87,7 @@ public class RootsTags {
     public static final TagKey<Block> GROVE_STONE_UNITY = modTag("grove_stones/unity");
     public static final TagKey<Block> GROVE_STONE_FUNGAL = modTag("grove_stones/fungal");
     public static final TagKey<Block> GROVE_STONE_CULTIVATION = modTag("grove_stones/cultivation");
+    public static final TagKey<Block> GROVE_STONES_ACTIVATABLE = modTag("grove_stones/activatable");
 
     // Catalyst plates, offering plates and incense plates
     public static final TagKey<Block> PEDESTALS = modTag("pedestals");
@@ -321,6 +322,7 @@ public class RootsTags {
     public static final TagKey<Item> WILDWOOD_PLANKS = modTag("planks/wildwood");
     public static final TagKey<Item> WILDWOOD_CHESTS = modTag("chests/wildwood");
     public static final TagKey<Item> GROVE_STONES = modTag("grove_stones");
+    public static final TagKey<Item> GROVE_STONES_ACTIVATABLE = modTag("grove_stones/activatable");
     public static final TagKey<Item> GROVE_STONE_WILD = modTag("grove_stones/wild");
     public static final TagKey<Item> GROVE_STONE_ANIMATE = modTag("grove_stones/animate");
     public static final TagKey<Item> GROVE_STONE_TWILIGHT = modTag("grove_stones/twilight");
@@ -755,6 +757,7 @@ public class RootsTags {
   public static class Groves extends RootsTags {
     public static final TagKey<Grove> ANY = modTag("any");
     public static final TagKey<Grove> ANY_POWERABLE = modTag("any_powerable");
+    public static final TagKey<Grove> ANY_ACTIVATABLE = modTag("any_activatable");
     public static final TagKey<Grove> WILD = modTag("wild");
     public static final TagKey<Grove> UNITY = modTag("unity");
     public static final TagKey<Grove> TWILIGHT = modTag("twilight");
@@ -767,6 +770,7 @@ public class RootsTags {
     public static final TagKey<Grove> CARES_ABOUT_PACIFIST = modTag("cares_about_pacifist");
 
     public static final TagKey<Item> ANY_GROVE_STONE = modItemTag("grove_stone/any");
+    public static final TagKey<Item> ANY_ACTIVATABLE_GROVE_STONE = modItemTag("grove_stone/any_activatable");
     public static final TagKey<Item> ANY_POWERABLE_GROVE_STONE = modItemTag("grove_stone/any_powerable");
     public static final TagKey<Item> WILD_GROVE_STONE = modItemTag("grove_stone/wild");
     public static final TagKey<Item> UNITY_GROVE_STONE = modItemTag("grove_stone/unity");
@@ -781,6 +785,7 @@ public class RootsTags {
     static {
       GROVE_MAP.put(ANY, ANY_GROVE_STONE);
       GROVE_MAP.put(ANY_POWERABLE, ANY_POWERABLE_GROVE_STONE);
+      GROVE_MAP.put(ANY_ACTIVATABLE, ANY_ACTIVATABLE_GROVE_STONE);
       GROVE_MAP.put(WILD, WILD_GROVE_STONE);
       GROVE_MAP.put(UNITY, UNITY_GROVE_STONE);
       GROVE_MAP.put(TWILIGHT, TWILIGHT_GROVE_STONE);
@@ -791,11 +796,13 @@ public class RootsTags {
       GROVE_MAP.put(HOLLOW, ELEMENTAL_GROVE_STONE);
     }
 
+    @Deprecated(forRemoval = true)
     public static TagKey<Item> getGroveStoneTag(Grove grove) {
       var name = grove.builtInRegistryHolder().getKey().location().getPath();
       return GROVE_MAP.getOrDefault(modTag(name), modItemTag("grove_stone/" + name));
     }
 
+    @Deprecated(forRemoval = true)
     public static TagKey<Item> getGroveStoneTag(TagKey<Grove> groveTag) {
       return GROVE_MAP.computeIfAbsent(groveTag, k -> modItemTag("grove_stone/" + k.location().getPath()));
     }

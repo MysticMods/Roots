@@ -2,7 +2,7 @@
   "type": "roots:pyre",
   "data": {
     "conditions": [
-      "roots:any_grove_stone"
+      "roots:activatable_grove_stone"
     ],
     "ingredients": [
       {
