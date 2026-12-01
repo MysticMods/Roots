@@ -531,6 +531,7 @@ public final class RootsLangProvider extends LanguageProvider {
     addBlock(ModBlocks.VILLAGER_HEAD);
     addBlock(ModBlocks.WANDERING_TRADER_HEAD);
     addBlock(ModBlocks.IRON_GOLEM_HEAD);
+    addBlock(ModBlocks.DECORATIVE_ANTLERS);
 
 
     // Some potential duplicates with ModBlocks

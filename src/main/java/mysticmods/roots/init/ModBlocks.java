@@ -423,6 +423,8 @@ public class ModBlocks {
   public static final DeferredHolder<Block, ShapedWallSkullBlock> IRON_GOLEM_WALL_HEAD = BLOCKS.register("iron_golem_wall_head", () -> new ShapedWallSkullBlock(ExtraSkullTypes.IRON_GOLEM, BlockBehaviour.Properties.of()
       .strength(1.0F).lootFrom(ModBlocks.IRON_GOLEM_HEAD).pushReaction(PushReaction.DESTROY)));
 
+  public static final DeferredHolder<Block, AntlersBlock> DECORATIVE_ANTLERS = BLOCKS.register("decorative_antlers", () -> new AntlersBlock(BlockBehaviour.Properties.of().strength(1.0f).pushReaction(PushReaction.DESTROY)));
+
   private static boolean never(BlockState state, BlockGetter blockGetter, BlockPos pos) {
     return false;
   }

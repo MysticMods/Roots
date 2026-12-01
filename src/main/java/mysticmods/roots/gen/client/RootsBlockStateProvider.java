@@ -346,7 +346,8 @@ public final class RootsBlockStateProvider extends BlockStateProvider {
     getVariantBuilder(ModBlocks.STONE_ALTAR.get()).forAllStates(state -> ConfiguredModel.builder()
         .modelFile(stoneAltar).build());*/
 
-    ModelFile pylon = models().withExistingParent(ModBlocks.FURNACE_AMPLIFIER.getKey().location().getPath(), modLoc("block/complex/pylon"));
+    ModelFile pylon = models().withExistingParent(ModBlocks.FURNACE_AMPLIFIER.getKey().location()
+        .getPath(), modLoc("block/complex/pylon"));
     getVariantBuilder(ModBlocks.FURNACE_AMPLIFIER.get()).forAllStates(state -> {
       Direction facing = state.getValue(ButtonBlock.FACING);
       AttachFace face = state.getValue(ButtonBlock.FACE);
@@ -361,7 +362,8 @@ public final class RootsBlockStateProvider extends BlockStateProvider {
 
     ModelFile mortar = models().withExistingParent("mortar", modLoc("block/complex/mortar"));
     ModelFile mortarWithPestle = models().withExistingParent("mortar_with_pestle", modLoc("block/complex/mortar_pestle"));
-    getVariantBuilder(ModBlocks.MORTAR.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(state.getValue(MortarBlock.PESTLE_INSIDE) ? mortarWithPestle : mortar)
+    getVariantBuilder(ModBlocks.MORTAR.get()).forAllStates(state -> ConfiguredModel.builder()
+        .modelFile(state.getValue(MortarBlock.PESTLE_INSIDE) ? mortarWithPestle : mortar)
         .build());
 
     ModelFile pyre = models().withExistingParent("pyre", modLoc("block/complex/pyre")).renderType("cutout");
@@ -458,6 +460,19 @@ public final class RootsBlockStateProvider extends BlockStateProvider {
           return ConfiguredModel.builder()
               .modelFile(fungalTransmuter)
               .rotationY(dir.getAxis().isVertical() ? 0 : (int) dir.toYRot())
+              .build();
+        });
+
+    ModelFile.ExistingModelFile existingAntlers = models().getExistingFile(modLoc("block/decorative_antlers"));
+
+    getVariantBuilder(ModBlocks.DECORATIVE_ANTLERS.get())
+        .forAllStates((state) -> {
+          Direction dir = state.getValue(AntlersBlock.FACING);
+
+          return ConfiguredModel.builder()
+              .modelFile(existingAntlers)
+              .rotationX(0)
+              .rotationY(dir.getAxis().isVertical() ? 0 : (int) dir.toYRot() % 360)
               .build();
         });
 

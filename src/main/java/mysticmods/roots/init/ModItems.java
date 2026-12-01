@@ -248,6 +248,8 @@ public class ModItems {
 
   public static final DeferredHolder<Item, StandingAndWallBlockItem> IRON_GOLEM_HEAD = ITEMS.register("iron_golem_head", () -> new StandingAndWallBlockItem(ModBlocks.IRON_GOLEM_HEAD.get(), ModBlocks.IRON_GOLEM_WALL_HEAD.get(), new Item.Properties().rarity(Rarity.UNCOMMON), Direction.DOWN));
 
+  public static final DeferredHolder<Item, BlockItem> DECORATIVE_ANTLERS = ITEMS.register("decorative_antlers", () -> new BlockItem(ModBlocks.DECORATIVE_ANTLERS.get() , new Item.Properties()));
+
   // Actual items
   public static final DeferredHolder<Item, ItemNameBlockItem> WILDROOT = ITEMS.register("wildroot", () -> new ItemNameBlockItem(ModBlocks.WILDROOT_CROP.get(), new Item.Properties()));
   public static final DeferredHolder<Item, Item> GROVE_MOSS = ITEMS.register("grove_moss", () -> new Item(new Item.Properties()));
@@ -415,6 +417,8 @@ public class ModItems {
   public static final DeferredHolder<Item, ArmorItem> COPPER_BOOTS = ITEMS.register("copper_boots", () -> new ArmorItem(COPPER_MATERIAL, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(15))));
   public static final DeferredHolder<Item, Item> ALERTNESS_CHARM = ITEMS.register("charm_of_alertness", () -> new TooltipItem(new Item.Properties().stacksTo(1)));
   public static final DeferredHolder<Item, HomesicknessCharm> HOMESICKNESS_CHARM = ITEMS.register("charm_of_homesickness", () -> new HomesicknessCharm(new Item.Properties().stacksTo(1)));
+
+
   public static final DeferredHolder<Item, Item> OVERGROWTH_CONDITION = ITEMS.register("overgrowth_condition", () -> new Item(new Item.Properties()));
   public static final DeferredHolder<Item, Item> INACTIVE_GROVE_STONE = ITEMS.register("inactive_grove_stone", () -> new Item(new Item.Properties()));
   public static final DeferredHolder<Item, Item> COOLDOWN = ITEMS.register("cooldown", () -> new Item(new Item.Properties()));

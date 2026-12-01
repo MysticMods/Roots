@@ -413,6 +413,7 @@ public final class RootsItemModelProvider extends ItemModelProvider {
     }
 
     getBuilder(ModItems.OVERGROWTH_CONDITION.getId().toString()).parent(getExistingFile(modLoc("block/overgrowth_condition")));
+    simpleBlockItem(ModBlocks.DECORATIVE_ANTLERS.get());
   }
 
   @SuppressWarnings("UnusedReturnValue")

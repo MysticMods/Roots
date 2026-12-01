@@ -1,0 +1,10 @@
+{
+  "loader": "neoforge:obj",
+  "parent": "block/block",
+  "model": "roots:models/block/antlers.obj",
+  "textures": {
+    "antlers": "roots:block/antlers",
+    "particle": "roots:block/antlers"
+  },
+  "flip_v": true
+}

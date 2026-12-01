@@ -496,6 +496,7 @@ public final class RootsLootTableProvider {
       dropSelf(ModBlocks.VILLAGER_HEAD.get());
       dropSelf(ModBlocks.WANDERING_TRADER_HEAD.get());
       dropSelf(ModBlocks.IRON_GOLEM_HEAD.get());
+      dropSelf(ModBlocks.DECORATIVE_ANTLERS.get());
     }
 
     protected void addElementalCropDrops(ElementalCropBlock cropBlock, Item cropItem, ElementalType matchingSoil) {

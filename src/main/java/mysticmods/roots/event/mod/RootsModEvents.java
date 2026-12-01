@@ -166,6 +166,7 @@ public class RootsModEvents {
       event.accept(ModBlocks.VILLAGER_HEAD.get());
       event.accept(ModBlocks.WANDERING_TRADER_HEAD.get());
       event.accept(ModBlocks.IRON_GOLEM_HEAD.get());
+      event.accept(ModBlocks.DECORATIVE_ANTLERS.get());
       event.accept(ModItems.STONEPETAL.get());
       event.accept(ModItems.WILDROOT.get());
       event.accept(ModItems.GROVE_MOSS.get());
