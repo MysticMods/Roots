@@ -49,7 +49,7 @@ public class RootsConditionIngredientRenderer implements IIngredientRenderer<Con
     result.add(ingredient.getTooltip());
     result.add(Component.empty());
     if (tooltipFlag.isAdvanced()) {
-      result.add(Component.literal(ingredient.getKey().toString()).withStyle(ChatFormatting.DARK_GRAY));
+      result.add(Component.literal(ingredient.getKey().location().toString()).withStyle(ChatFormatting.DARK_GRAY));
     }
     return result;
   }
