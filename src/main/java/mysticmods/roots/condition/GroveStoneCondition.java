@@ -146,9 +146,7 @@ itemTag, Optional<RankRange> rankRange)
   public enum GroveStoneState implements StringRepresentable {
     ANY("any"),
     ACTIVE("active"),
-    INACTIVE("inactive")/*,
-    // TODO:
-    UPGRADEABLE("upgradeable")*/;
+    INACTIVE("inactive");
 
     public static final Codec<GroveStoneState> CODEC = StringRepresentable.fromEnum(GroveStoneState::values);
 
