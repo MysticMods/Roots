@@ -4,8 +4,10 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.ingredients.IIngredientRenderer;
 import mysticmods.roots.api.reference.Keys;
+import mysticmods.roots.api.registry.RootsRegistries;
 import mysticmods.roots.client.RootsClientHooks;
 import mysticmods.roots.condition.GroveRankReputation;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -47,6 +49,10 @@ public class RootsGroveRankRenderer implements IIngredientRenderer<GroveRankRepu
     result.add(Component.translatable("roots.grove.ranked_grove", ingredient.grove().getStyledName(), ingredient.minimumRank().getName()));
     result.add(Component.empty());
     result.add(Component.translatable("roots.tooltip.reputation.open_reputation", RootsClientHooks.getKey(tooltipFlag, Keys.OPEN_REPUTATION)));
+    if (tooltipFlag.isAdvanced()) {
+      result.add(Component.literal(RootsRegistries.GROVES.getKey(ingredient.grove()).toString())
+          .withStyle(ChatFormatting.DARK_GRAY));
+    }
     return result;
   }
 

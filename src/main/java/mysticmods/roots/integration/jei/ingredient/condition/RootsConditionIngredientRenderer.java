@@ -4,9 +4,11 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.ingredients.IIngredientRenderer;
 import mysticmods.roots.api.condition.ConditionIngredient;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.TooltipFlag;
 import org.jetbrains.annotations.Nullable;
@@ -46,6 +48,9 @@ public class RootsConditionIngredientRenderer implements IIngredientRenderer<Con
     result.add(Component.empty());
     result.add(ingredient.getTooltip());
     result.add(Component.empty());
+    if (tooltipFlag.isAdvanced()) {
+      result.add(Component.literal(ingredient.getKey().toString()).withStyle(ChatFormatting.DARK_GRAY));
+    }
     return result;
   }
 
