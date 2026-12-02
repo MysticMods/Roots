@@ -36,7 +36,7 @@ public class MortarContainer extends FakeContainer {
 
     for (int i1 = 0; i1 < 3; ++i1) {
       for (int k1 = 0; k1 < 9; ++k1) {
-        this.addSlot(new Slot(inventory, k1 + i1 * 9, 8 + k1 * 18, 96 + i1 * 18) {
+        this.addSlot(new Slot(inventory, k1 + i1 * 9 + 9, 8 + k1 * 18, 96 + i1 * 18) {
           @Override
           public boolean isActive() {
             return false;

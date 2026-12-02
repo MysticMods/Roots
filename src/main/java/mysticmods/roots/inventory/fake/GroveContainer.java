@@ -41,11 +41,20 @@ public class GroveContainer extends FakeContainer {
       this.crafting = crafting;
     }
 
-    assert crafting != null;
+    var handler = this.crafting.getHandler();
+
+    for (int i = 0; i < handler.getSlots(); i++) {
+      recipeSlots.add(this.addSlot(new SlotSingleItem(handler, 1, i, 20 * i, 0) {
+        @Override
+        public boolean isActive() {
+          return false;
+        }
+      }));
+    }
 
     for (int i1 = 0; i1 < 3; ++i1) {
       for (int k1 = 0; k1 < 9; ++k1) {
-        inventorySlots.add(this.addSlot(new Slot(inventory, k1 + i1 * 9, 8 + k1 * 18, 96 + i1 * 18) {
+        inventorySlots.add(this.addSlot(new Slot(inventory, k1 + i1 * 9 + 9, 8 + k1 * 18, 96 + i1 * 18) {
           @Override
           public boolean isActive() {
             return false;
@@ -56,17 +65,6 @@ public class GroveContainer extends FakeContainer {
 
     for (int j1 = 0; j1 < 9; ++j1) {
       inventorySlots.add(this.addSlot(new Slot(inventory, j1, 8 + j1 * 18, 154) {
-        @Override
-        public boolean isActive() {
-          return false;
-        }
-      }));
-    }
-
-    var handler = this.crafting.getHandler();
-
-    for (int i = 0; i < handler.getSlots(); i++) {
-      recipeSlots.add(this.addSlot(new SlotSingleItem(handler, 1, i, 20 * i, 0) {
         @Override
         public boolean isActive() {
           return false;
