@@ -146,14 +146,14 @@ public abstract class RootsDefaultCategory<T extends RootsRecipe<?, ?>> extends 
 
     // Power requirements
     for (PowerRequest power : recipe.getPowerRequirements()) {
-      ingredients.add(new CustomIngredient<>(RecipeIngredientRole.INPUT, RootsJEIPlugin.GROVE_POWER_TYPE, GroveGeneratedPower.fromRequest(power), RootsJEIPlugin.GROVE_POWER_RENDERER));
+      ingredients.add(new CustomIngredient<>(RecipeIngredientRole.CATALYST, RootsJEIPlugin.GROVE_POWER_TYPE, GroveGeneratedPower.fromRequest(power), RootsJEIPlugin.GROVE_POWER_RENDERER));
     }
 
     // Conditions
     for (Holder<ICondition> condHolder : recipe.getConditions()) {
       List<ConditionIngredient> values = condHolder.value().getIngredient(condHolder);
       if (values != null && !values.isEmpty()) {
-        ingredients.add(new CustomIngredient<>(RecipeIngredientRole.INPUT, RootsJEIPlugin.CONDITION_INGREDIENT, values, RootsJEIPlugin.CONDITION_RENDERER, CustomIngredient.CONDITION_ITEM_STACK_BUILDER));
+        ingredients.add(new CustomIngredient<>(RecipeIngredientRole.CATALYST, RootsJEIPlugin.CONDITION_INGREDIENT, values, RootsJEIPlugin.CONDITION_RENDERER, CustomIngredient.CONDITION_ITEM_STACK_BUILDER));
       }
     }
 
