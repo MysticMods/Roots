@@ -9,6 +9,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.HugeMushroomBlock;
@@ -20,7 +21,9 @@ import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.client.model.generators.loaders.ObjModelBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import org.joml.Vector3f;
 
 import java.util.List;
 
@@ -463,18 +466,21 @@ public final class RootsBlockStateProvider extends BlockStateProvider {
               .build();
         });
 
-    ModelFile.ExistingModelFile existingAntlers = models().getExistingFile(modLoc("block/decorative_antlers"));
+    ModelFile existingAntlers = models().getBuilder(ModBlocks.DECORATIVE_ANTLERS.getId().getPath())
+        .parent(models().getExistingFile(mcLoc("block/block")))
+        .customLoader(ObjModelBuilder::begin)
+        .modelLocation(modLoc("models/block/antlers.obj"))
+        .flipV(true)
+        .end()
+        .texture("antlers", modLoc("block/antlers"))
+        .texture("particle", modLoc("block/antlers"));
 
     getVariantBuilder(ModBlocks.DECORATIVE_ANTLERS.get())
-        .forAllStates((state) -> {
-          Direction dir = state.getValue(AntlersBlock.FACING);
-
-          return ConfiguredModel.builder()
-              .modelFile(existingAntlers)
-              .rotationX(0)
-              .rotationY(dir.getAxis().isVertical() ? 0 : (int) dir.toYRot() % 360)
-              .build();
-        });
+        .forAllStates((state) -> ConfiguredModel.builder()
+            .modelFile(existingAntlers)
+            .rotationX(0)
+            .rotationY(Math.floorMod((int) state.getValue(AntlersBlock.FACING).toYRot() - 90, 360))
+            .build());
 
     ModelFile skull = models().getExistingFile(modLoc("block/skull"));
 

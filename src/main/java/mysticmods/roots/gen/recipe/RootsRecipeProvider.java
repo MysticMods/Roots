@@ -1683,6 +1683,14 @@ public final class RootsRecipeProvider extends RecipeProvider {
         .unlockedBy("has_antlers", has(RootsTags.Items.ANTLERS))
         .save(c, RootsAPI.rl("antler_helmet"));
 
+    ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModItems.DECORATIVE_ANTLERS.get())
+        .pattern("A A")
+        .pattern("A A")
+        .pattern("A A")
+        .define('A', RootsTags.Items.ANTLERS)
+        .unlockedBy("has_antlers", has(RootsTags.Items.ANTLERS))
+        .save(c);
+
     ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, Items.SADDLE)
         .pattern("FFF")
         .pattern("FFF")

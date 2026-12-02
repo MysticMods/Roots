@@ -6,17 +6,21 @@ import mysticmods.roots.init.ModBlocks;
 import mysticmods.roots.init.ModItems;
 import mysticmods.roots.init.ModSpells;
 import mysticmods.roots.item.TokenItem;
+import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.client.model.generators.loaders.ObjModelBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import org.joml.Vector3f;
 
 import java.util.List;
 
@@ -413,7 +417,32 @@ public final class RootsItemModelProvider extends ItemModelProvider {
     }
 
     getBuilder(ModItems.OVERGROWTH_CONDITION.getId().toString()).parent(getExistingFile(modLoc("block/overgrowth_condition")));
-    simpleBlockItem(ModBlocks.DECORATIVE_ANTLERS.get());
+    getBuilder(ModBlocks.DECORATIVE_ANTLERS.getId().getPath())
+        .parent(getExistingFile(mcLoc("block/block")))
+        .customLoader(ObjModelBuilder::begin)
+        .modelLocation(modLoc("models/block/antlers.obj"))
+        .flipV(true)
+        .end()
+        .guiLight(BlockModel.GuiLight.FRONT)
+        .texture("antlers", modLoc("block/antlers"))
+        .texture("particle", modLoc("block/antlers")).rootTransforms()
+        .translation(new Vector3f(-0.45875f, -0.03125f, 0f)).end()
+        .transforms()
+        .transform(ItemDisplayContext.GUI)
+        .rotation(0, 90, 0).scale(1.0f).end()
+        .transform(ItemDisplayContext.GROUND)
+        .rotation(0, 90, 0).translation(0, 3, 0).scale(0.5f).end()
+        .transform(ItemDisplayContext.FIXED)
+        .rotation(0, -90, 0).scale(0.75f).end()
+        .transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND)
+        .rotation(0, 70, 0).scale(0.6f).end()
+        .transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND)
+        .rotation(0, 70, 0).scale(0.6f).end()
+        .transform(ItemDisplayContext.THIRD_PERSON_RIGHT_HAND)
+        .rotation(75, 90, 0).translation(0, 2.5f, 0).scale(0.5f).end()
+        .transform(ItemDisplayContext.THIRD_PERSON_LEFT_HAND)
+        .rotation(75, 90, 0).translation(0, 2.5f, 0).scale(0.5f).end()
+        .end();
   }
 
   @SuppressWarnings("UnusedReturnValue")

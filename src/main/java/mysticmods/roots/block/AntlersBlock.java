@@ -33,14 +33,10 @@ public class AntlersBlock extends Block implements SimpleWaterloggedBlock {
   protected static final float AABB_TOP = 12.5F;
   private static final Map<Direction, VoxelShape> AABBS = Maps.newEnumMap(
       ImmutableMap.of(
-          Direction.NORTH,
-          Block.box(0.0, 4.5, 14.0, 16.0, 12.5, 16.0),
-          Direction.SOUTH,
-          Block.box(0.0, 4.5, 0.0, 16.0, 12.5, 2.0),
-          Direction.EAST,
-          Block.box(0.0, 4.5, 0.0, 2.0, 12.5, 16.0),
-          Direction.WEST,
-          Block.box(14.0, 4.5, 0.0, 16.0, 12.5, 16.0)
+          Direction.NORTH, Block.box(1.5, 4.0, 14.5, 14.5, 13.0, 16.0),
+          Direction.SOUTH, Block.box(1.5, 4.0, 0.0, 14.5, 13.0, 1.5),
+          Direction.EAST, Block.box(0.0, 4.0, 1.5, 1.5, 13.0, 14.5),
+          Direction.WEST, Block.box(14.5, 4.0, 1.5, 16.0, 13.0, 14.5)
       )
   );
 
