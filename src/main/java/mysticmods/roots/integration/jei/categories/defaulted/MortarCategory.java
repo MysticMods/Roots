@@ -12,9 +12,10 @@ import mysticmods.roots.recipe.mortar.MortarRecipe;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
 
-public abstract class MortarCategory extends RootsDefaultCategory<MortarRecipe> {
-  public MortarCategory(RecipeType<MortarRecipe> type, Component title, IGuiHelper helper) {
+public abstract class MortarCategory extends RootsDefaultCategory<MortarRecipe, RecipeHolder<MortarRecipe>> {
+  public MortarCategory(RecipeType<RecipeHolder<MortarRecipe>> type, Component title, IGuiHelper helper) {
     super(type, helper, () -> new ItemStack(ModBlocks.MORTAR.get()), title);
   }
 

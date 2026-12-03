@@ -18,11 +18,12 @@ import mysticmods.roots.util.Pos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class BloomingCategory extends RootsDefaultCategory<FakeBloomingRecipe> {
+public class BloomingCategory extends RootsDefaultCategory<FakeBloomingRecipe, RecipeHolder<FakeBloomingRecipe>> {
   public BloomingCategory(IGuiHelper helper) {
     super(RootsJEIPlugin.BLOOMING_RECIPE_TYPE, helper, () -> new ItemStack(ModItems.RITUAL_BLOOMING.value()), Component.translatable("roots.jei.blooming"));
   }

@@ -16,9 +16,10 @@ import mysticmods.roots.util.Pos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
 
 // TODO: Durability cost
-public class KnifeCategory extends RootsDefaultCategory<KnifeRecipe> {
+public class KnifeCategory extends RootsDefaultCategory<KnifeRecipe, RecipeHolder<KnifeRecipe>> {
   private static ItemStack knife;
 
   public KnifeCategory(IGuiHelper helper) {

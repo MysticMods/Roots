@@ -1,19 +1,13 @@
 package mysticmods.roots.integration.jei.categories;
 
 import mezz.jei.api.constants.VanillaTypes;
-import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
-import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
-import mezz.jei.api.gui.ingredient.IRecipeSlotRichTooltipCallback;
-import mezz.jei.api.gui.ingredient.IRecipeSlotView;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
-import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mysticmods.roots.api.recipe.RootsRecipe;
 import mysticmods.roots.api.recipe.output.ChanceOutput;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -67,21 +61,5 @@ public abstract class RootsRecipeBaseCategory<T> implements IRecipeCategory<T> {
   @Override
   public IDrawable getIcon() {
     return icon;
-  }
-
-  protected IRecipeSlotRichTooltipCallback richestTooltip(T recipe) {
-    return (IRecipeSlotView view, ITooltipBuilder builder) -> {
-      view.getSlotName().ifPresent(slot -> {
-        try {
-          int num = Integer.parseInt(slot);
-          if (num >= 0 && num < getChanceOutputs(recipe).size()) {
-            ChanceOutput output = getChanceOutputs(recipe).get(num);
-            builder.add(Component.translatable("roots.tooltip.chance", String.format("%.2f", output.chance() * 100)));
-          }
-        } catch (NumberFormatException ignored) {
-
-        }
-      });
-    };
   }
 }

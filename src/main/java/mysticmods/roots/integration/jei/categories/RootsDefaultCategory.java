@@ -26,13 +26,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
-public abstract class RootsDefaultCategory<T extends RootsRecipe<?, ?>> extends RootsRecipeBaseCategory<T> implements IPositioned {
+public abstract class RootsDefaultCategory<V extends RootsRecipe<?, ?>, T extends RecipeHolder<V>> extends RootsRecipeBaseCategory<T> implements IPositioned {
   public RootsDefaultCategory(RecipeType<T> recipeType, IGuiHelper helper, Supplier<ItemStack> icon, Component title, ResourceLocation background) {
     this(recipeType, helper, 0, 0, background, icon, title);
   }
@@ -46,13 +47,17 @@ public abstract class RootsDefaultCategory<T extends RootsRecipe<?, ?>> extends 
   }
 
   @Override
-  public void setRecipe(IRecipeLayoutBuilder builder, T recipe, IFocusGroup iFocusGroup) {
+  public void setRecipe(IRecipeLayoutBuilder builder, T recipeHolder, IFocusGroup iFocusGroup) {
+    setRecipe(builder, recipeHolder.value(), iFocusGroup);
+  }
+
+  public void setRecipe(IRecipeLayoutBuilder builder, V recipe, IFocusGroup iFocusGroup) {
     addInputs(builder, recipe, iFocusGroup, new Pos());
     addOutputs(builder, recipe, iFocusGroup, new Pos());
     addDevice(builder, recipe, iFocusGroup);
   }
 
-  protected void addInputs(IRecipeLayoutBuilder builder, T recipe, IFocusGroup iFocusGroup, Pos pos) {
+  protected void addInputs(IRecipeLayoutBuilder builder, V recipe, IFocusGroup iFocusGroup, Pos pos) {
     List<CustomIngredient<?>> ingredients = gatherInputs(recipe);
 
     for (int i = 0; i < ingredients.size(); i++) {
@@ -66,7 +71,7 @@ public abstract class RootsDefaultCategory<T extends RootsRecipe<?, ?>> extends 
     }
   }
 
-  protected void addOutputs(IRecipeLayoutBuilder builder, T recipe, IFocusGroup iFocusGroup, Pos pos) {
+  protected void addOutputs(IRecipeLayoutBuilder builder, V recipe, IFocusGroup iFocusGroup, Pos pos) {
     List<CustomIngredient<?>> outputs = gatherOutputs(recipe);
 
     for (int i = 0; i < outputs.size(); i++) {
@@ -130,13 +135,13 @@ public abstract class RootsDefaultCategory<T extends RootsRecipe<?, ?>> extends 
     return 4;
   }
 
-  protected abstract void addDevice(IRecipeLayoutBuilder builder, T recipe, IFocusGroup iFocusGroup);
+  protected abstract void addDevice(IRecipeLayoutBuilder builder, V recipe, IFocusGroup iFocusGroup);
 
   protected Ingredient getTool () {
     return Ingredient.EMPTY;
   }
 
-  public List<CustomIngredient<?>> gatherInputs(T recipe) {
+  public List<CustomIngredient<?>> gatherInputs(V recipe) {
     List<CustomIngredient<?>> ingredients = new ArrayList<>();
 
     // Actual ingredients
@@ -160,7 +165,7 @@ public abstract class RootsDefaultCategory<T extends RootsRecipe<?, ?>> extends 
     return ingredients;
   }
 
-  public List<CustomIngredient<?>> gatherOutputs (T recipe) {
+  public List<CustomIngredient<?>> gatherOutputs (V recipe) {
     Minecraft minecraft = Minecraft.getInstance();
     if (minecraft.level == null) {
       throw new IllegalStateException("No level in Minecraft");

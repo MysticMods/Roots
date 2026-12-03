@@ -15,8 +15,9 @@ import mysticmods.roots.util.Pos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
 
-public class RunicBlockCategory extends RootsDefaultCategory<RunicBlockRecipe> {
+public class RunicBlockCategory extends RootsDefaultCategory<RunicBlockRecipe, RecipeHolder<RunicBlockRecipe>> {
   public RunicBlockCategory(IGuiHelper helper) {
     super(RootsJEIPlugin.RUNIC_RECIPE_TYPE, helper, () -> new ItemStack(ModItems.RUNIC_SHEARS.get()), Component.translatable("roots.jei.runic_block"), RootsAPI.rl("textures/gui/jei/default_block.png"));
   }

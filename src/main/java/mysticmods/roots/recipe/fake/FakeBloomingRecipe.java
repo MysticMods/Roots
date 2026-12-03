@@ -1,5 +1,6 @@
 package mysticmods.roots.recipe.fake;
 
+import mysticmods.roots.api.RootsAPI;
 import mysticmods.roots.api.RootsTags;
 import mysticmods.roots.api.recipe.BaseRecipeData;
 import mysticmods.roots.api.recipe.RootsRecipe;
@@ -12,6 +13,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
@@ -62,15 +64,15 @@ public class FakeBloomingRecipe extends RootsRecipe<ItemStackHandler, SimpleWorl
     return false;
   }
 
-  public static List<FakeBloomingRecipe> getRecipes() {
-    List<FakeBloomingRecipe> result = new ArrayList<>();
+  public static List<RecipeHolder<FakeBloomingRecipe>> getRecipes() {
+    List<RecipeHolder<FakeBloomingRecipe>> result = new ArrayList<>();
 
     List<ItemStack> mainOutput = BuiltInRegistries.BLOCK.getTag(RootsTags.Blocks.BLOOMING_ELIGIBLE_FLOWERS)
         .map(HolderSet::stream).orElse(Stream.empty()).filter(o -> !o.is(RootsTags.Blocks.BLOOMING_INELIGIBLE_BLOCKS))
         .map(Holder::value).map(ItemStack::new).filter(o -> !o.isEmpty()).toList();
-    result.add(new FakeBloomingRecipe(null, Ingredient.of(mainOutput.toArray(ItemStack[]::new)), RootsTags.Blocks.BLOOMING_ELIGIBLE_FLOWERS));
+    result.add(new RecipeHolder<>(RootsAPI.rl("/default_blooming_output"), new FakeBloomingRecipe(null, Ingredient.of(mainOutput.toArray(ItemStack[]::new)), RootsTags.Blocks.BLOOMING_ELIGIBLE_FLOWERS)));
 
-    BuiltInRegistries.BLOCK.getTag(RootsTags.Blocks.BLOOMING_ELIGIBLE_PEDESTAL_FLOWERS).map(HolderSet::stream).orElse(Stream.empty()).filter(o -> !o.is(RootsTags.Blocks.BLOOMING_INELIGIBLE_BLOCKS)).map(Holder::value).forEach(o -> result.add(new FakeBloomingRecipe(Ingredient.of(o), Ingredient.of(new ItemStack(o)), RootsTags.Blocks.BLOOMING_ELIGIBLE_PEDESTAL_FLOWERS)));
+    BuiltInRegistries.BLOCK.getTag(RootsTags.Blocks.BLOOMING_ELIGIBLE_PEDESTAL_FLOWERS).map(HolderSet::stream).orElse(Stream.empty()).filter(o -> !o.is(RootsTags.Blocks.BLOOMING_INELIGIBLE_BLOCKS)).forEach(o -> result.add(new RecipeHolder<>(RootsAPI.rl("/blooming_pedestal/" + o.getKey().location().getNamespace() + "/" + o.getKey().location().getPath()),  new FakeBloomingRecipe(Ingredient.of(o.value()), Ingredient.of(new ItemStack(o.value())), RootsTags.Blocks.BLOOMING_ELIGIBLE_PEDESTAL_FLOWERS))));
 
     return result;
   }

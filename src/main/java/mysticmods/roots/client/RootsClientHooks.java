@@ -36,10 +36,12 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.client.ClientTooltipFlag;
 
 import javax.annotation.Nullable;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -52,7 +54,11 @@ public class RootsClientHooks {
     if (ConfigManager.DEBUG_JEI.getAsBoolean()) {
       RootsAPI.LOG.error("Setting animal harvest recipes on client: {}", recipes);
     }
-    recipes.forEach(o -> ClientRecipes.ANIMAL_HARVEST_RECIPES.add(new FakeAnimalHarvestRecipe(o)));
+    ClientRecipes.ANIMAL_HARVEST_RECIPES = new ArrayList<>();
+    recipes.forEach(o -> {
+      var key = o.entity().builtInRegistryHolder().getKey().location();
+      ClientRecipes.ANIMAL_HARVEST_RECIPES.add(new RecipeHolder<>(RootsAPI.rl("/animal_harvest/" + key.getNamespace() + "/" + key.getPath()), new FakeAnimalHarvestRecipe(o)));
+    });
   }
 
   public static void setGrantStorage(GrantStorage storage) {

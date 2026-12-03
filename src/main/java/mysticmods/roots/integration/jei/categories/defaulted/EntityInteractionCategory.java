@@ -15,11 +15,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 
 import java.util.List;
 
-public class EntityInteractionCategory extends RootsDefaultCategory<FakeEntityInteractionRecipe> {
+public class EntityInteractionCategory extends RootsDefaultCategory<FakeEntityInteractionRecipe, RecipeHolder<FakeEntityInteractionRecipe>> {
   public EntityInteractionCategory(IGuiHelper helper) {
     super(RootsJEIPlugin.ENTITY_INTERACTION_TYPE, helper, () -> new ItemStack(Items.GLASS_BOTTLE), Component.translatable("roots.jei.entity_interaction"));
   }

@@ -13,9 +13,10 @@ import mysticmods.roots.recipe.pyre.PyreRecipe;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
 
-public abstract class PyreCategory extends RootsDefaultCategory<PyreRecipe> {
-  public PyreCategory(RecipeType<PyreRecipe> type, Component title, IGuiHelper helper) {
+public abstract class PyreCategory extends RootsDefaultCategory<PyreRecipe, RecipeHolder<PyreRecipe>> {
+  public PyreCategory(RecipeType<RecipeHolder<PyreRecipe>> type, Component title, IGuiHelper helper) {
     super(type, helper, () -> new ItemStack(ModBlocks.PYRE.value()), title);
   }
 

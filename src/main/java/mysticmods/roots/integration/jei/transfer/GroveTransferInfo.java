@@ -10,11 +10,12 @@ import mysticmods.roots.recipe.grove.GroveRecipe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.crafting.RecipeHolder;
 
 import java.util.List;
 import java.util.Optional;
 
-public class GroveTransferInfo implements IRecipeTransferInfo<GroveContainer, GroveRecipe> {
+public class GroveTransferInfo implements IRecipeTransferInfo<GroveContainer, RecipeHolder<GroveRecipe>> {
   @Override
   public Class<? extends GroveContainer> getContainerClass() {
     return GroveContainer.class;
@@ -26,11 +27,15 @@ public class GroveTransferInfo implements IRecipeTransferInfo<GroveContainer, Gr
   }
 
   @Override
-  public RecipeType<GroveRecipe> getRecipeType() {
+  public RecipeType<RecipeHolder<GroveRecipe>> getRecipeType() {
     return RootsJEIPlugin.GROVE_RECIPE_TYPE;
   }
 
   @Override
+  public boolean canHandle(GroveContainer container, RecipeHolder<GroveRecipe> recipeHolder) {
+    return canHandle(container, recipeHolder.value());
+  }
+
   public boolean canHandle(GroveContainer container, GroveRecipe recipe) {
     if (recipe.getResultItem(Minecraft.getInstance().level.registryAccess()).is(RootsTags.Items.RUNESTONE)) {
       return true;
@@ -39,12 +44,12 @@ public class GroveTransferInfo implements IRecipeTransferInfo<GroveContainer, Gr
   }
 
   @Override
-  public List<Slot> getRecipeSlots(GroveContainer container, GroveRecipe recipe) {
+  public List<Slot> getRecipeSlots(GroveContainer container, RecipeHolder<GroveRecipe> recipe) {
     return container.recipeSlots();
   }
 
   @Override
-  public List<Slot> getInventorySlots(GroveContainer container, GroveRecipe recipe) {
+  public List<Slot> getInventorySlots(GroveContainer container, RecipeHolder<GroveRecipe> recipe) {
     return container.inventorySlots();
   }
 }

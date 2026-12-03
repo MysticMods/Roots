@@ -19,7 +19,10 @@ import mysticmods.roots.api.action.GroveReputationEntry;
 import mysticmods.roots.api.attachment.Unlock;
 import mysticmods.roots.api.condition.ConditionIngredient;
 import mysticmods.roots.api.datamap.DataMaps;
-import mysticmods.roots.api.grove.*;
+import mysticmods.roots.api.grove.Grove;
+import mysticmods.roots.api.grove.IGroveValue;
+import mysticmods.roots.api.grove.SimpleGroveValue;
+import mysticmods.roots.api.grove.Symmetry;
 import mysticmods.roots.api.recipe.RootsTileRecipe;
 import mysticmods.roots.api.recipe.output.ChanceOutput;
 import mysticmods.roots.api.recipe.output.Cooldown;
@@ -30,7 +33,10 @@ import mysticmods.roots.api.test.world.PartialBlockState;
 import mysticmods.roots.client.ClientRecipes;
 import mysticmods.roots.condition.GroveRankReputation;
 import mysticmods.roots.init.*;
-import mysticmods.roots.integration.jei.categories.conditionless.*;
+import mysticmods.roots.integration.jei.categories.conditionless.EntityGrovePowerCategory;
+import mysticmods.roots.integration.jei.categories.conditionless.GrovePowerCategory;
+import mysticmods.roots.integration.jei.categories.conditionless.GroveWithReputationCategory;
+import mysticmods.roots.integration.jei.categories.conditionless.SproutGiftCategory;
 import mysticmods.roots.integration.jei.categories.defaulted.*;
 import mysticmods.roots.integration.jei.ingredient.block.*;
 import mysticmods.roots.integration.jei.ingredient.condition.RootsConditionIngredientHelper;
@@ -123,23 +129,25 @@ public class RootsJEIPlugin implements IModPlugin {
     return RootsAPI.rl("jei");
   }
 
-  public static final RecipeType<GroveRecipe> GROVE_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("grove_recipe"), GroveRecipe.class);
-  public static final RecipeType<MortarRecipe> MORTAR_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("mortar_recipe"), MortarRecipe.class);
-  public static final RecipeType<MortarRecipe> MORTAR_SPELL_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("mortar_spell_recipe"), MortarRecipe.class);
-  public static final RecipeType<KnifeRecipe> KNIFE_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("knife_recipe"), KnifeRecipe.class);
-  public static final RecipeType<PyreRecipe> PYRE_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("pyre_recipe"), PyreRecipe.class);
-  public static final RecipeType<PyreRecipe> RITUAL_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("ritual_recipe"), PyreRecipe.class);
-  public static final RecipeType<RunicBlockRecipe> RUNIC_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("runic_recipe"), RunicBlockRecipe.class);
-  public static final RecipeType<RunicEntityRecipe> RUNIC_ENTITY_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("runic_entity_recipe"), RunicEntityRecipe.class);
-  public static final RecipeType<SproutGiftRecipe> SPROUT_GIFTS_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("sprout_gift_recipe"), SproutGiftRecipe.class);
-  public static final RecipeType<SummonCreaturesRecipe> SUMMON_CREATURES_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("summon_creatures_recipe"), SummonCreaturesRecipe.class);
-  public static final RecipeType<FakeAnimalHarvestRecipe> ANIMAL_HARVEST_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("animal_harvest_recipe"), FakeAnimalHarvestRecipe.class);
-  public static final RecipeType<TransmutationRecipe> TRANSMUTATION_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("transmutation_recipe"), TransmutationRecipe.class);
+  public static final RecipeType<RecipeHolder<GroveRecipe>> GROVE_RECIPE_TYPE = RecipeType.createRecipeHolderType(RootsAPI.rl("grove_recipe"));
+  public static final RecipeType<RecipeHolder<MortarRecipe>> MORTAR_RECIPE_TYPE = RecipeType.createRecipeHolderType(RootsAPI.rl("mortar_recipe"));
+  public static final RecipeType<RecipeHolder<MortarRecipe>> MORTAR_SPELL_RECIPE_TYPE = RecipeType.createRecipeHolderType(RootsAPI.rl("mortar_spell_recipe"));
+  public static final RecipeType<RecipeHolder<KnifeRecipe>> KNIFE_RECIPE_TYPE = RecipeType.createRecipeHolderType(RootsAPI.rl("knife_recipe"));
+  public static final RecipeType<RecipeHolder<PyreRecipe>> PYRE_RECIPE_TYPE = RecipeType.createRecipeHolderType(RootsAPI.rl("pyre_recipe"));
+  public static final RecipeType<RecipeHolder<PyreRecipe>> RITUAL_RECIPE_TYPE = RecipeType.createRecipeHolderType(RootsAPI.rl("ritual_recipe"));
+  public static final RecipeType<RecipeHolder<RunicBlockRecipe>> RUNIC_RECIPE_TYPE = RecipeType.createRecipeHolderType(RootsAPI.rl("runic_recipe"));
+  public static final RecipeType<RecipeHolder<RunicEntityRecipe>> RUNIC_ENTITY_RECIPE_TYPE = RecipeType.createRecipeHolderType(RootsAPI.rl("runic_entity_recipe"));
+
+  public static final RecipeType<RecipeHolder<SummonCreaturesRecipe>> SUMMON_CREATURES_RECIPE_TYPE = RecipeType.createRecipeHolderType(RootsAPI.rl("summon_creatures_recipe"));
+  public static final RecipeType<RecipeHolder<FakeAnimalHarvestRecipe>> ANIMAL_HARVEST_RECIPE_TYPE = RecipeType.createRecipeHolderType(RootsAPI.rl("animal_harvest_recipe"));
+  public static final RecipeType<RecipeHolder<TransmutationRecipe>> TRANSMUTATION_RECIPE_TYPE = RecipeType.createRecipeHolderType(RootsAPI.rl("transmutation_recipe"));
+  public static final RecipeType<RecipeHolder<FakeEntityInteractionRecipe>> ENTITY_INTERACTION_TYPE = RecipeType.createRecipeHolderType(RootsAPI.rl("entity_interaction_recipe"));
+  public static final RecipeType<RecipeHolder<FakeBloomingRecipe>> BLOOMING_RECIPE_TYPE = RecipeType.createRecipeHolderType(RootsAPI.rl("blooming_ritual_recipe"));
+
   public static final RecipeType<GroveWithReputation> GROVE_REPUTATION_ENTRY_TYPE = new RecipeType<>(RootsAPI.rl("grove_reputation_entry"), GroveWithReputation.class);
-  public static final RecipeType<FakeEntityInteractionRecipe> ENTITY_INTERACTION_TYPE = new RecipeType<>(RootsAPI.rl("entity_interaction_recipe"), FakeEntityInteractionRecipe.class);
   public static final RecipeType<GroveBlockPowerRecipe> GROVE_POWER_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("grove_power_recipe"), GroveBlockPowerRecipe.class);
-  public static final RecipeType<GroveEntityPowerRecipe> GROVE_ENTITY_POWER_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("grove_entity_power_recipe"), GroveEntityPowerRecipe.class);
-  public static final RecipeType<FakeBloomingRecipe> BLOOMING_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("blooming_ritual_recipe"), FakeBloomingRecipe.class);
+  public static final RecipeType<GroveEntityPowerRecipe> GROVE_ENTITY_POWER_RECIPE_TYPE = RecipeType.create(RootsAPI.MODID, "grove_entity_power_recipe", GroveEntityPowerRecipe.class);
+  public static final RecipeType<SproutGiftRecipe> SPROUT_GIFTS_RECIPE_TYPE = new RecipeType<>(RootsAPI.rl("sprout_gift_recipe"), SproutGiftRecipe.class);
 
   private static final Map<Class<?>, RecipeType<?>> recipeTypeMap = Map.of(
       MortarContainer.class, MORTAR_RECIPE_TYPE,
@@ -201,27 +209,25 @@ public class RootsJEIPlugin implements IModPlugin {
   public void registerRecipes(IRecipeRegistration registration) {
     Level level = Minecraft.getInstance().level;
     registration.addRecipes(GROVE_RECIPE_TYPE, ResolvedRecipes.GROVE.getRecipes(level).stream()
-        .sorted(RECIPE_COMPARATOR).map(RecipeHolder::value)
+        .sorted(RECIPE_COMPARATOR)
         .toList());
     registration.addRecipes(MORTAR_RECIPE_TYPE, ResolvedRecipes.MORTAR.getRecipes(level).stream()
         .sorted(RECIPE_COMPARATOR)
         .filter(HAS_UNLOCK.apply(Unlock.SpellUnlock.TYPE).negate())
-        .map(RecipeHolder::value)
         .toList());
     registration.addRecipes(MORTAR_SPELL_RECIPE_TYPE, ResolvedRecipes.MORTAR.getRecipes(level).stream()
         .sorted(RECIPE_COMPARATOR)
         .filter(HAS_UNLOCK.apply(Unlock.SpellUnlock.TYPE))
-        .map(RecipeHolder::value)
         .toList());
-    List<PyreRecipe> pyreRecipes = new ArrayList<>();
-    List<PyreRecipe> ritualRecipes = new ArrayList<>();
+    List<RecipeHolder<PyreRecipe>> pyreRecipes = new ArrayList<>();
+    List<RecipeHolder<PyreRecipe>> ritualRecipes = new ArrayList<>();
 
     ResolvedRecipes.PYRE.getRecipes(level).stream().sorted(RECIPE_COMPARATOR).forEach(
         recipe -> {
           if (recipe.value().getRitual().is(RootsTags.Rituals.CRAFTING)) {
-            pyreRecipes.add(recipe.value());
+            pyreRecipes.add(recipe);
           } else {
-            ritualRecipes.add(recipe.value());
+            ritualRecipes.add(recipe);
           }
         }
     );
@@ -229,15 +235,13 @@ public class RootsJEIPlugin implements IModPlugin {
     registration.addRecipes(PYRE_RECIPE_TYPE, pyreRecipes);
     registration.addRecipes(RITUAL_RECIPE_TYPE, ritualRecipes);
     registration.addRecipes(KNIFE_RECIPE_TYPE, ResolvedRecipes.KNIFE.getRecipes(level).stream()
-        .sorted(RECIPE_COMPARATOR).map(RecipeHolder::value)
+        .sorted(RECIPE_COMPARATOR)
         .toList());
     registration.addRecipes(RUNIC_RECIPE_TYPE, ResolvedRecipes.RUNIC_BLOCK.getRecipes(level).stream()
         .sorted(RECIPE_COMPARATOR)
-        .map(RecipeHolder::value)
         .toList());
     registration.addRecipes(RUNIC_ENTITY_RECIPE_TYPE, ResolvedRecipes.RUNIC_ENTITY.getRecipes(level).stream()
         .sorted(RECIPE_COMPARATOR)
-        .map(RecipeHolder::value)
         .toList());
     registration.addRecipes(RecipeTypes.CRAFTING, DyeRecipeGenerator.generate());
     IVanillaRecipeFactory factory = registration.getJeiHelpers().getVanillaRecipeFactory();
@@ -245,12 +249,10 @@ public class RootsJEIPlugin implements IModPlugin {
     registration.addRecipes(SPROUT_GIFTS_RECIPE_TYPE, SproutGiftRecipe.getRecipes());
     registration.addRecipes(SUMMON_CREATURES_RECIPE_TYPE, ResolvedRecipes.SUMMON_CREATURES.getRecipes(level).stream()
         .sorted(RECIPE_COMPARATOR)
-        .map(RecipeHolder::value)
         .toList());
     registration.addRecipes(ANIMAL_HARVEST_RECIPE_TYPE, ClientRecipes.ANIMAL_HARVEST_RECIPES);
     registration.addRecipes(TRANSMUTATION_RECIPE_TYPE, ResolvedRecipes.TRANSMUTATION.getRecipes(level).stream()
         .sorted(RECIPE_COMPARATOR)
-        .map(RecipeHolder::value)
         .toList());
     List<GroveWithReputation> recipes = new ArrayList<>();
     for (GroveAction entry : RootsRegistries.GROVE_ACTIONS) {
@@ -265,8 +267,8 @@ public class RootsJEIPlugin implements IModPlugin {
     }
     registration.addRecipes(GROVE_REPUTATION_ENTRY_TYPE, recipes);
     // TODO: why are these not data driven?
-    List<FakeEntityInteractionRecipe> entityInteractionRecipes = new ArrayList<>();
-    entityInteractionRecipes.add(new FakeEntityInteractionRecipe(new EntityInteractionRecipe(new EntityTagTest(RootsTags.Entities.SQUID), Ingredient.of(RootsTags.Items.BOTTLES), List.of(new ChanceOutput(new ItemStack(ModItems.INK_BOTTLE), 1.0f)), 20 * 15)));
+    List<RecipeHolder<FakeEntityInteractionRecipe>> entityInteractionRecipes = new ArrayList<>();
+    entityInteractionRecipes.add(new RecipeHolder<>(RootsAPI.rl("/squid_ink_bottles"), new FakeEntityInteractionRecipe(new EntityInteractionRecipe(new EntityTagTest(RootsTags.Entities.SQUID), Ingredient.of(RootsTags.Items.BOTTLES), List.of(new ChanceOutput(new ItemStack(ModItems.INK_BOTTLE), 1.0f)), 20 * 15))));
     registration.addRecipes(ENTITY_INTERACTION_TYPE, entityInteractionRecipes);
     registration.addRecipes(GROVE_POWER_RECIPE_TYPE, GroveBlockPowerRecipe.generate());
     registration.addRecipes(GROVE_ENTITY_POWER_RECIPE_TYPE, GroveEntityPowerRecipe.generate());

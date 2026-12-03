@@ -16,11 +16,12 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 
 import java.util.List;
 
-public class RunicEntityCategory extends RootsDefaultCategory<RunicEntityRecipe> {
+public class RunicEntityCategory extends RootsDefaultCategory<RunicEntityRecipe, RecipeHolder<RunicEntityRecipe>> {
   public RunicEntityCategory(IGuiHelper helper) {
     super(RootsJEIPlugin.RUNIC_ENTITY_RECIPE_TYPE, helper, () -> new ItemStack(ModItems.RUNIC_SHEARS.get()), Component.translatable("roots.jei.runic_entity"));
   }

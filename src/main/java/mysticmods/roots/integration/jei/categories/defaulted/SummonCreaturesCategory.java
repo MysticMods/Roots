@@ -17,11 +17,12 @@ import mysticmods.roots.util.Pos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 
 import java.util.List;
 
-public class SummonCreaturesCategory extends RootsDefaultCategory<SummonCreaturesRecipe> {
+public class SummonCreaturesCategory extends RootsDefaultCategory<SummonCreaturesRecipe, RecipeHolder<SummonCreaturesRecipe>> {
   public SummonCreaturesCategory(IGuiHelper helper) {
     super(RootsJEIPlugin.SUMMON_CREATURES_RECIPE_TYPE, helper, () -> new ItemStack(ModItems.RITUAL_SUMMON_CREATURES.get()), Component.translatable("roots.jei.summon_creatures"));
   }

@@ -53,7 +53,7 @@ public class SproutGiftCategory extends RootsRecipeBaseCategory<SproutGiftRecipe
       }
       builder.addSlot(RecipeIngredientRole.OUTPUT, 2 + column * 18, 72 + row * 18)
           .addItemStack(outputs.get(i).output()).setSlotName(String.valueOf(i))
-          .addRichTooltipCallback(this.richestTooltip(recipe));
+/*          .addRichTooltipCallback(this.richestTooltip(recipe))*/;
       column++;
     }
   }

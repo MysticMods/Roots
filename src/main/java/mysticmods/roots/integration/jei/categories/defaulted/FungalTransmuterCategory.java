@@ -12,8 +12,9 @@ import mysticmods.roots.recipe.transmutation.TransmutationRecipe;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
 
-public class FungalTransmuterCategory extends RootsDefaultCategory<TransmutationRecipe> {
+public class FungalTransmuterCategory extends RootsDefaultCategory<TransmutationRecipe, RecipeHolder<TransmutationRecipe>> {
   public FungalTransmuterCategory(IGuiHelper helper) {
     super(RootsJEIPlugin.TRANSMUTATION_RECIPE_TYPE, helper, () -> new ItemStack(ModBlocks.FUNGAL_TRANSMUTER.get()), Component.translatable("roots.jei.fungal_transmuter"));
   }
