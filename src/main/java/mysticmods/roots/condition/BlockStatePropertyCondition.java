@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 
@@ -16,12 +17,12 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-public record BlockStatePropertyCondition(PartialBlockStateMatchWorldTest test, Optional<Block> supporting) implements ILevelCondition {
+public record BlockStatePropertyCondition(PartialBlockStateMatchWorldTest test, Optional<Block> supporting, Optional<Item> visual) implements ILevelCondition {
   public static final MapCodec<BlockStatePropertyCondition> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(PartialBlockStateMatchWorldTest.CODEC.fieldOf("test")
-      .forGetter(BlockStatePropertyCondition::test), BuiltInRegistries.BLOCK.byNameCodec().optionalFieldOf("supporting").forGetter(BlockStatePropertyCondition::supporting)).apply(instance, BlockStatePropertyCondition::new));
+      .forGetter(BlockStatePropertyCondition::test), BuiltInRegistries.BLOCK.byNameCodec().optionalFieldOf("supporting").forGetter(BlockStatePropertyCondition::supporting),BuiltInRegistries.ITEM.byNameCodec().optionalFieldOf("visual").forGetter(BlockStatePropertyCondition::visual)).apply(instance, BlockStatePropertyCondition::new));
 
   public BlockStatePropertyCondition(PartialBlockStateMatchWorldTest test) {
-    this(test, Optional.empty());
+    this(test, Optional.empty(), Optional.empty());
   }
 
   @Override
@@ -50,6 +51,7 @@ public record BlockStatePropertyCondition(PartialBlockStateMatchWorldTest test, 
 
   @Override
   public List<ConditionIngredient> getIngredient(Holder<ICondition> condition) {
-    return ConditionIngredient.fromItemLike(test.getPartialBlockState().block(), condition);
+    return visual.map(item -> ConditionIngredient.fromItemLike(item, condition))
+        .orElseGet(() -> ConditionIngredient.fromItemLike(test.getPartialBlockState().block(), condition));
   }
 }

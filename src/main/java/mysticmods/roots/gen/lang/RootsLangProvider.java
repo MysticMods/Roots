@@ -659,6 +659,7 @@ public final class RootsLangProvider extends LanguageProvider {
     addItem(ModItems.OVERGROWTH_CONDITION);
     addItem(ModItems.INACTIVE_GROVE_STONE);
     addItem(ModItems.COOLDOWN);
+    addItem(ModItems.WILDROOT_GROWTH_CONDITION);
 
     addEntity(ModEntities.BEETLE);
     addEntity(ModEntities.DEER);

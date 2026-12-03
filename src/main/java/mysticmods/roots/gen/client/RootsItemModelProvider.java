@@ -417,6 +417,7 @@ public final class RootsItemModelProvider extends ItemModelProvider {
     }
 
     getBuilder(ModItems.OVERGROWTH_CONDITION.getId().toString()).parent(getExistingFile(modLoc("block/overgrowth_condition")));
+    getBuilder(ModItems.WILDROOT_GROWTH_CONDITION.getId().toString()).parent(getExistingFile(modLoc("block/wildroot_growth_condition")));
     getBuilder(ModBlocks.DECORATIVE_ANTLERS.getId().getPath())
         .parent(getExistingFile(mcLoc("block/block")))
         .customLoader(ObjModelBuilder::begin)
