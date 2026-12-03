@@ -344,15 +344,9 @@ public class RootsJEIPlugin implements IModPlugin {
     registration.register(GROVE_TYPE, Collections.emptyList(), new RootsGroveHelper(), GROVE_RENDERER, RootsRegistries.GROVES.byNameCodec());
     List<GroveGeneratedPower> grovePowerIngredients = new ArrayList<>();
     List<GroveReputation> groveReputationIngredients = new ArrayList<>();
-    List<GroveReputation> groveReputationLossIngredients = new ArrayList<>();
-    List<GroveRankReputation> allGroveRanks = new ArrayList<>();
     for (Holder<Grove> grove : RootsRegistries.GROVES.getTagOrEmpty(RootsTags.Groves.ANY_POWERABLE)) {
       grovePowerIngredients.add(new GroveGeneratedPower(new SimpleGroveValue(grove.value(), Integer.MAX_VALUE, IGroveValue.Type.POWER_GENERATION)));
       groveReputationIngredients.add(new GroveReputation(new SimpleGroveValue(grove.value(), Integer.MAX_VALUE, IGroveValue.Type.REPUTATION_GAIN)));
-      groveReputationLossIngredients.add(new GroveReputation(new SimpleGroveValue(grove.value(), Integer.MAX_VALUE, IGroveValue.Type.REPUTATION_LOSS)));
-      for (Rank rank : Rank.values()) {
-        allGroveRanks.add(new GroveRankReputation(grove.value(), rank));
-      }
     }
 
     registration.register(GROVE_RANK_TYPE, Collections.emptyList(), new RootsGroveRankHelper(), new RootsGroveRankRenderer(), GroveRankReputation.MAP_CODEC.codec());

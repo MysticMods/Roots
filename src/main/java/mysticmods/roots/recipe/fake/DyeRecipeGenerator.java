@@ -37,7 +37,7 @@ public class DyeRecipeGenerator {
         ShapedRecipePattern pattern = new ShapedRecipePattern(1, 2, recipeIngredients, Optional.empty());
         ItemStack output = new ItemStack(item);
         output.set(ModAttachments.DYEABLE, DyeableWithDefault.fromColor(dyeColor));
-        recipes.add(new RecipeHolder<>(RootsAPI.rl("dye_" + item.builtInRegistryHolder().key().location()
+        recipes.add(new RecipeHolder<>(RootsAPI.rl("/dye_" + item.builtInRegistryHolder().key().location()
             .getPath() + "_" + dyeColor.getName()), new ShapedRecipe("", CraftingBookCategory.MISC, pattern, output)));
       }
     }
