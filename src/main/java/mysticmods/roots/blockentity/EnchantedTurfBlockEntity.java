@@ -35,6 +35,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 public class EnchantedTurfBlockEntity extends BaseBoundedBlockEntity implements ServerTickBlockEntity, ClientTickBlockEntity, ISimpleGrovePowerConsumer {
+  // TODO: Extrapolate all of this out into a "PowerHandler"
   private static final int POWER_REQUIRED = 35;
   private static final TagKey<Grove> GROVE_REQUIRED = RootsTags.Groves.ANY;
 
