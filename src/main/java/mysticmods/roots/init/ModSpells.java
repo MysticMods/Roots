@@ -1,7 +1,6 @@
 package mysticmods.roots.init;
 
 import mysticmods.roots.api.RootsAPI;
-import mysticmods.roots.api.spell.SpellType;
 import mysticmods.roots.api.herb.Cost;
 import mysticmods.roots.api.herb.CostInstance;
 import mysticmods.roots.api.property.Property;
@@ -11,6 +10,7 @@ import mysticmods.roots.api.reference.SpellProperties;
 import mysticmods.roots.api.reference.Spells;
 import mysticmods.roots.api.registry.RootsRegistries;
 import mysticmods.roots.api.spell.Spell;
+import mysticmods.roots.api.spell.SpellType;
 import mysticmods.roots.api.tooltip.Formatters;
 import mysticmods.roots.spell.*;
 import mysticmods.roots.spell.mode.AOEGrowthMode;

@@ -1,6 +1,7 @@
 package mysticmods.roots.api.spell;
 
-import mysticmods.roots.api.*;
+import mysticmods.roots.api.RootsAPI;
+import mysticmods.roots.api.RootsTags;
 import mysticmods.roots.api.attachment.CooldownStorage;
 import mysticmods.roots.api.description.Cycling;
 import mysticmods.roots.api.herb.CostInstance;

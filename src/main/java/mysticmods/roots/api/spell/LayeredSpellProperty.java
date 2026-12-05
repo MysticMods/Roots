@@ -1,8 +1,8 @@
 package mysticmods.roots.api.spell;
 
 import mysticmods.roots.api.description.Cycling;
-import mysticmods.roots.api.registry.Like;
 import mysticmods.roots.api.property.LayeredProperty;
+import mysticmods.roots.api.registry.Like;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;

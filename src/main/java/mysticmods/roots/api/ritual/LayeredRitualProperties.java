@@ -2,10 +2,10 @@ package mysticmods.roots.api.ritual;
 
 import it.unimi.dsi.fastutil.Hash;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenCustomHashMap;
-import mysticmods.roots.api.registry.Like;
 import mysticmods.roots.api.modifier.RitualModifier;
 import mysticmods.roots.api.modifier.RitualModifierSet;
 import mysticmods.roots.api.property.LayeredProperties;
+import mysticmods.roots.api.registry.Like;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.ResourceKey;

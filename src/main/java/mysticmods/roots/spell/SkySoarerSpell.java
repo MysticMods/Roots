@@ -13,7 +13,6 @@ import mysticmods.roots.init.ModEffects;
 import mysticmods.roots.init.ModModifiers;
 import mysticmods.roots.init.ModSerializers;
 import mysticmods.roots.init.ModSpells;
-import mysticmods.roots.network.client.fx.CastSkySoarerFXPacket;
 import mysticmods.roots.snapshot.SkySoarerSnapshot;
 import mysticmods.roots.snapshot.SnapshotHelper;
 import net.minecraft.core.Holder;
@@ -25,7 +24,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 public class SkySoarerSpell extends Spell {
   private float amplifier, amplifier_increase, duration_increase;

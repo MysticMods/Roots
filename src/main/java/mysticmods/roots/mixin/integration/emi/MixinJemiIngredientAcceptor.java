@@ -2,7 +2,6 @@ package mysticmods.roots.mixin.integration.emi;
 
 import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
-import dev.emi.emi.api.stack.ListEmiIngredient;
 import dev.emi.emi.jemi.JemiStack;
 import dev.emi.emi.jemi.impl.JemiIngredientAcceptor;
 import mezz.jei.api.ingredients.IIngredientHelper;

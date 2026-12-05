@@ -1,6 +1,5 @@
 package mysticmods.roots.init;
 
-import com.google.common.eventbus.Subscribe;
 import mysticmods.roots.api.RootsAPI;
 import mysticmods.roots.api.condition.ICondition;
 import mysticmods.roots.api.registry.RootsRegistries;

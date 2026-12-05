@@ -1,16 +1,11 @@
 package mysticmods.roots.api.tooltip;
 
-import com.google.common.base.Suppliers;
 import mysticmods.roots.api.property.Property;
 import mysticmods.roots.api.property.PropertyHolder;
 import net.minecraft.network.chat.MutableComponent;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.function.Function;
-import java.util.function.Supplier;
 
 public class BooleanFormatter<T extends Boolean> extends BasePropertyFormatter<T, BooleanFormatter<T>> {
   private final PropertyHolder<? extends Property<T>> property;

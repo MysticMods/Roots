@@ -10,8 +10,6 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
 
-import java.util.Locale;
-
 public enum Rank implements StringRepresentable {
   UNRANKED(0, "unranked"),
   FIRST(1, "first"),

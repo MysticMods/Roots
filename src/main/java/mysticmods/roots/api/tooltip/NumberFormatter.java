@@ -1,10 +1,8 @@
 package mysticmods.roots.api.tooltip;
 
 import com.google.common.base.Suppliers;
-import mysticmods.roots.api.modifier.Modifier;
 import mysticmods.roots.api.property.Property;
 import mysticmods.roots.api.property.PropertyHolder;
-import net.minecraft.core.Holder;
 import net.minecraft.network.chat.MutableComponent;
 import org.jetbrains.annotations.Nullable;
 
@@ -12,7 +10,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Function;
-import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 
 public class NumberFormatter<T extends Number> extends BasePropertyFormatter<T, NumberFormatter<T>> {

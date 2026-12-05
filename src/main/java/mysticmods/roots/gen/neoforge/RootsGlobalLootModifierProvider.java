@@ -2,7 +2,6 @@ package mysticmods.roots.gen.neoforge;
 
 import mysticmods.roots.api.RootsAPI;
 import mysticmods.roots.api.RootsTags;
-import mysticmods.roots.config.ConfigManager;
 import mysticmods.roots.init.ModItems;
 import mysticmods.roots.loot.conditions.*;
 import mysticmods.roots.loot.modifiers.AddGrassDropsModifier;

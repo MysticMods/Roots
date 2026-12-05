@@ -2,7 +2,6 @@ package mysticmods.roots.block;
 
 import mysticmods.roots.api.block.StateProperties;
 import mysticmods.roots.api.blockentity.InventoryBlockEntity;
-import mysticmods.roots.api.property.Property;
 import mysticmods.roots.api.reference.Shapes;
 import mysticmods.roots.blockentity.MortarBlockEntity;
 import mysticmods.roots.init.ModBlockEntities;

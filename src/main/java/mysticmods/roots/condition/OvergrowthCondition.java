@@ -1,7 +1,9 @@
 package mysticmods.roots.condition;
 
 import com.mojang.serialization.MapCodec;
-import mysticmods.roots.api.condition.*;
+import mysticmods.roots.api.condition.ConditionIngredient;
+import mysticmods.roots.api.condition.ICondition;
+import mysticmods.roots.api.condition.ILevelCondition;
 import mysticmods.roots.init.ModBlocks;
 import mysticmods.roots.init.ModItems;
 import mysticmods.roots.item.GroveSporesItem;
@@ -15,7 +17,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
 
 public record OvergrowthCondition() implements ILevelCondition {
   private static final OvergrowthCondition INSTANCE = new OvergrowthCondition();

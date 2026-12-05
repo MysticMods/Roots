@@ -2,7 +2,9 @@ package mysticmods.roots.condition;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import mysticmods.roots.api.condition.*;
+import mysticmods.roots.api.condition.ConditionIngredient;
+import mysticmods.roots.api.condition.ICondition;
+import mysticmods.roots.api.condition.ILevelCondition;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;

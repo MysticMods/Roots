@@ -5,7 +5,6 @@ import net.neoforged.fml.loading.FMLEnvironment;
 
 import java.util.Collections;
 import java.util.IdentityHashMap;
-import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Function;
 

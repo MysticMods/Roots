@@ -2,9 +2,9 @@ package mysticmods.roots.item;
 
 import com.mojang.serialization.Codec;
 import io.netty.buffer.ByteBuf;
-import mysticmods.roots.api.description.Cycling;
 import mysticmods.roots.api.RootsAPI;
 import mysticmods.roots.api.blockentity.BindableBlockEntity;
+import mysticmods.roots.api.description.Cycling;
 import mysticmods.roots.api.item.IKeybindItem;
 import mysticmods.roots.api.reference.Keys;
 import mysticmods.roots.init.ModAttachments;

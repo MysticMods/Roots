@@ -1,20 +1,19 @@
 package mysticmods.roots.api.modifier;
 
-import mysticmods.roots.api.*;
+import mysticmods.roots.api.RootsItemCallbacks;
 import mysticmods.roots.api.datamap.DataMaps;
 import mysticmods.roots.api.description.IStoredDescription;
+import mysticmods.roots.api.description.store.DescriptionStore;
 import mysticmods.roots.api.description.store.IDescriptionStored;
 import mysticmods.roots.api.herb.Cost;
 import mysticmods.roots.api.herb.CostInstance;
 import mysticmods.roots.api.herb.Herb;
 import mysticmods.roots.api.registry.ICostedChild;
-import mysticmods.roots.api.description.IExtendedDescribed;
 import mysticmods.roots.api.registry.Like;
 import mysticmods.roots.api.registry.RootsRegistries;
 import mysticmods.roots.api.spell.Spell;
 import mysticmods.roots.api.spell.SpellType;
 import mysticmods.roots.api.tooltip.BasePropertyFormatter;
-import mysticmods.roots.api.description.store.DescriptionStore;
 import mysticmods.roots.api.tooltip.TooltipBuilder;
 import net.minecraft.core.Holder;
 import net.minecraft.network.RegistryFriendlyByteBuf;

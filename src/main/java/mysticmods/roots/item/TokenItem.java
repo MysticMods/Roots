@@ -1,7 +1,5 @@
 package mysticmods.roots.item;
 
-import com.mojang.serialization.Codec;
-import io.netty.buffer.ByteBuf;
 import mysticmods.roots.api.RootsAPI;
 import mysticmods.roots.api.RootsTags;
 import mysticmods.roots.api.attachment.Unlock;
@@ -17,11 +15,8 @@ import mysticmods.roots.init.ModAttachments;
 import mysticmods.roots.util.TooltipUtil;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
@@ -32,7 +27,6 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-import java.util.Locale;
 
 public abstract class TokenItem extends Item {
   public TokenItem(Properties pProperties) {

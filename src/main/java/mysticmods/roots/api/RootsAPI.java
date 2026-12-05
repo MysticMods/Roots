@@ -19,7 +19,6 @@ import net.neoforged.neoforge.common.Tags;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.awt.*;
 import java.util.ServiceLoader;
 import java.util.Set;
 

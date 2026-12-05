@@ -2,7 +2,6 @@ package mysticmods.roots.client;
 
 import mysticmods.roots.api.RootsAPI;
 import mysticmods.roots.config.ConfigManager;
-import mysticmods.roots.recipe.AnimalHarvestRecipe;
 import mysticmods.roots.recipe.fake.FakeAnimalHarvestRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 

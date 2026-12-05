@@ -11,8 +11,6 @@ import mezz.jei.api.ingredients.IIngredientType;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mysticmods.roots.api.condition.ConditionIngredient;
 import mysticmods.roots.api.recipe.output.ChanceOutput;
-import mysticmods.roots.integration.emi.IRootsJemiRecipeSlotBuilderExtender;
-import mysticmods.roots.integration.jei.RootsJEIPlugin;
 import mysticmods.roots.integration.jei.categories.defaulted.IPositioned;
 import mysticmods.roots.integration.jei.ingredient.condition.RootsConditionRenderer;
 import mysticmods.roots.util.Pos;

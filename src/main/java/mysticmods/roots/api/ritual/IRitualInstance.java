@@ -1,8 +1,8 @@
 package mysticmods.roots.api.ritual;
 
-import mysticmods.roots.api.registry.RitualLike;
 import mysticmods.roots.api.modifier.RitualModifier;
 import mysticmods.roots.api.modifier.RitualModifierSet;
+import mysticmods.roots.api.registry.RitualLike;
 import mysticmods.roots.api.spell.IModified;
 import mysticmods.roots.blockentity.PyreBlockEntity;
 import mysticmods.roots.util.PositionCache;

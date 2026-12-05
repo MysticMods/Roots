@@ -1,13 +1,11 @@
 package mysticmods.roots.item;
 
-import com.google.common.base.Suppliers;
 import mysticmods.roots.api.RootsAPI;
 import mysticmods.roots.api.RootsTags;
 import mysticmods.roots.api.recipe.ConditionResult;
 import mysticmods.roots.api.recipe.UnlockResult;
 import mysticmods.roots.blockentity.GroveCrafterBlockEntity;
 import mysticmods.roots.blockentity.PyreBlockEntity;
-import mysticmods.roots.config.ConfigManager;
 import mysticmods.roots.init.ModAttributes;
 import mysticmods.roots.init.ModBlocks;
 import mysticmods.roots.init.ModSounds;
@@ -55,7 +53,6 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 import java.util.List;
-import java.util.function.Supplier;
 
 public class KnifeItem extends TieredItem {
   public KnifeItem(Tier tier, Properties props) {

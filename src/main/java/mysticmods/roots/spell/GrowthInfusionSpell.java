@@ -2,10 +2,10 @@ package mysticmods.roots.spell;
 
 import it.unimi.dsi.fastutil.objects.Object2BooleanMap;
 import mysticmods.roots.action.CropGrowthAction;
-import mysticmods.roots.api.description.Cycling;
 import mysticmods.roots.api.RootsAPI;
 import mysticmods.roots.api.RootsTags;
 import mysticmods.roots.api.datamap.DataMaps;
+import mysticmods.roots.api.description.Cycling;
 import mysticmods.roots.api.herb.Costing;
 import mysticmods.roots.api.modifier.SpellModifier;
 import mysticmods.roots.api.registry.ICosted;

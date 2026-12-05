@@ -1,7 +1,6 @@
 package mysticmods.roots.api.tooltip;
 
 import mysticmods.roots.util.TooltipUtil;
-import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.util.TriConsumer;
 
 import java.util.ArrayList;

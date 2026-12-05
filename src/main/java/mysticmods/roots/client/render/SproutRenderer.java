@@ -2,11 +2,11 @@ package mysticmods.roots.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import mysticmods.roots.api.RootsAPI;
+import mysticmods.roots.client.ClientSetup;
 import mysticmods.roots.client.RenderTickHandler;
 import mysticmods.roots.client.model.ModelHolder;
 import mysticmods.roots.client.model.SproutModel;
 import mysticmods.roots.entity.SproutEntity;
-import mysticmods.roots.client.ClientSetup;
 import mysticmods.roots.init.ModEntities;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;

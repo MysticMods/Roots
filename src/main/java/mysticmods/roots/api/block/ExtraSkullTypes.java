@@ -1,6 +1,5 @@
 package mysticmods.roots.api.block;
 
-import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.world.level.block.SkullBlock;
 
 public enum ExtraSkullTypes implements SkullBlock.Type {

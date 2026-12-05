@@ -1,7 +1,7 @@
 package mysticmods.roots.api.ritual;
 
-import mysticmods.roots.api.registry.Like;
 import mysticmods.roots.api.property.LayeredProperty;
+import mysticmods.roots.api.registry.Like;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 

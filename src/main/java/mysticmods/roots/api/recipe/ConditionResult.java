@@ -1,8 +1,6 @@
 package mysticmods.roots.api.recipe;
 
 import mysticmods.roots.api.condition.ICondition;
-import mysticmods.roots.api.condition.ILevelCondition;
-import mysticmods.roots.api.condition.IPlayerCondition;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;

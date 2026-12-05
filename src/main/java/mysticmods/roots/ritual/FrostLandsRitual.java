@@ -1,6 +1,5 @@
 package mysticmods.roots.ritual;
 
-import mysticmods.roots.api.RootsAPI;
 import mysticmods.roots.api.RootsTags;
 import mysticmods.roots.api.datamap.DataMaps;
 import mysticmods.roots.api.ritual.IRitualInstance;
