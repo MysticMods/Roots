@@ -2342,6 +2342,92 @@ public final class RootsRecipeProvider extends RecipeProvider {
 
     cordial(c, ModItems.CACTUS_SYRUP, Tags.Items.CROPS_CACTUS, 4);
 
+    // New fungal transmuter recipes
+    RecipeSaver.saver().unlockedBy("has_charcoal", has(Items.CHARCOAL))
+        .save(
+            TransmutationRecipe.create().build(BaseRecipeData.Builder.create()
+                    .result(new ItemStack(Items.COAL))
+                    .requires(Items.CHARCOAL)
+/*                .requires(RootsTags.Groves.ELEMENTAL, 50, 1)*/
+                    .requires(RootsTags.Groves.FUNGAL, 300, 1)
+            ), c, RootsAPI.rl("transmute/charcoal_to_coal")
+        );
+
+    // Copper at 2->1
+    RecipeSaver.saver().unlockedBy("has_copper", has(Tags.Items.INGOTS_COPPER))
+        .save(
+            TransmutationRecipe.create().build(BaseRecipeData.Builder.create()
+                .result(new ItemStack(Items.IRON_INGOT))
+                .requires(Tags.Items.INGOTS_COPPER)
+                .requires(Tags.Items.INGOTS_COPPER)
+                .requires(RootsTags.Groves.FUNGAL, 1500, 2)
+            ), c, RootsAPI.rl("transmute/copper_to_iron")
+        );
+
+    RecipeSaver.saver().unlockedBy("has_copper", has(RootsTags.Items.COPPER_NUGGET))
+        .save(
+            TransmutationRecipe.create().build(BaseRecipeData.Builder.create()
+                .result(new ItemStack(Items.IRON_NUGGET))
+                .requires(RootsTags.Items.COPPER_NUGGET)
+                .requires(RootsTags.Items.COPPER_NUGGET)
+                .requires(RootsTags.Groves.FUNGAL, 1500 / 9, 2)
+            ), c, RootsAPI.rl("transmute/copper_nugget_to_iron_nugget")
+        );
+
+    RecipeSaver.saver().unlockedBy("has_copper", has(Tags.Items.STORAGE_BLOCKS_COPPER))
+        .save(
+            TransmutationRecipe.create().build(BaseRecipeData.Builder.create()
+                .result(new ItemStack(Items.IRON_BLOCK))
+                .requires(Tags.Items.STORAGE_BLOCKS_COPPER)
+                .requires(Tags.Items.STORAGE_BLOCKS_COPPER)
+                .requires(RootsTags.Groves.FUNGAL, 1500 * 9, 5)
+            ), c, RootsAPI.rl("transmute/copper_block_to_iron_block")
+        );
+
+    RecipeSaver.saver().unlockedBy("has_sweet_berry", has(Tags.Items.DUSTS_GLOWSTONE))
+        .save(
+            TransmutationRecipe.create().build(BaseRecipeData.Builder.create()
+                .result(new ItemStack(Items.GLOW_BERRIES))
+                .requires(Items.SWEET_BERRIES)
+                .requires(Tags.Items.DUSTS_GLOWSTONE)
+                .requires(RootsTags.Groves.FUNGAL, 500, 2)), c, RootsAPI.rl("transmute/sweet_to_glow_berries")
+        );
+
+    RecipeSaver.saver().unlockedBy("has_glow_berries", has(Items.GLOW_BERRIES))
+        .save(
+            TransmutationRecipe.create().build(BaseRecipeData.Builder.create()
+                .result(new ItemStack(Items.SWEET_BERRIES))
+                .requires(Items.GLOW_BERRIES)
+                // TODO: Sugar tag
+                .requires(Items.SUGAR)
+                .requires(RootsTags.Groves.FUNGAL, 500, 2)), c, RootsAPI.rl("transmute/glow_to_sweet_berries")
+        );
+
+    RecipeSaver.saver().unlockedBy("has_quartz", has(Tags.Items.GEMS_QUARTZ))
+        .save(
+            TransmutationRecipe.create().build(BaseRecipeData.Builder.create()
+                .result(new ItemStack(Items.AMETHYST_SHARD))
+                .requires(Tags.Items.GEMS_QUARTZ)
+                .requires(RootsTags.Items.RUNIC_DUST)
+                .requires(RootsTags.Groves.FUNGAL, 500, 2)
+            ), c, RootsAPI.rl("transmute/quartz_to_amethyst")
+        );
+
+    RecipeSaver.saver().unlockedBy("has_bone_meal", has(Items.BONE_MEAL))
+        .save(
+            TransmutationRecipe.create().build(BaseRecipeData.Builder.create()
+                .result(new ItemStack(Items.BONE))
+                .requires(Items.BONE_MEAL)
+                .requires(Items.BONE_MEAL)
+                .requires(Items.BONE_MEAL)
+                .requires(Items.BONE_MEAL)
+                .requires(Items.BONE_MEAL)
+                .requires(Tags.Items.RODS_WOODEN)
+                .requires(RootsTags.Groves.FUNGAL, 1000, 2)
+            ), c, RootsAPI.rl("transmute/bone_to_bone")
+        );
+
+
     // Former Chrysopoeia recipes
 
     RecipeSaver.saver().unlockedBy("has_gold", has(Tags.Items.INGOTS_GOLD))
@@ -2387,6 +2473,15 @@ public final class RootsRecipeProvider extends RecipeProvider {
             .requires(RootsTags.Items.ROTTEN_FLESH)), c, RootsAPI.rl("transmute/expensive/rotten_flesh_to_leather"));
 
     // 1.12 transmutation recipes
+
+    RecipeSaver.saver().unlockedBy("has_saplings", has(ItemTags.SAPLINGS))
+        .save(
+            TransmutationRecipe.create().build(BaseRecipeData.Builder.create()
+                .result(new ItemStack(Items.DEAD_BUSH))
+                .requires(ItemTags.SAPLINGS)
+                .requires(RootsTags.Groves.ANY, 300, 1)
+            ), c, RootsAPI.rl("transmute/expensive/sapling_to_dead_bush")
+        );
 
     // TODO: Multi-recipes for singles
     RecipeSaver.saver().unlockedBy("has_pumpkin", has(Tags.Items.CROPS_PUMPKIN))
