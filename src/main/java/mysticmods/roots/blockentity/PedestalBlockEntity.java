@@ -86,7 +86,7 @@ public class PedestalBlockEntity extends UseDelegatedBlockEntity implements Inve
         this.animationState = blockItem.getBlock().defaultBlockState();
       }
       setChanged();
-      updateViaState();
+      requestUpdateThisTick();
     }
   }
 
@@ -248,7 +248,7 @@ public class PedestalBlockEntity extends UseDelegatedBlockEntity implements Inve
         this.animationItem = ItemStack.EMPTY;
       }
       setChanged();
-      updateViaState();
+      requestUpdateThisTick();
     }
   }
 

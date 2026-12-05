@@ -93,7 +93,7 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
         FungalTransmuterBlockEntity.this.lastRevalidationTick = -1;
         FungalTransmuterBlockEntity.this.setChanged();
         FungalTransmuterBlockEntity.this.revalidateRecipe();
-        FungalTransmuterBlockEntity.this.updateViaState();
+        FungalTransmuterBlockEntity.this.requestUpdateThisTick();
       }
     }
   };
@@ -237,7 +237,7 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
     ticksConsumingPower = 0;
     ticksWithoutPower = 0;
     setChanged();
-    updateViaState();
+    requestUpdateThisTick();
 
     return InteractionResult.SUCCESS;
   }
@@ -275,7 +275,7 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
     ticksConsumingPower = -1;
 
     setChanged();
-    updateViaState();
+    requestUpdateThisTick();
     return InteractionResult.SUCCESS;
   }
 
@@ -371,7 +371,7 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
 
     if (changed && !getLevel().isClientSide()) {
       setChanged();
-      updateViaState();
+      requestUpdateThisTick();
     }
 
     return changed;
@@ -639,7 +639,7 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
     }
 
     if (recomputeState() || changed) {
-      updateViaState();
+      requestUpdateThisTick();
     }
   }
 
@@ -682,7 +682,7 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
     lastUuid = null;
     lifetime = -1;
     setChanged();
-    updateViaState();
+    requestUpdateThisTick();
   }
 
   @Override

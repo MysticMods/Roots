@@ -161,7 +161,7 @@ public class FurnaceAmplifierBlockEntity extends BaseBoundedBlockEntity implemen
 
     if (currentValue != this.canBePowered) {
       this.setChanged();
-      this.updateViaState();
+      this.requestUpdateThisTick();
     }
   }
 
@@ -179,7 +179,7 @@ public class FurnaceAmplifierBlockEntity extends BaseBoundedBlockEntity implemen
       this.ticksWithoutPower = 0;
     }
     setChanged();
-    updateViaState();
+    requestUpdateThisTick();
   }
 
   @Override

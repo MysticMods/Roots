@@ -125,7 +125,7 @@ public class GroveStoneBlockEntity extends BaseBoundedBlockEntity implements Ser
     // Temporarily disabled for #1194
     /*    if (generatedThisTick != generatedLastTick || consumedThisTick != consumedLastTick) {*/
     setChanged();
-    updateViaState();
+    requestUpdateThisTick();
     /*    }*/
   }
 

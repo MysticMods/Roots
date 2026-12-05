@@ -61,7 +61,7 @@ public class MortarBlockEntity extends UseDelegatedBlockEntity implements Server
       if (MortarBlockEntity.this.hasLevel() && !MortarBlockEntity.this.getLevel().isClientSide()) {
         MortarBlockEntity.this.getLevel().invalidateCapabilities(MortarBlockEntity.this.getBlockPos());
         MortarBlockEntity.this.revalidateRecipe();
-        MortarBlockEntity.this.updateViaState();
+        MortarBlockEntity.this.requestUpdateThisTick();
       }
     }
   };
@@ -151,7 +151,7 @@ public class MortarBlockEntity extends UseDelegatedBlockEntity implements Server
 
     if (changed && !getLevel().isClientSide()) {
       setChanged();
-      updateViaState();
+      requestUpdateThisTick();
     }
   }
 
@@ -309,7 +309,7 @@ public class MortarBlockEntity extends UseDelegatedBlockEntity implements Server
             cachedRecipe = null;
           }
 
-          updateViaState();
+          requestUpdateThisTick();
         }
       } else {
         return InteractionResult.FAIL;
@@ -364,7 +364,7 @@ public class MortarBlockEntity extends UseDelegatedBlockEntity implements Server
   public void serverTick(ServerLevel pLevel, BlockPos pPos, BlockState pState) {
     boolean changed = tryRefill(pLevel, pPos.below());
     if (changed) {
-      updateViaState();
+      requestUpdateThisTick();
     }
   }
 

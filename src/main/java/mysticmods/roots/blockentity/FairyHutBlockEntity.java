@@ -188,12 +188,12 @@ public class FairyHutBlockEntity extends UseDelegatedBlockEntity implements Serv
 
       if (changed) {
         setChanged();
-        updateViaState();
+        requestUpdateThisTick();
       }
     } else {
       this.ticksWithoutPower++;
       setChanged();
-      updateViaState();
+      requestUpdateThisTick();
     }
   }
 
@@ -201,7 +201,7 @@ public class FairyHutBlockEntity extends UseDelegatedBlockEntity implements Serv
     this.xpLevel += 1;
     updateTrades();
     setChanged();
-    updateViaState();
+    requestUpdateThisTick();
   }
 
   private boolean isTrading() {
@@ -243,7 +243,7 @@ public class FairyHutBlockEntity extends UseDelegatedBlockEntity implements Serv
   public void finalizeTicket(PowerTicket ticket) {
     this.wasPoweredLastTick = ticket.wasFulfilled();
     setChanged();
-    updateViaState();
+    requestUpdateThisTick();
   }
 
   @Override
@@ -446,7 +446,7 @@ public class FairyHutBlockEntity extends UseDelegatedBlockEntity implements Serv
     this.xp = xp;
     if (!getLevel().isClientSide()) {
       setChanged();
-      updateViaState();
+      requestUpdateThisTick();
     }
   }
 

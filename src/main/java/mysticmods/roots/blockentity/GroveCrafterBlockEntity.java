@@ -228,7 +228,7 @@ public class GroveCrafterBlockEntity extends UseDelegatedBlockEntity implements 
       cachedRecipe = null;
       if (!getLevel().isClientSide()) {
         setChanged();
-        updateViaState();
+        requestUpdateThisTick();
       }
       return;
     }
@@ -248,7 +248,7 @@ public class GroveCrafterBlockEntity extends UseDelegatedBlockEntity implements 
 
     if (changed && !getLevel().isClientSide()) {
       setChanged();
-      updateViaState();
+      requestUpdateThisTick();
     }
   }
 
@@ -375,7 +375,7 @@ public class GroveCrafterBlockEntity extends UseDelegatedBlockEntity implements 
         outputStoredItems(getLastPlayer());
       }
       setChanged();
-      updateViaState();
+      requestUpdateThisTick();
     }
 /*    if (pLevel.getServer().getTickCount() % 8 == 0) {
       PacketDistributor.sendToPlayersNear(pLevel, null, pPos.getX(), pPos.getY(), pPos.getZ(), 32, new SpiralFXPacket(pPos, 0.5, (Mth.TWO_PI / 256), 0xc1f3ee, 0xe5ff23));

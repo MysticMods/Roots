@@ -58,7 +58,7 @@ public abstract class BaseBlockEntity extends BlockEntity {
 
   public void updateStateHolder() {
     if (level != null && !level.isClientSide() && recomputeState()) {
-      updateViaState();
+      requestUpdateThisTick();
     }
   }
 
@@ -73,7 +73,7 @@ public abstract class BaseBlockEntity extends BlockEntity {
         .broadcast(null, pos.getX(), pos.getY(), pos.getZ(), 64, level.dimension(), packet);
   }
 
-  public void updateViaState() {
+  public void requestUpdateThisTick() {
     syncRequested = true;
   }
 

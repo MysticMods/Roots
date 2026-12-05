@@ -107,7 +107,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
       if (PyreBlockEntity.this.hasLevel() && !PyreBlockEntity.this.getLevel().isClientSide()) {
         PyreBlockEntity.this.getLevel().invalidateCapabilities(PyreBlockEntity.this.getBlockPos());
         PyreBlockEntity.this.revalidateRecipe();
-        PyreBlockEntity.this.updateViaState();
+        PyreBlockEntity.this.requestUpdateThisTick();
       }
     }
   };
@@ -419,7 +419,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
 
     if (changed && !getLevel().isClientSide()) {
       setChanged();
-      updateViaState();
+      requestUpdateThisTick();
     }
   }
 
@@ -685,7 +685,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
     }
 
     if (recomputeState() || changed) {
-      updateViaState();
+      requestUpdateThisTick();
     }
   }
 
@@ -728,7 +728,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
     this.boundPosition = position;
     if (getLevel() != null && !getLevel().isClientSide()) {
       setChanged();
-      updateViaState();
+      requestUpdateThisTick();
     }
   }
 

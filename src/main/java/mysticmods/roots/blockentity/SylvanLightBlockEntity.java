@@ -73,7 +73,7 @@ public class SylvanLightBlockEntity extends BaseBlockEntity implements ClientTic
   public void setDecaying (int decayTicks) {
     this.decay = decayTicks;
     setChanged();
-    updateViaState();
+    requestUpdateThisTick();
   }
 
   public void setColor(SpellModifier modifier) {
@@ -93,7 +93,7 @@ public class SylvanLightBlockEntity extends BaseBlockEntity implements ClientTic
 
     if (color != curColor) {
       setChanged();
-      updateViaState();
+      requestUpdateThisTick();
     }
   }
 
@@ -135,7 +135,7 @@ public class SylvanLightBlockEntity extends BaseBlockEntity implements ClientTic
     if (decay > 0) {
       decay--;
       if (decay > 0) {
-        updateViaState();
+        requestUpdateThisTick();
       }
     }
 

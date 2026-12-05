@@ -172,7 +172,7 @@ public class EnchantedTurfBlockEntity extends BaseBoundedBlockEntity implements 
       this.ticksWithoutPower++;
     }
     setChanged();
-    updateViaState();
+    requestUpdateThisTick();
   }
 
   @Override
