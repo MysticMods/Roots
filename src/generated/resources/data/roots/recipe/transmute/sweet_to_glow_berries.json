@@ -1,0 +1,25 @@
+{
+  "type": "roots:transmutation",
+  "data": {
+    "ingredients": [
+      {
+        "item": "minecraft:sweet_berries"
+      },
+      {
+        "tag": "c:dusts/glowstone"
+      }
+    ],
+    "power_requirements": [
+      {
+        "flatRate": 2,
+        "tag": "roots:fungal",
+        "total": 500
+      }
+    ],
+    "priority": 0,
+    "result": {
+      "count": 1,
+      "id": "minecraft:glow_berries"
+    }
+  }
+}

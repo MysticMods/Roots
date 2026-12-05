@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has the recipe": {
+      "conditions": {
+        "recipe": "roots:transmute/copper_to_iron"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_copper": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/copper"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has the recipe",
+      "has_copper"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "roots:transmute/copper_to_iron"
+    ]
+  }
+}

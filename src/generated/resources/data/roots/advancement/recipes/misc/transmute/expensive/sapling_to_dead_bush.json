@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has the recipe": {
+      "conditions": {
+        "recipe": "roots:transmute/expensive/sapling_to_dead_bush"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_saplings": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#minecraft:saplings"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has the recipe",
+      "has_saplings"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "roots:transmute/expensive/sapling_to_dead_bush"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "roots:transmutation",
+  "data": {
+    "ingredients": [
+      {
+        "tag": "c:ingots/copper"
+      },
+      {
+        "tag": "c:ingots/copper"
+      }
+    ],
+    "power_requirements": [
+      {
+        "flatRate": 2,
+        "tag": "roots:fungal",
+        "total": 1500
+      }
+    ],
+    "priority": 0,
+    "result": {
+      "count": 1,
+      "id": "minecraft:iron_ingot"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "type": "roots:transmutation",
+  "data": {
+    "ingredients": [
+      {
+        "item": "minecraft:bone_meal"
+      },
+      {
+        "item": "minecraft:bone_meal"
+      },
+      {
+        "item": "minecraft:bone_meal"
+      },
+      {
+        "item": "minecraft:bone_meal"
+      },
+      {
+        "item": "minecraft:bone_meal"
+      },
+      {
+        "tag": "c:rods/wooden"
+      }
+    ],
+    "power_requirements": [
+      {
+        "flatRate": 2,
+        "tag": "roots:fungal",
+        "total": 1000
+      }
+    ],
+    "priority": 0,
+    "result": {
+      "count": 1,
+      "id": "minecraft:bone"
+    }
+  }
+}

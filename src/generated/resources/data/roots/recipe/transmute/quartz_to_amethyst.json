@@ -1,0 +1,25 @@
+{
+  "type": "roots:transmutation",
+  "data": {
+    "ingredients": [
+      {
+        "tag": "c:gems/quartz"
+      },
+      {
+        "tag": "roots:dusts/runic"
+      }
+    ],
+    "power_requirements": [
+      {
+        "flatRate": 2,
+        "tag": "roots:fungal",
+        "total": 500
+      }
+    ],
+    "priority": 0,
+    "result": {
+      "count": 1,
+      "id": "minecraft:amethyst_shard"
+    }
+  }
+}
