@@ -44,6 +44,10 @@ config="${mod_id}.mixins.json"
 config="dev.mixins.json"
 requiredMods=["noobanidusdev"]
 
+#[[mixins]]
+#config="roots_emi.mixins.json"
+#requiredMods=["emi"]
+
 [[accessTransformers]]
 file="META-INF/accesstransformer.cfg"
 

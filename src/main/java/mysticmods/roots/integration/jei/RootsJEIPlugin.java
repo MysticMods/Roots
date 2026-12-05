@@ -5,12 +5,14 @@ import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.ingredients.IIngredientHelper;
 import mezz.jei.api.ingredients.IIngredientType;
 import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.vanilla.IVanillaRecipeFactory;
 import mezz.jei.api.registration.*;
+import mezz.jei.api.runtime.IIngredientManager;
 import mezz.jei.api.runtime.IJeiRuntime;
 import mysticmods.roots.api.RootsAPI;
 import mysticmods.roots.api.RootsTags;
@@ -399,5 +401,13 @@ public class RootsJEIPlugin implements IModPlugin {
     registration.addRecipeTransferHandler(PyreContainer.class, ModContainers.PYRE.get(), RITUAL_RECIPE_TYPE, 0, 5, 5, 36);
     registration.addRecipeTransferHandler(TransmuterContainer.class, ModContainers.TRANSMUTER.get(), TRANSMUTATION_RECIPE_TYPE, 0, RootsAPI.MAX_TRANSMUTATION_INGREDIENTS, RootsAPI.MAX_TRANSMUTATION_INGREDIENTS, 36);
     registration.addRecipeTransferHandler(new GroveTransferInfo());
+  }
+
+  public IIngredientManager getIngredientManager() {
+    return getRuntime().getIngredientManager();
+  }
+
+  public <I> IIngredientHelper<I> getIngredientHelper(IIngredientType<I> type) {
+    return getIngredientManager().getIngredientHelper(type);
   }
 }

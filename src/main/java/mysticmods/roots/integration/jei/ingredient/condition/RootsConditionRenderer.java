@@ -1,5 +1,8 @@
 package mysticmods.roots.integration.jei.ingredient.condition;
 
+import mezz.jei.api.gui.builder.ITooltipBuilder;
+import mezz.jei.api.gui.ingredient.IRecipeSlotRichTooltipCallback;
+import mezz.jei.api.gui.ingredient.IRecipeSlotView;
 import mezz.jei.api.ingredients.IIngredientRenderer;
 import mysticmods.roots.api.condition.ConditionIngredient;
 import mysticmods.roots.integration.jei.RootsJEIPlugin;
@@ -11,7 +14,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class RootsConditionRenderer implements IIngredientRenderer<ItemStack> {
+public class RootsConditionRenderer implements IIngredientRenderer<ItemStack>, IRecipeSlotRichTooltipCallback {
   private final List<ConditionIngredient> conditions;
 
   public RootsConditionRenderer(List<ConditionIngredient> conditions) {
@@ -20,7 +23,8 @@ public class RootsConditionRenderer implements IIngredientRenderer<ItemStack> {
 
   @Nullable
   private ConditionIngredient ingredientFromStack(ItemStack stack) {
-    return conditions.stream().filter(o -> ItemStack.isSameItemSameComponents(o.getVisual(), stack)).findFirst().orElse(null);
+    return conditions.stream().filter(o -> ItemStack.isSameItemSameComponents(o.getVisual(), stack)).findFirst()
+        .orElse(null);
   }
 
   @Override
@@ -38,5 +42,11 @@ public class RootsConditionRenderer implements IIngredientRenderer<ItemStack> {
       return RootsJEIPlugin.CONDITION_RENDERER.getTooltip(conditionIngredient, tooltipFlag);
     }
     return List.of();
+  }
+
+  @Override
+  public void onRichTooltip(IRecipeSlotView recipeSlotView, ITooltipBuilder tooltip) {
+    recipeSlotView.getDisplayedItemStack().map(o -> getTooltip(o, TooltipFlag.ADVANCED)).orElse(List.of())
+        .forEach(tooltip::add);
   }
 }

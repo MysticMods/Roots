@@ -11,18 +11,17 @@ import mezz.jei.api.ingredients.IIngredientType;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mysticmods.roots.api.condition.ConditionIngredient;
 import mysticmods.roots.api.recipe.output.ChanceOutput;
-import mysticmods.roots.init.ModAttachments;
+import mysticmods.roots.integration.emi.IRootsJemiRecipeSlotBuilderExtender;
+import mysticmods.roots.integration.jei.RootsJEIPlugin;
 import mysticmods.roots.integration.jei.categories.defaulted.IPositioned;
-import mysticmods.roots.util.Pos;
 import mysticmods.roots.integration.jei.ingredient.condition.RootsConditionRenderer;
+import mysticmods.roots.util.Pos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.fml.ModList;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
@@ -39,15 +38,21 @@ public record CustomIngredient<I>(
 
   public static final BiConsumer<List<ConditionIngredient>, IRecipeSlotBuilder> CONDITION_ITEM_STACK_BUILDER = (conditions, builder) -> {
     List<ItemStack> items = conditions.stream().map(ConditionIngredient::visual).map(ItemStack::copy).toList();
-    builder.addItemStacks(items)
-        .setCustomRenderer(VanillaTypes.ITEM_STACK, new RootsConditionRenderer(conditions));
+    if (ModList.get().isLoaded("emi")) {
+      builder.addItemStacks(items)
+          .addRichTooltipCallback(new RootsConditionRenderer(conditions));
+    } else {
+      builder.addItemStacks(items)
+          .setCustomRenderer(VanillaTypes.ITEM_STACK, new RootsConditionRenderer(conditions));
+    }
   };
 
-  public static ChanceOutputTooltip chance (ChanceOutput chanceOutput) {
+  public static ChanceOutputTooltip chance(ChanceOutput chanceOutput) {
     return new ChanceOutputTooltip(chanceOutput);
   }
 
-  public record ChanceOutputTooltip (ItemStack stack, float chance) implements IRecipeSlotRichTooltipCallback, Consumer<IRecipeSlotBuilder> {
+  public record ChanceOutputTooltip(ItemStack stack,
+                                    float chance) implements IRecipeSlotRichTooltipCallback, Consumer<IRecipeSlotBuilder> {
     public ChanceOutputTooltip(ChanceOutput chanceOutput) {
       this(chanceOutput.output(), chanceOutput.chance());
     }
