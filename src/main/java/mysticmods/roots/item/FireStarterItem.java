@@ -79,7 +79,7 @@ public class FireStarterItem extends Item {
             BlockEntity be = level.getBlockEntity(pyrePos);
             if (be instanceof PyreBlockEntity pbe) {
               InteractionResult result = pbe.light(player);
-              pbe.updateState();
+              pbe.updateStateHolder();
               if (result != InteractionResult.SUCCESS_NO_ITEM_USED) {
                 level.playSound(player, pyrePos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 1.0F, level.getRandom()
                     .nextFloat() * 0.4F + 0.8F);

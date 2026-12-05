@@ -15,6 +15,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import javax.annotation.Nullable;
 
 public abstract class BaseBlockEntity extends BlockEntity {
+  private boolean syncRequested = false;
+
   public BaseBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState blockState) {
     super(type, pos, blockState);
   }
@@ -28,6 +30,16 @@ public abstract class BaseBlockEntity extends BlockEntity {
   public static <T extends BlockEntity> void serverTick(Level pLevel, BlockPos pPos, BlockState pState, T pBlockEntity) {
     if (!pLevel.isClientSide() && pBlockEntity instanceof ServerTickBlockEntity serverBlockEntity) {
       serverBlockEntity.serverTick((ServerLevel) pLevel, pPos, pState);
+    }
+    if (!pLevel.isClientSide() && pBlockEntity instanceof BaseBlockEntity base) {
+      base.tickUpdate();
+    }
+  }
+
+  protected void tickUpdate() {
+    if (syncRequested) {
+      transmitUpdatePacket();
+      syncRequested = false;
     }
   }
 
@@ -44,13 +56,13 @@ public abstract class BaseBlockEntity extends BlockEntity {
     }
   }
 
-  public void updateState() {
+  public void updateStateHolder() {
     if (level != null && !level.isClientSide() && recomputeState()) {
       updateViaState();
     }
   }
 
-  public void updateViaState() {
+  public void transmitUpdatePacket () {
     setChanged();
     ClientboundBlockEntityDataPacket packet = getUpdatePacket();
     if (packet == null) {
@@ -59,6 +71,10 @@ public abstract class BaseBlockEntity extends BlockEntity {
     BlockPos pos = getBlockPos();
     ((ServerLevel) level).getServer().getPlayerList()
         .broadcast(null, pos.getX(), pos.getY(), pos.getZ(), 64, level.dimension(), packet);
+  }
+
+  public void updateViaState() {
+    syncRequested = true;
   }
 
   @Nullable

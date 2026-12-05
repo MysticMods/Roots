@@ -102,7 +102,7 @@ public class PyreBlock extends UseDelegatedBlock implements EntityBlock, SimpleW
 
       if (projectile.isOnFire() && projectile.mayInteract(level, blockpos) && !state.getValue(PyreBlock.ACTIVE) && !state.getValue(PyreBlock.WATERLOGGED)) {
         pyre.light(player);
-        pyre.updateState();
+        pyre.updateStateHolder();
       }
     }
   }
@@ -119,7 +119,7 @@ public class PyreBlock extends UseDelegatedBlock implements EntityBlock, SimpleW
                   .location(), itemAbility, context.getPlayer());
             }
             pyre.stopRitual(false);
-            pyre.updateState();
+            pyre.updateStateHolder();
           } else {
             RootsAPI.LOG.info("Simulated stopping ritual at {} in {} as item ability {} was triggered by player {}", context.getClickedPos(), level.dimension()
                 .location(), itemAbility, context.getPlayer());
@@ -135,7 +135,7 @@ public class PyreBlock extends UseDelegatedBlock implements EntityBlock, SimpleW
                   .location(), itemAbility, context.getPlayer());
             }
             if (pyre.light(context.getPlayer()).indicateItemUse()) {
-              pyre.updateState();
+              pyre.updateStateHolder();
             } else {
               return null;
             }

@@ -182,7 +182,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
       return InteractionResult.CONSUME;
     }
 
-    updateState();
+    updateStateHolder();
 
     if (stateHolder.is(RitualState.RITUAL) && (stateHolder.is(ProgressState.CRAFTING) || state.getValue(PyreBlock.ACTIVE))) {
       Optional<IFluidHandlerItem> optFluid = FluidUtil.getFluidHandler(inHand);
@@ -200,7 +200,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
             fluidHandler.drain(toDrain, IFluidHandler.FluidAction.EXECUTE);
             player.setItemInHand(hand, fluidHandler.getContainer());
           }
-          updateState();
+          updateStateHolder();
           return InteractionResult.SUCCESS;
         }
       }
@@ -226,7 +226,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
         if (result.indicateItemUse() && inHand.isDamageableItem() && !player.isCreative()) {
           inHand.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
         }
-        updateState();
+        updateStateHolder();
         return result;
       }
 
@@ -247,7 +247,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
       }
     }
 
-    updateState();
+    updateStateHolder();
     return InteractionResult.SUCCESS;
   }
 

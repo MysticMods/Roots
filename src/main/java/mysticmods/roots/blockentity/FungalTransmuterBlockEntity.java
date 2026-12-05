@@ -161,7 +161,7 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
       return InteractionResult.CONSUME;
     }
 
-    updateState();
+    updateStateHolder();
 
     if (stateHolder.is(LockState.LOCKED)) {
       if (!stateHolder.is(ProgressState.CRAFTING) && player.isShiftKeyDown()) {
@@ -188,7 +188,7 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
       if (result.indicateItemUse() && stack.isDamageableItem() && !player.isCreative()) {
         stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
       }
-      updateState();
+      updateStateHolder();
       return result;
     } else {
       if (stateHolder.is(InventoryState.FULL)) {
@@ -203,7 +203,7 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
       }
     }
 
-    updateState();
+    updateStateHolder();
     return InteractionResult.SUCCESS;
   }
 
