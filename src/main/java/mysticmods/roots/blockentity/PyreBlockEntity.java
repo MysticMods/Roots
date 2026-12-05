@@ -374,6 +374,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
     }
   }
 
+  // TODO: Extrapolate this out into a recipe handler
   protected void revalidateRecipe() {
     if (getLevel() == null) {
       return;
