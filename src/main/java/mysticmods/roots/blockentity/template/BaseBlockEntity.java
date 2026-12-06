@@ -32,11 +32,11 @@ public abstract class BaseBlockEntity extends BlockEntity {
       serverBlockEntity.serverTick((ServerLevel) pLevel, pPos, pState);
     }
     if (!pLevel.isClientSide() && pBlockEntity instanceof BaseBlockEntity base) {
-      base.tickUpdate();
+      base.maybeDoThisTickUpdate();
     }
   }
 
-  protected void tickUpdate() {
+  protected void maybeDoThisTickUpdate() {
     if (syncRequested) {
       transmitUpdatePacket();
       syncRequested = false;
