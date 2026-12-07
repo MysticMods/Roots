@@ -6,6 +6,7 @@ import mysticmods.roots.api.RootsTags;
 import mysticmods.roots.api.blockentity.*;
 import mysticmods.roots.api.datacomponent.RitualInstance;
 import mysticmods.roots.api.recipe.ConditionResult;
+import mysticmods.roots.api.recipe.RecipeCache;
 import mysticmods.roots.api.recipe.RecipeUtil;
 import mysticmods.roots.api.recipe.UnlockResult;
 import mysticmods.roots.api.recipe.inventory.RecipeInventory;
@@ -59,6 +60,7 @@ import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import net.neoforged.neoforge.items.IItemHandler;
+import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -73,7 +75,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
       .add(StateCategories.INVENTORY, be -> InventoryState.of(be.inventory))
       .add(StateCategories.LOCK, be -> LockState.NONE)
       .add(StateCategories.PROGRESS, be -> be.getLifetime() > 0 ? ProgressState.CRAFTING : ProgressState.NONE)
-      .add(StateCategories.RECIPE, be -> RecipeState.of(be.cachedRecipe != null))
+      .add(StateCategories.RECIPE, be -> RecipeState.of(be.cachedRecipe.hasRecipe()))
       .add(StateCategories.ANIMATION, be -> be.getLifetime() > 0 ? AnimationState.CRAFTING : AnimationState.NONE)
       .add(StateCategories.RITUAL, be -> {
         if (be.ritualInstance == null) {
@@ -91,6 +93,8 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
   // Client-side visuals
   private double spin;
   private double oSpin;
+
+  private long lastValidated = -1;
 
   public static BoundingBox getPyreBoundingBox() {
     if (PYRE_BOUNDS == null) {
@@ -115,8 +119,11 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
   private PyrePedestalCrafting playerlessPedestalCrafting;
   private final List<ItemStack> storedItems = new ArrayList<>();
 
-  private RecipeHolder<PyreRecipe> lastRecipe = null;
-  private RecipeHolder<PyreRecipe> cachedRecipe = null;
+  @NotNull
+  private final RecipeCache<Ritual, PyreCrafting, PyreRecipe> lastRecipe = new RecipeCache<>("last_recipe", ResolvedRecipes.PYRE, this::getPlayerlessCrafting);
+  @NotNull
+  private final RecipeCache<Ritual, PyreCrafting, PyreRecipe> cachedRecipe = new RecipeCache<>("cached_recipe", ResolvedRecipes.PYRE, this::getPlayerlessCrafting);
+
   private RitualInstance ritualInstance = null;
 
   private Player lastPlayer;
@@ -217,8 +224,8 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
       }
     } else if (inHand.isEmpty() && player.isCrouching()) {
       // Try to refill
-      if (lastRecipe != null && stateHolder.is(InventoryState.EMPTY)) {
-        RecipeUtil.refillRecipeFromPlayer((ServerPlayer) player, lastRecipe.value(), inventory);
+      if (lastRecipe.hasRecipe() && stateHolder.is(InventoryState.EMPTY)) {
+        RecipeUtil.refillRecipeFromPlayer((ServerPlayer) player, lastRecipe.getRecipeOrThrow(), inventory);
       }
     } else if (inHand.is(RootsTags.Items.PYRE_ACTIVATION)) {
       if (!state.getValue(PyreBlock.ACTIVE)) {
@@ -269,7 +276,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
       return InteractionResult.SUCCESS_NO_ITEM_USED;
     }
 
-    RecipeHolder<PyreRecipe> recipe = cachedRecipe;
+    RecipeHolder<PyreRecipe> recipe = cachedRecipe.getRecipeHolderOrThrow();
 
     // TODO: Provider better feedback to the player
     ConditionResult result = recipe.value().checkConditions(level, player, getPyreBoundingBox(), getBlockPos());
@@ -290,7 +297,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
     recomputeState();
 
     PyreCrafting playerCrafting = new PyreCrafting(inventory, this, player);
-    lastRecipe = recipe;
+    lastRecipe.setRecipe(recipe);
     lastPlayer = player; // This is where the grove crafter does it.
     lastPlayerUuid = null; // TODO: Is it handled elsewhere?
     storedItems.clear(); // TODO: Is this correct?
@@ -305,7 +312,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
     for (ItemStack stack : processed) {
       ItemUtil.Spawn.spawnItem(level, player.blockPosition(), stack);
     }
-    cachedRecipe = null;
+    cachedRecipe.clear();
     startRitual(player);
     setChanged();
 
@@ -356,11 +363,11 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
   }
 
   public RecipeHolder<PyreRecipe> getCachedRecipe() {
-    return cachedRecipe;
+    return cachedRecipe.getRecipeHolder();
   }
 
   public RecipeHolder<PyreRecipe> getLastRecipe() {
-    return lastRecipe;
+    return lastRecipe.getRecipeHolder();
   }
 
   @Override
@@ -374,47 +381,48 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
     }
   }
 
-  // TODO: Extrapolate this out into a recipe handler
+  // TODO: Extrapolate this out into a simpler handler
   protected void revalidateRecipe() {
-    if (getLevel() == null) {
+    var level = getLevel();
+    if (level == null) {
+      return;
+    }
+
+    // Try to only validate once a tick
+    if (lastValidated == level.getGameTime()) {
       return;
     }
 
     boolean changed = false;
 
-    if (cachedRecipeId != null) {
-      cachedRecipe = ResolvedRecipes.PYRE.getRecipe(getLevel(), cachedRecipeId);
-      if (cachedRecipe != null) {
-        changed = true;
-        cachedRecipeId = null;
-      }
+    if (cachedRecipe.validate(level)) {
+      changed = true;
     }
-    if (lastRecipeId != null) {
-      lastRecipe = ResolvedRecipes.PYRE.getRecipe(getLevel(), lastRecipeId);
-      if (lastRecipe != null) {
-        changed = true;
-        lastRecipeId = null;
-      }
+    if (lastRecipe.validate(level)) {
+      changed = true;
     }
 
     boolean matched = false;
-    if (cachedRecipe == null) {
-      if (lastRecipe != null && lastRecipe.value().matches(playerlessCrafting, getLevel())) {
-        cachedRecipe = lastRecipe;
+    if (cachedRecipe.isEmpty()) {
+      if (lastRecipe.hasRecipe() && lastRecipe.matches(playerlessCrafting, getLevel())) {
+        cachedRecipe.promoteFrom(lastRecipe);
         matched = true;
         changed = true;
       } else {
-        cachedRecipe = ResolvedRecipes.PYRE.findRecipe(playerlessCrafting, getLevel());
-        changed = true;
+        if (cachedRecipe.search(level)) {
+          changed = true;
+        }
       }
     }
 
-    if (cachedRecipe != null) {
+    if (cachedRecipe.hasRecipe()) {
       // only test once
-      if (!matched && !cachedRecipe.value().matches(playerlessCrafting, getLevel())) {
-        cachedRecipe = null;
+      if (!matched && !cachedRecipe.matches(playerlessCrafting, getLevel())) {
+        cachedRecipe.clear();
       }
     }
+
+    lastValidated = level.getGameTime();
 
     recomputeState();
 
@@ -427,12 +435,8 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
   @Override
   protected void saveAdditional(CompoundTag pTag, HolderLookup.Provider provider) {
     super.saveAdditional(pTag, provider);
-    if (cachedRecipe != null) {
-      pTag.putString("cached_recipe", cachedRecipe.id().toString());
-    }
-    if (lastRecipe != null) {
-      pTag.putString("last_recipe", lastRecipe.id().toString());
-    }
+    cachedRecipe.saveAdditional(pTag, provider);
+    lastRecipe.saveAdditional(pTag, provider);
 
     if (ritualInstance != null) {
       pTag.put("ritual_instance", RitualInstance.CODEC.encodeStart(provider
@@ -459,20 +463,11 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
     pTag.put("bound_position", NbtUtils.writeBlockPos(boundPosition));
   }
 
-  private ResourceLocation cachedRecipeId = null;
-  private ResourceLocation lastRecipeId = null;
-
   @Override
   public void loadAdditional(CompoundTag pTag, HolderLookup.Provider provider) {
     super.loadAdditional(pTag, provider);
-    cachedRecipeId = null;
-    if (pTag.contains("cached_recipe", Tag.TAG_STRING)) {
-      cachedRecipeId = ResourceLocation.parse(pTag.getString("cached_recipe"));
-    }
-    lastRecipeId = null;
-    if (pTag.contains("last_recipe", Tag.TAG_STRING)) {
-      lastRecipeId = ResourceLocation.parse(pTag.getString("last_recipe"));
-    }
+    cachedRecipe.loadAdditional(pTag, provider);
+    lastRecipe.loadAdditional(pTag, provider);
     if (pTag.contains("inventory", Tag.TAG_COMPOUND)) {
       inventory.deserializeNBT(provider, pTag.getCompound("inventory"));
     }
@@ -577,6 +572,10 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
   @Override
   protected BoundingBox getPedestalBoundingBox() {
     return getPyreBoundingBox();
+  }
+
+  public PyreCrafting getPlayerlessCrafting () {
+    return playerlessCrafting;
   }
 
   public PyrePedestalCrafting getPedestalCrafting() {
@@ -705,8 +704,9 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
   }
 
   @Override
+  @Nullable
   public Recipe<?> getRefillRecipe() {
-    return lastRecipe != null ? lastRecipe.value() : null;
+    return lastRecipe.getRecipe();
   }
 
   @Override

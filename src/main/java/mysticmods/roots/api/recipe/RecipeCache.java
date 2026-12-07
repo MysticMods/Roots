@@ -1,0 +1,133 @@
+package mysticmods.roots.api.recipe;
+
+import mysticmods.roots.api.recipe.type.ResolvingRecipeType;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeInput;
+import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.function.Supplier;
+
+public class RecipeCache<V, R extends RecipeInput, T extends Recipe<R> & IRootsRecipe<R>> {
+  private RecipeHolder<T> holder;
+  @Nullable
+  private ResourceLocation cachedId;
+  private final Supplier<R> craftingSupplier;
+  private final ResolvingRecipeType<V, R, T> resolver;
+  private final String name;
+
+  public RecipeCache(String name ,ResolvingRecipeType<V, R, T> resolver, Supplier<R> craftingSupplier) {
+    this.name = name;
+    this.resolver = resolver;
+    this.craftingSupplier = craftingSupplier;
+  }
+
+  public void setRecipe(RecipeHolder<T> recipe) {
+    this.holder = recipe;
+    this.cachedId = null;
+  }
+
+  public void setCachedId(@Nullable ResourceLocation cachedId) {
+    this.holder = null;
+    this.cachedId = cachedId;
+  }
+
+  @Nullable
+  public RecipeHolder<T> getRecipeHolder () {
+    return this.holder;
+  }
+
+  // Doesn't handle invalid recipe
+  public RecipeHolder<T> getRecipeHolderOrThrow() {
+    if (this.holder == null) {
+      throw new IllegalStateException();
+    }
+
+    return this.holder;
+  }
+
+  // ???
+  public boolean isEmpty() {
+    return this.holder == null;
+  }
+
+  public boolean hasRecipe () {
+    return !isEmpty();
+  }
+
+  public T getRecipeOrThrow() {
+    return getRecipeHolderOrThrow().value();
+  }
+
+  @Nullable
+  public T getRecipe () {
+    var holder = getRecipeHolder();
+    if (holder == null) {
+      return null;
+    }
+
+    return holder.value();
+  }
+
+  public void loadAdditional(CompoundTag pTag, HolderLookup.Provider provider) {
+    this.cachedId = null;
+    if (pTag.contains(this.name)) {
+      this.holder = null;
+      this.cachedId = ResourceLocation.parse(pTag.getString(this.name));
+    }
+  }
+
+  public void saveAdditional(CompoundTag pTag, HolderLookup.Provider provider) {
+    if (pTag.contains(this.name)) {
+      throw new IllegalStateException("CompoundTag '" + pTag + "' already contains RecipeCache named '" + this.name + "'!");
+    }
+
+    pTag.putString(this.name, this.getRecipeHolderOrThrow().id().toString());
+  }
+
+  public boolean validate (Level level) {
+    if (this.cachedId != null) {
+      this.holder = resolver.getRecipe(level, this.cachedId);
+
+      return this.holder != null;
+    }
+
+    return false;
+  }
+
+  public void clear() {
+    this.holder = null;
+    this.cachedId = null;
+  }
+
+  public boolean matches(R playerlessCrafting, Level level) {
+    if (isEmpty()) {
+      return false;
+    }
+
+    return getRecipeOrThrow().matches(playerlessCrafting, level);
+  }
+
+  public void promoteFrom(@NotNull RecipeCache<V, R, T> lastRecipe) {
+    if (lastRecipe.isEmpty()) {
+      return;
+    }
+
+    this.cachedId = null;
+    this.holder = lastRecipe.getRecipeHolderOrThrow();
+  }
+
+  public boolean search(Level level) {
+    var result = resolver.findRecipe(craftingSupplier.get(), level);
+    if (result != null) {
+      this.holder = result;
+      this.cachedId = null;
+    }
+    return result != null;
+  }
+}
