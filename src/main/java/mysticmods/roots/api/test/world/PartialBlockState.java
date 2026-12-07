@@ -11,6 +11,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 
@@ -217,5 +218,11 @@ public record PartialBlockState(Block block,
           );
     }
     return mapcodec.codec();
+  }
+
+  private static final PartialBlockState EMPTY = new PartialBlockState(Blocks.AIR, Collections.emptyMap());
+
+  public static PartialBlockState empty () {
+    return EMPTY;
   }
 }

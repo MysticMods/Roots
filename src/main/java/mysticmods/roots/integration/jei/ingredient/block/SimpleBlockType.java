@@ -7,12 +7,18 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-public record SimpleBlockType(BlockState state, BlockState grownState, ItemStack stack) implements IBlockType {
+public record SimpleBlockType(BlockState state, @Nullable BlockState grownState,
+                              ItemStack stack) implements IBlockType {
   public SimpleBlockType(Block block) {
     this(block.defaultBlockState(), IBlockType.getGrownState(block.defaultBlockState()), new ItemStack(block));
+  }
+
+  public SimpleBlockType(BlockState state) {
+    this(state, null, new ItemStack(state.getBlock()));
   }
 
   public SimpleBlockType(Holder<Block> block) {

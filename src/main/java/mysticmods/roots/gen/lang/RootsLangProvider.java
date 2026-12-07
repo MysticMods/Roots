@@ -858,6 +858,7 @@ public final class RootsLangProvider extends LanguageProvider {
     add("roots.jei.entity_interaction", "Entity Item Interaction");
     add("roots.jei.summon_creatures", "Summon Creatures");
     add("roots.jei.runic_entity", "Runic Shears (Entity)");
+    add("roots.jei.foraging", "Foraging");
     add("roots.jei.runic_block", "Runic Shears (Block)");
     add("roots.jei.knife_crafting", "Knife Carving");
     add("roots.jei.grove_crafting", "Grove Crafting");

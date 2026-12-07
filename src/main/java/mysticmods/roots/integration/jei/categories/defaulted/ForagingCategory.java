@@ -6,37 +6,65 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mysticmods.roots.api.RootsAPI;
 import mysticmods.roots.api.RootsTags;
+import mysticmods.roots.block.WaterloggedBlock;
+import mysticmods.roots.condition.BlockStatePropertyCondition;
 import mysticmods.roots.init.ModItems;
 import mysticmods.roots.integration.jei.RootsJEIPlugin;
-import mysticmods.roots.integration.jei.WorldRecipeUtil;
 import mysticmods.roots.integration.jei.categories.RootsDefaultCategory;
-import mysticmods.roots.recipe.runic.RunicBlockRecipe;
+import mysticmods.roots.integration.jei.ingredient.block.SimpleBlockType;
+import mysticmods.roots.recipe.fake.FakeForagingRecipe;
 import mysticmods.roots.util.Pos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 
-public class ForagingCategory extends RootsDefaultCategory<RunicBlockRecipe, RecipeHolder<RunicBlockRecipe>> {
+import java.util.ArrayList;
+import java.util.List;
+
+public class ForagingCategory extends RootsDefaultCategory<FakeForagingRecipe, RecipeHolder<FakeForagingRecipe>> {
   public ForagingCategory(IGuiHelper helper) {
-    super(RootsJEIPlugin.RUNIC_RECIPE_TYPE, helper, () -> new ItemStack(ModItems.RUNIC_SHEARS.get()), Component.translatable("roots.jei.runic_block"), RootsAPI.rl("textures/gui/jei/default_block.png"));
+    super(RootsJEIPlugin.FORAGING_RECIPE_TYPE, helper, () -> new ItemStack(ModItems.STONE_KNIFE.get()), Component.translatable("roots.jei.foraging"), RootsAPI.rl("textures/gui/jei/default_block_break.png"));
   }
 
   @Override
-  protected void addInputs(IRecipeLayoutBuilder builder, RunicBlockRecipe recipe, IFocusGroup iFocusGroup, Pos pos) {
+  protected void addInputs(IRecipeLayoutBuilder builder, FakeForagingRecipe recipe, IFocusGroup iFocusGroup, Pos pos) {
     super.addInputs(builder, recipe, iFocusGroup, pos);
 
-    WorldRecipeUtil.setWorldRecipe(builder, recipe, iFocusGroup, 11, 25, 84, 25);
+    List<SimpleBlockType> ingredient = new ArrayList<>();
+    BuiltInRegistries.BLOCK.getTag(recipe.getInput()).ifPresent(tag -> {
+      for (Holder<Block> holder : tag) {
+        if (recipe.isWaterlogged()) {
+          BlockState state = holder.value().defaultBlockState();
+          if (state.hasProperty(WaterloggedBlock.WATERLOGGED)) {
+            ingredient.add(new SimpleBlockType(state.setValue(WaterloggedBlock.WATERLOGGED, true)));
+          } else {
+            ingredient.add(new SimpleBlockType(holder.value()));
+          }
+        }
+      }
+    });
+    builder.addSlot(RecipeIngredientRole.INPUT, 11, 25)
+        .addIngredients(RootsJEIPlugin.BLOCK_TYPE, ingredient)
+        .setCustomRenderer(RootsJEIPlugin.BLOCK_TYPE, RootsJEIPlugin.BLOCK_RENDERER);
   }
 
   @Override
-  protected void addDevice(IRecipeLayoutBuilder builder, RunicBlockRecipe recipe, IFocusGroup iFocusGroup) {
-    builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 47, 25)
-        .addIngredients(Ingredient.of(RootsTags.Items.RUNIC_SHEARS));
+  protected void addDevice(IRecipeLayoutBuilder builder, FakeForagingRecipe recipe, IFocusGroup iFocusGroup) {
+    var tool = recipe.getTool();
+    if (tool != null && !tool.isEmpty()) {
+      builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 47, 25)
+          .addIngredients(tool);
+    }
   }
 
   @Override
   protected Ingredient getTool() {
-    return Ingredient.of(RootsTags.Items.RUNIC_SHEARS);
+    // TODO: ???
+    return Ingredient.of(RootsTags.Items.KNIVES);
   }
 }

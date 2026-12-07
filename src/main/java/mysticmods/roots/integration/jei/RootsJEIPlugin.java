@@ -139,6 +139,7 @@ public class RootsJEIPlugin implements IModPlugin {
   public static final RecipeType<RecipeHolder<PyreRecipe>> RITUAL_RECIPE_TYPE = RecipeType.createRecipeHolderType(RootsAPI.rl("ritual_recipe"));
   public static final RecipeType<RecipeHolder<RunicBlockRecipe>> RUNIC_RECIPE_TYPE = RecipeType.createRecipeHolderType(RootsAPI.rl("runic_recipe"));
   public static final RecipeType<RecipeHolder<RunicEntityRecipe>> RUNIC_ENTITY_RECIPE_TYPE = RecipeType.createRecipeHolderType(RootsAPI.rl("runic_entity_recipe"));
+  public static final RecipeType<RecipeHolder<FakeForagingRecipe>> FORAGING_RECIPE_TYPE = RecipeType.createRecipeHolderType(RootsAPI.rl("foraging_recipe"));
 
   public static final RecipeType<RecipeHolder<SummonCreaturesRecipe>> SUMMON_CREATURES_RECIPE_TYPE = RecipeType.createRecipeHolderType(RootsAPI.rl("summon_creatures_recipe"));
   public static final RecipeType<RecipeHolder<FakeAnimalHarvestRecipe>> ANIMAL_HARVEST_RECIPE_TYPE = RecipeType.createRecipeHolderType(RootsAPI.rl("animal_harvest_recipe"));
@@ -185,6 +186,7 @@ public class RootsJEIPlugin implements IModPlugin {
     registration.addRecipeCategories(new GrovePowerCategory(guiHelper));
     registration.addRecipeCategories(new EntityGrovePowerCategory(guiHelper));
     registration.addRecipeCategories(new BloomingCategory(guiHelper));
+    registration.addRecipeCategories(new ForagingCategory(guiHelper));
 
     INFO_DRAWABLE = guiHelper.drawableBuilder(RootsAPI.rl("textures/gui/jei/info.png"), 0, 0, 9, 11)
         .setTextureSize(9, 11).build();
