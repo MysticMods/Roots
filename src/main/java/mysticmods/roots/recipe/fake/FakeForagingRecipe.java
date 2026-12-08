@@ -2,11 +2,13 @@ package mysticmods.roots.recipe.fake;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import mysticmods.roots.api.RootsAPI;
 import mysticmods.roots.api.RootsTags;
 import mysticmods.roots.api.recipe.BaseRecipeData;
 import mysticmods.roots.api.recipe.WorldRecipe;
 import mysticmods.roots.api.recipe.output.StaticChanceOutput;
 import mysticmods.roots.api.recipe.output.VariableOutput;
+import mysticmods.roots.api.recipe.output.VaryingChanceOutput;
 import mysticmods.roots.api.reference.GLMs;
 import mysticmods.roots.api.test.world.TagMatchWorldTest;
 import mysticmods.roots.config.ConfigManager;
@@ -20,6 +22,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
@@ -89,10 +92,10 @@ public class FakeForagingRecipe extends WorldRecipe<SimpleWorldCrafting> {
     return false;
   }
 
-  public static List<FakeForagingRecipe> getFakeForagingRecipes() {
+  public static List<RecipeHolder<FakeForagingRecipe>> getFakeForagingRecipes() {
     Set<ResourceLocation> loaded = AddGrassDropsModifier.getLoadedGrassModifiers();
 
-    List<FakeForagingRecipe> result = new ArrayList<>();
+    List<RecipeHolder<FakeForagingRecipe>> result = new ArrayList<>();
 
     // Default grass drops:
     List<VariableOutput> defaultOutputs = new ArrayList<>();
@@ -114,12 +117,30 @@ public class FakeForagingRecipe extends WorldRecipe<SimpleWorldCrafting> {
     }
 
     if (!defaultOutputs.isEmpty()) {
-      result.add(new FakeForagingRecipe(RootsTags.Blocks.GRASS, defaultOutputs, false));
+      result.add(new RecipeHolder<>(RootsAPI.rl("/default_grass_drops"), new FakeForagingRecipe(RootsTags.Blocks.GRASS, defaultOutputs, false)));
     }
 
     if (loaded.contains(GLMs.GROVE_SPORES_DOUBLE_WATERLOGGED) || loaded.contains(GLMs.GROVE_SPORES_SINGLE_WATERLOGGED)) {
-
+      // TODO: Change this to "item with foraging" rather than RootsTags.Items.KNIVES
+      result.add(new RecipeHolder<>(RootsAPI.rl("/waterlogged_foragables"), new FakeForagingRecipe(RootsTags.Items.KNIVES, RootsTags.Blocks.FORAGEABLES, List.of(new VaryingChanceOutput(new ItemStack(ModItems.GROVE_SPORES))), true)));
     }
+
+    List<VariableOutput> otherForagables = new ArrayList<>();
+
+    if (loaded.contains(GLMs.GROVE_SPORES_SINGLE) || loaded.contains(GLMs.GROVE_SPORES_DOUBLE)) {
+      otherForagables.add(new VaryingChanceOutput(new ItemStack(ModItems.GROVE_SPORES)));
+    }
+
+    if (loaded.contains(GLMs.WILDROOT_DOUBLE) || loaded.contains(GLMs.WILDROOT_SINGLE)) {
+      otherForagables.add(new VaryingChanceOutput(new ItemStack(ModItems.WILDROOT)));
+    }
+
+    if (!otherForagables.isEmpty()) {
+      result.add(new RecipeHolder<>(RootsAPI.rl("/default_foragables"), new FakeForagingRecipe(RootsTags.Items.KNIVES, RootsTags.Blocks.FORAGEABLES, otherForagables, false)));
+    }
+
+    // TODO: Squeeze in default block drops
+    //result.add(new RecipeHolder<>(RootsAPI.rl("/default_wildroot_drops")))
 
     return result;
   }

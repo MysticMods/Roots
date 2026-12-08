@@ -98,9 +98,13 @@ public record CustomIngredient<I>(
   }
 
   public void fill(IRecipeSlotBuilder slotBuilder) {
-    var x = slotBuilder.addIngredients(type, ingredients);
-    if (this.renderer != null) {
-      x.setCustomRenderer(type, renderer);
+    if (singleBuilder != null) {
+      singleBuilder.accept(slotBuilder);
+    } else {
+      var x = slotBuilder.addIngredients(type, ingredients);
+      if (this.renderer != null) {
+        x.setCustomRenderer(type, renderer);
+      }
     }
   }
 }

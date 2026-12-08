@@ -277,6 +277,8 @@ public class RootsJEIPlugin implements IModPlugin {
     registration.addRecipes(GROVE_POWER_RECIPE_TYPE, GroveBlockPowerRecipe.generate());
     registration.addRecipes(GROVE_ENTITY_POWER_RECIPE_TYPE, GroveEntityPowerRecipe.generate());
     registration.addRecipes(BLOOMING_RECIPE_TYPE, FakeBloomingRecipe.getRecipes());
+    var foraging = FakeForagingRecipe.getFakeForagingRecipes();
+    registration.addRecipes(FORAGING_RECIPE_TYPE, foraging);
   }
 
   @Override

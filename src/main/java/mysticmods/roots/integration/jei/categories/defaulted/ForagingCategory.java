@@ -39,15 +39,17 @@ public class ForagingCategory extends RootsDefaultCategory<FakeForagingRecipe, R
     List<SimpleBlockType> ingredient = new ArrayList<>();
     BuiltInRegistries.BLOCK.getTag(recipe.getInput()).ifPresent(tag -> {
       for (Holder<Block> holder : tag) {
+        BlockState state = holder.value().defaultBlockState();
+        if (state.hasProperty(DoublePlantBlock.HALF)) {
+          state = state.setValue(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER);
+        }
+
         if (recipe.isWaterlogged()) {
-          BlockState state = holder.value().defaultBlockState();
           if (state.hasProperty(WaterloggedBlock.WATERLOGGED)) {
             state = state.setValue(WaterloggedBlock.WATERLOGGED, true);
+            ingredient.add(new SimpleBlockType(state));
           }
-          if (state.hasProperty(DoublePlantBlock.HALF)) {
-            state = state.setValue(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER);
-          }
-
+        } else {
           ingredient.add(new SimpleBlockType(state));
         }
       }

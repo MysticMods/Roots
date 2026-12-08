@@ -87,7 +87,9 @@ public class RecipeCache<V, R extends RecipeInput, T extends Recipe<R> & IRootsR
       throw new IllegalStateException("CompoundTag '" + pTag + "' already contains RecipeCache named '" + this.name + "'!");
     }
 
-    pTag.putString(this.name, this.getRecipeHolderOrThrow().id().toString());
+    if (this.hasRecipe()) {
+      pTag.putString(this.name, this.getRecipeHolderOrThrow().id().toString());
+    }
   }
 
   public boolean validate (Level level) {
