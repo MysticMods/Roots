@@ -1,6 +1,7 @@
 package mysticmods.roots.loot.conditions;
 
 import com.mojang.serialization.MapCodec;
+import mysticmods.roots.api.RootsTags;
 import mysticmods.roots.init.ModLoot;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -30,7 +31,7 @@ public record WaterloggedBlockCondition() implements LootItemCondition {
   @Override
   public boolean test(LootContext context) {
     BlockState blockstate = context.getParamOrNull(LootContextParams.BLOCK_STATE);
-    return blockstate != null && (blockstate.hasProperty(BlockStateProperties.WATERLOGGED) && blockstate.getValue(BlockStateProperties.WATERLOGGED));
+    return blockstate != null && ((blockstate.hasProperty(BlockStateProperties.WATERLOGGED) && blockstate.getValue(BlockStateProperties.WATERLOGGED) || blockstate.is(RootsTags.Blocks.WATERLOGGED_BY_DEFAULT)));
   }
 
   public static LootItemCondition.Builder waterlogged() {

@@ -7,40 +7,35 @@
         "output": {
           "count": 1,
           "id": "roots:elemental_soil"
-        },
-        "varies": false
+        }
       },
       {
         "chance": 1.0,
         "output": {
           "count": 1,
           "id": "roots:elemental_soil"
-        },
-        "varies": false
+        }
       },
       {
         "chance": 1.0,
         "output": {
           "count": 1,
           "id": "roots:elemental_soil"
-        },
-        "varies": false
+        }
       },
       {
         "chance": 1.0,
         "output": {
           "count": 1,
           "id": "roots:elemental_soil"
-        },
-        "varies": false
+        }
       },
       {
         "chance": 1.0,
         "output": {
           "count": 1,
           "id": "roots:elemental_soil"
-        },
-        "varies": false
+        }
       }
     ],
     "ingredients": [

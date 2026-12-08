@@ -7,8 +7,7 @@
         "output": {
           "count": 1,
           "id": "roots:elemental_soil"
-        },
-        "varies": false
+        }
       }
     ],
     "ingredients": [

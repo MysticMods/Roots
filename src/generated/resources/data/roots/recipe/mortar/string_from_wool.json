@@ -7,16 +7,14 @@
         "output": {
           "count": 1,
           "id": "minecraft:string"
-        },
-        "varies": false
+        }
       },
       {
         "chance": 0.25,
         "output": {
           "count": 1,
           "id": "minecraft:string"
-        },
-        "varies": false
+        }
       }
     ],
     "ingredients": [

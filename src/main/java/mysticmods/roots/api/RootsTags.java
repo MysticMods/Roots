@@ -242,6 +242,8 @@ public class RootsTags {
 
     public static final TagKey<Block> HEADS = modTag("heads");
 
+    public static final TagKey<Block> WATERLOGGED_BY_DEFAULT = modTag("waterlogged_by_default");
+
     private static TagKey<Block> modTag(String name) {
       return BlockTags.create(RootsAPI.rl(name));
     }

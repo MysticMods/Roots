@@ -334,6 +334,8 @@ public final class RootsBlockTagProvider extends BlockTagsProvider {
         .addTags(RootsTags.Blocks.SHORT_GRASS, RootsTags.Blocks.TALL_GRASS);
 
     this.tag(RootsTags.Blocks.AMPLIFIABLE_FURNACES).add(Blocks.FURNACE, Blocks.BLAST_FURNACE, Blocks.SMOKER);
+
+    this.tag(RootsTags.Blocks.WATERLOGGED_BY_DEFAULT).add(Blocks.SEAGRASS, Blocks.TALL_SEAGRASS);
   }
 
   @Override
