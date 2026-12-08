@@ -498,6 +498,8 @@ public final class RootsLangProvider extends LanguageProvider {
     addBlock(ModBlocks.REINFORCED_SOUL_PYRE);
     addBlock(ModBlocks.DECORATIVE_PYRE);
     addBlock(ModBlocks.DECORATIVE_SOUL_PYRE);
+    addBlock(ModBlocks.REINFORCED_DECORATIVE_PYRE);
+    addBlock(ModBlocks.REINFORCED_DECORATIVE_SOUL_PYRE);
     addBlock(ModBlocks.UNENDING_BOWL);
     addBlock(ModBlocks.BAFFLECAP);
     addBlock(ModBlocks.WILDROOT_CROP);

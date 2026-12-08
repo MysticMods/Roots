@@ -180,6 +180,8 @@ public final class RootsItemModelProvider extends ItemModelProvider {
     simpleBlockItem(ModBlocks.REINFORCED_SOUL_PYRE.get());
     simpleBlockItem(ModBlocks.DECORATIVE_PYRE.get());
     simpleBlockItem(ModBlocks.DECORATIVE_SOUL_PYRE.get());
+    simpleBlockItem(ModBlocks.REINFORCED_DECORATIVE_PYRE.get());
+    simpleBlockItem(ModBlocks.REINFORCED_DECORATIVE_SOUL_PYRE.get());
     simpleBlockItem(ModBlocks.UNENDING_BOWL.get());
     simpleBlockItem(ModBlocks.FUNGAL_TRANSMUTER.get());
 

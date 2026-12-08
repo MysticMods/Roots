@@ -22,6 +22,7 @@ import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.client.model.generators.loaders.ObjModelBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import org.spongepowered.asm.mixin.injection.selectors.ITargetSelector;
 
 import java.util.List;
 
@@ -422,6 +423,14 @@ public final class RootsBlockStateProvider extends BlockStateProvider {
         .renderType("cutout");
     getVariantBuilder(ModBlocks.DECORATIVE_SOUL_PYRE.get()).forAllStates(state -> ConfiguredModel.builder()
         .modelFile(decorativeSoulPyre).build());
+
+    ModelFile decorativeReinforcedPyreLit = models().withExistingParent("reinforced_decorative_pyre", modLoc("block/complex/reinforced_pyre_lit"))
+        .renderType("cutout");
+    getVariantBuilder(ModBlocks.REINFORCED_DECORATIVE_PYRE.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(decorativeReinforcedPyreLit).build());
+
+    ModelFile decorativeReinforcedSoulPyre = models().withExistingParent("reinforced_decorative_soul_pyre", modLoc("block/complex/reinforced_soul_pyre_lit"))
+        .renderType("cutout");
+    getVariantBuilder(ModBlocks.REINFORCED_DECORATIVE_SOUL_PYRE.get()).forAllStates(state -> ConfiguredModel.builder().modelFile(decorativeReinforcedSoulPyre).build());
 
     ModelFile unendingBowl = models().withExistingParent("unending_bowl", modLoc("block/complex/unending_bowl"));
     getVariantBuilder(ModBlocks.UNENDING_BOWL.get()).forAllStates(state -> ConfiguredModel.builder()

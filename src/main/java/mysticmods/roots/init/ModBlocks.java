@@ -320,6 +320,12 @@ public class ModBlocks {
   public static final DeferredHolder<Block, DecorativePyreBlock> DECORATIVE_SOUL_PYRE = BLOCKS.register("decorative_soul_pyre", () -> new DecorativePyreBlock(BlockBehaviour.Properties.of()
       .dynamicShape().forceSolidOn().noOcclusion().strength(1.5f).sound(SoundType.WOOD)
       .lightLevel(o -> 2)));
+  public static final DeferredHolder<Block, DecorativePyreBlock> REINFORCED_DECORATIVE_PYRE = BLOCKS.register("reinforced_decorative_pyre", () -> new DecorativePyreBlock(BlockBehaviour.Properties.of()
+      .dynamicShape().forceSolidOn().noOcclusion().strength(1.5f, 1200f).sound(SoundType.STONE)
+      .lightLevel(o -> 15)));
+  public static final DeferredHolder<Block, DecorativePyreBlock> REINFORCED_DECORATIVE_SOUL_PYRE = BLOCKS.register("reinforced_decorative_soul_pyre", () -> new DecorativePyreBlock(BlockBehaviour.Properties.of()
+      .dynamicShape().forceSolidOn().noOcclusion().strength(1.5f, 1200f).sound(SoundType.STONE)
+      .lightLevel(o -> 2)));
   public static final DeferredHolder<Block, UnendingBowlBlock> UNENDING_BOWL = BLOCKS.register("unending_bowl", () -> new UnendingBowlBlock(BlockBehaviour.Properties.of()
       .strength(1.0f, 6.0f).forceSolidOn().dynamicShape().noOcclusion()));
 
@@ -423,7 +429,8 @@ public class ModBlocks {
   public static final DeferredHolder<Block, ShapedWallSkullBlock> IRON_GOLEM_WALL_HEAD = BLOCKS.register("iron_golem_wall_head", () -> new ShapedWallSkullBlock(ExtraSkullTypes.IRON_GOLEM, BlockBehaviour.Properties.of()
       .strength(1.0F).lootFrom(ModBlocks.IRON_GOLEM_HEAD).pushReaction(PushReaction.DESTROY)));
 
-  public static final DeferredHolder<Block, AntlersBlock> DECORATIVE_ANTLERS = BLOCKS.register("decorative_antlers", () -> new AntlersBlock(BlockBehaviour.Properties.of().strength(1.0f).pushReaction(PushReaction.DESTROY)));
+  public static final DeferredHolder<Block, AntlersBlock> DECORATIVE_ANTLERS = BLOCKS.register("decorative_antlers", () -> new AntlersBlock(BlockBehaviour.Properties.of()
+      .strength(1.0f).pushReaction(PushReaction.DESTROY)));
 
   private static boolean never(BlockState state, BlockGetter blockGetter, BlockPos pos) {
     return false;

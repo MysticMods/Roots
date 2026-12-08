@@ -442,6 +442,8 @@ public final class RootsLootTableProvider {
       dropSelf(ModBlocks.REINFORCED_SOUL_PYRE.get());
       dropSelf(ModBlocks.DECORATIVE_PYRE.get());
       dropSelf(ModBlocks.DECORATIVE_SOUL_PYRE.get());
+      dropSelf(ModBlocks.REINFORCED_DECORATIVE_PYRE.get());
+      dropSelf(ModBlocks.REINFORCED_DECORATIVE_SOUL_PYRE.get());
       dropSelf(ModBlocks.UNENDING_BOWL.get());
       dropSelf(ModBlocks.BAFFLECAP.get());
       dropSelf(ModBlocks.FUNGAL_TRANSMUTER.get());

@@ -962,6 +962,18 @@ public final class RootsRecipeProvider extends RecipeProvider {
         .unlockedBy("has_lever", has(RootsTags.Items.LEVERS))
         .save(c, RootsAPI.rl("decorative_soul_pyre_from_soul_pyre_and_lever"));
 
+    ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.REINFORCED_DECORATIVE_SOUL_PYRE.get(), 1)
+        .requires(ModItems.REINFORCED_SOUL_PYRE.get()).requires(RootsTags.Items.LEVERS)
+        .unlockedBy("has_reinforced_soul_pyre", has(ModItems.REINFORCED_SOUL_PYRE.get()))
+        .unlockedBy("has_lever", has(RootsTags.Items.LEVERS))
+        .save(c, RootsAPI.rl("reinforced_decorative_soul_pyre_from_reinforced_soul_pyre_and_lever"));
+
+    ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.REINFORCED_DECORATIVE_PYRE.get(), 1)
+        .requires(ModItems.REINFORCED_PYRE.get()).requires(RootsTags.Items.LEVERS)
+        .unlockedBy("has_reinforced_pyre", has(ModItems.REINFORCED_PYRE.get()))
+        .unlockedBy("has_lever", has(RootsTags.Items.LEVERS))
+        .save(c, RootsAPI.rl("reinforced_decorative_pyre_from_reinforced_pyre_and_lever"));
+
     RecipeSaver.saver().unlockedBy("has_runestone", has(RootsTags.Items.RUNESTONE)).save(GroveRecipe.Builder.create()
         .build(BaseRecipeData.Builder.create().requires(RootsTags.Items.RUNESTONE).requires(RootsTags.Items.RUNESTONE)
             .requires(ItemTags.SMALL_FLOWERS).requires(RootsTags.Items.GROVE_MOSS_HERB)

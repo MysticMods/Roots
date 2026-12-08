@@ -1,6 +1,8 @@
 {
   "values": [
     "roots:decorative_pyre",
-    "roots:decorative_soul_pyre"
+    "roots:decorative_soul_pyre",
+    "roots:reinforced_decorative_pyre",
+    "roots:reinforced_decorative_soul_pyre"
   ]
 }

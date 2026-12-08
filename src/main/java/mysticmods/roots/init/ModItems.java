@@ -218,6 +218,8 @@ public class ModItems {
       .fireResistant()));
   public static final DeferredHolder<Item, BlockItem> DECORATIVE_PYRE = ITEMS.register("decorative_pyre", () -> new BlockItem(ModBlocks.DECORATIVE_PYRE.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> DECORATIVE_SOUL_PYRE = ITEMS.register("decorative_soul_pyre", () -> new BlockItem(ModBlocks.DECORATIVE_SOUL_PYRE.get(), new Item.Properties()));
+  public static final DeferredHolder<Item, BlockItem> REINFORCED_DECORATIVE_PYRE = ITEMS.register("reinforced_decorative_pyre", () -> new BlockItem(ModBlocks.REINFORCED_DECORATIVE_PYRE.get(), new Item.Properties()));
+  public static final DeferredHolder<Item, BlockItem> REINFORCED_DECORATIVE_SOUL_PYRE = ITEMS.register("reinforced_decorative_soul_pyre", () -> new BlockItem(ModBlocks.REINFORCED_DECORATIVE_SOUL_PYRE.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> UNENDING_BOWL = ITEMS.register("unending_bowl", () -> new BlockItem(ModBlocks.UNENDING_BOWL.get(), new Item.Properties()));
 
   public static final DeferredHolder<Item, StandingAndWallBlockItem> HUSK_HEAD = ITEMS.register("husk_head", () -> new StandingAndWallBlockItem(ModBlocks.HUSK_HEAD.get(), ModBlocks.HUSK_WALL_HEAD.get(), new Item.Properties().rarity(Rarity.UNCOMMON), Direction.DOWN));

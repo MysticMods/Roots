@@ -143,6 +143,8 @@ public class RootsModEvents {
       event.accept(ModItems.REINFORCED_SOUL_PYRE.get());
       event.accept(ModItems.DECORATIVE_PYRE.get());
       event.accept(ModItems.DECORATIVE_SOUL_PYRE.get());
+      event.accept(ModItems.REINFORCED_DECORATIVE_PYRE.get());
+      event.accept(ModItems.REINFORCED_DECORATIVE_SOUL_PYRE.get());
       event.accept(ModItems.RITUAL_PEDESTAL.get());
       event.accept(ModItems.REINFORCED_RITUAL_PEDESTAL.get());
       event.accept(ModItems.INCENSE_BURNER.get());
