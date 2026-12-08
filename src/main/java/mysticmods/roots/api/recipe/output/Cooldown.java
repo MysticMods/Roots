@@ -5,6 +5,7 @@ import mysticmods.roots.api.util.FontUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
+// This is a variable output for reasons, TODO
 public record Cooldown(int ticks) implements VariableOutput {
   public static final Codec<Cooldown> CODEC = Codec.INT.xmap(Cooldown::new, Cooldown::ticks);
 
