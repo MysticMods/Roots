@@ -54,7 +54,7 @@ public class ForagingCategory extends RootsDefaultCategory<FakeForagingRecipe, R
         }
       }
     });
-    builder.addSlot(RecipeIngredientRole.INPUT, 11, 25)
+    builder.addSlot(RecipeIngredientRole.INPUT, 76, 25)
         .addIngredients(RootsJEIPlugin.BLOCK_TYPE, ingredient)
         .setCustomRenderer(RootsJEIPlugin.BLOCK_TYPE, RootsJEIPlugin.BLOCK_RENDERER);
   }
@@ -63,7 +63,7 @@ public class ForagingCategory extends RootsDefaultCategory<FakeForagingRecipe, R
   protected void addDevice(IRecipeLayoutBuilder builder, FakeForagingRecipe recipe, IFocusGroup iFocusGroup) {
     var tool = recipe.getTool();
     if (tool != null && !tool.isEmpty()) {
-      builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 47, 25)
+      builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 26, 25)
           .addIngredients(tool);
     }
   }
