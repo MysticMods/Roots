@@ -6,13 +6,10 @@
     },
     {
       "condition": "roots:block_tag",
-      "tag": "roots:forageable/double"
+      "tag": "roots:forageable/single"
     },
     {
       "condition": "roots:waterlogged_block"
-    },
-    {
-      "condition": "roots:double_block_prevention"
     },
     {
       "condition": "minecraft:inverted",
@@ -22,5 +19,6 @@
       }
     }
   ],
+  "id": "roots:grove_spores_from_waterlogged_foragable_single_blocks",
   "item": "roots:grove_spores"
 }

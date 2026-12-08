@@ -4,6 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.ingredients.IIngredientRenderer;
 import mysticmods.roots.api.RootsAPI;
+import mysticmods.roots.api.util.FontUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -19,8 +20,7 @@ import java.util.List;
 
 public record RootsDurabilityRenderer(int damage) implements IIngredientRenderer<ItemStack> {
   public MutableComponent asNumber() {
-    return Component.literal(String.join("\uf801", String.valueOf(damage)
-        .split(""))).withStyle(style -> style.withFont(RootsAPI.MINI_OUTLINE_FONT));
+    return FontUtil.outlineLiteral(damage);
   }
 
   @Override

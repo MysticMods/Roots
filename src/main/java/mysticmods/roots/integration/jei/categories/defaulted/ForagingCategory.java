@@ -7,7 +7,6 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mysticmods.roots.api.RootsAPI;
 import mysticmods.roots.api.RootsTags;
 import mysticmods.roots.block.WaterloggedBlock;
-import mysticmods.roots.condition.BlockStatePropertyCondition;
 import mysticmods.roots.init.ModItems;
 import mysticmods.roots.integration.jei.RootsJEIPlugin;
 import mysticmods.roots.integration.jei.categories.RootsDefaultCategory;
@@ -21,7 +20,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,10 +42,13 @@ public class ForagingCategory extends RootsDefaultCategory<FakeForagingRecipe, R
         if (recipe.isWaterlogged()) {
           BlockState state = holder.value().defaultBlockState();
           if (state.hasProperty(WaterloggedBlock.WATERLOGGED)) {
-            ingredient.add(new SimpleBlockType(state.setValue(WaterloggedBlock.WATERLOGGED, true)));
-          } else {
-            ingredient.add(new SimpleBlockType(holder.value()));
+            state = state.setValue(WaterloggedBlock.WATERLOGGED, true);
           }
+          if (state.hasProperty(DoublePlantBlock.HALF)) {
+            state = state.setValue(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER);
+          }
+
+          ingredient.add(new SimpleBlockType(state));
         }
       }
     });

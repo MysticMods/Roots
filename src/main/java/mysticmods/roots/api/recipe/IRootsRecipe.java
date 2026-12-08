@@ -7,7 +7,8 @@ import mysticmods.roots.api.condition.ILevelCondition;
 import mysticmods.roots.api.condition.IPlayerCondition;
 import mysticmods.roots.api.grove.power.consumer.PowerCollection;
 import mysticmods.roots.api.recipe.crafting.IRootsCrafting;
-import mysticmods.roots.api.recipe.output.ChanceOutput;
+import mysticmods.roots.api.recipe.output.StaticChanceOutput;
+import mysticmods.roots.api.recipe.output.VariableOutput;
 import mysticmods.roots.api.util.SetUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -41,7 +42,7 @@ public interface IRootsRecipe<W extends RecipeInput> extends Recipe<W> {
     return Collections.emptyList();
   }
 
-  default List<ChanceOutput> getChanceOutputs() {
+  default List<VariableOutput> getVaryingOutputs() {
     return Collections.emptyList();
   }
 
@@ -102,7 +103,7 @@ public interface IRootsRecipe<W extends RecipeInput> extends Recipe<W> {
   }
 
   default boolean hasChanceOutputs(HolderLookup.Provider provider) {
-    return !getChanceOutputs().isEmpty();
+    return !getVaryingOutputs().isEmpty();
   }
 
   default boolean hasOtherOutput(HolderLookup.Provider provider) {
@@ -114,7 +115,7 @@ public interface IRootsRecipe<W extends RecipeInput> extends Recipe<W> {
   }
 
   default List<ItemStack> assembleChanceOutputs(W inventory, RandomSource source, HolderLookup.Provider provider) {
-    return ChanceOutput.getOutputs(getChanceOutputs(), source);
+    return VariableOutput.getOutputs(getVaryingOutputs(), source);
   }
 
   default List<ItemStack> assembleOutputs(W inventory, RandomSource random, HolderLookup.Provider provider, @Nullable Supplier<List<ItemStack>> inputProvider) {

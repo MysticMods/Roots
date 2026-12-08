@@ -2,6 +2,7 @@ package mysticmods.roots.gen.neoforge;
 
 import mysticmods.roots.api.RootsAPI;
 import mysticmods.roots.api.RootsTags;
+import mysticmods.roots.api.reference.GLMs;
 import mysticmods.roots.init.ModItems;
 import mysticmods.roots.loot.conditions.*;
 import mysticmods.roots.loot.modifiers.AddGrassDropsModifier;
@@ -82,21 +83,21 @@ public final class RootsGlobalLootModifierProvider extends GlobalLootModifierPro
 
   @Override
   protected void start() {
-    this.add("aubergine_from_short_grass", new AddGrassDropsModifier(getGrassConditions(RootsTags.Blocks.SHORT_GRASS, 0.01f, "aubergine", false), ModItems.AUBERGINE_SEEDS));
-    this.add("grove_spores_from_short_grass", new AddGrassDropsModifier(getGrassConditions(RootsTags.Blocks.SHORT_GRASS, 0.008f, "grove_spores", false), ModItems.GROVE_SPORES));
-    this.add("wildroot_from_short_grass", new AddGrassDropsModifier(getGrassConditions(RootsTags.Blocks.SHORT_GRASS, 0.004f, "wildroot", false), ModItems.WILDROOT));
+    this.add("aubergine_from_short_grass", new AddGrassDropsModifier(GLMs.AUBERGINE_SHORT_GRASS, getGrassConditions(RootsTags.Blocks.SHORT_GRASS, 0.01f, "aubergine", false), ModItems.AUBERGINE_SEEDS));
+    this.add("grove_spores_from_short_grass", new AddGrassDropsModifier(GLMs.GROVE_SPORES_SHORT_GRASS, getGrassConditions(RootsTags.Blocks.SHORT_GRASS, 0.008f, "grove_spores", false), ModItems.GROVE_SPORES));
+    this.add("wildroot_from_short_grass", new AddGrassDropsModifier(GLMs.WILDROOT_SHORT_GRASS, getGrassConditions(RootsTags.Blocks.SHORT_GRASS, 0.004f, "wildroot", false), ModItems.WILDROOT));
 
-    this.add("aubergine_from_tall_grass", new AddGrassDropsModifier(getGrassConditions(RootsTags.Blocks.TALL_GRASS, 0.01f, "aubergine", true), ModItems.AUBERGINE_SEEDS));
-    this.add("grove_spores_from_tall_grass", new AddGrassDropsModifier(getGrassConditions(RootsTags.Blocks.TALL_GRASS, 0.008f, "grove_spores", true), ModItems.GROVE_SPORES));
-    this.add("wildroot_from_tall_grass", new AddGrassDropsModifier(getGrassConditions(RootsTags.Blocks.TALL_GRASS, 0.004f, "wildroot", true), ModItems.WILDROOT));
+    this.add("aubergine_from_tall_grass", new AddGrassDropsModifier(GLMs.AUBERGINE_TALL_GRASS, getGrassConditions(RootsTags.Blocks.TALL_GRASS, 0.01f, "aubergine", true), ModItems.AUBERGINE_SEEDS));
+    this.add("grove_spores_from_tall_grass", new AddGrassDropsModifier(GLMs.GROVE_SPORES_TALL_GRASS, getGrassConditions(RootsTags.Blocks.TALL_GRASS, 0.008f, "grove_spores", true), ModItems.GROVE_SPORES));
+    this.add("wildroot_from_tall_grass", new AddGrassDropsModifier(GLMs.WILDROOT_TALL_GRASS, getGrassConditions(RootsTags.Blocks.TALL_GRASS, 0.004f, "wildroot", true), ModItems.WILDROOT));
 
-    this.add("grove_spores_from_forageable_single_blocks", new AddGrassDropsModifier(getForagingConditions(RootsTags.Blocks.FORAGEABLE_SINGLE_BLOCKS, false, null, false), ModItems.GROVE_SPORES));
-    this.add("grove_spores_from_waterlogged_foreagable_single_blocks", new AddGrassDropsModifier(getForagingConditions(RootsTags.Blocks.FORAGEABLE_SINGLE_BLOCKS, true, null, false), ModItems.GROVE_SPORES));
-    this.add("grove_spores_from_foragable_double_blocks", new AddGrassDropsModifier(getForagingConditions(RootsTags.Blocks.FORAGEABLE_DOUBLE_BLOCKS, false, null, true), ModItems.GROVE_SPORES));
-    this.add("grove_spores_from_waterlogged_foreagable_double_blocks", new AddGrassDropsModifier(getForagingConditions(RootsTags.Blocks.FORAGEABLE_DOUBLE_BLOCKS, true, null, true), ModItems.GROVE_SPORES));
+    this.add("grove_spores_from_forageable_single_blocks", new AddGrassDropsModifier(GLMs.GROVE_SPORES_SINGLE, getForagingConditions(RootsTags.Blocks.FORAGEABLE_SINGLE_BLOCKS, false, null, false), ModItems.GROVE_SPORES));
+    this.add("grove_spores_from_waterlogged_foragable_single_blocks", new AddGrassDropsModifier(GLMs.GROVE_SPORES_SINGLE_WATERLOGGED, getForagingConditions(RootsTags.Blocks.FORAGEABLE_SINGLE_BLOCKS, true, null, false), ModItems.GROVE_SPORES));
+    this.add("grove_spores_from_foragable_double_blocks", new AddGrassDropsModifier(GLMs.GROVE_SPORES_DOUBLE, getForagingConditions(RootsTags.Blocks.FORAGEABLE_DOUBLE_BLOCKS, false, null, true), ModItems.GROVE_SPORES));
+    this.add("grove_spores_from_waterlogged_foragable_double_blocks", new AddGrassDropsModifier(GLMs.GROVE_SPORES_DOUBLE_WATERLOGGED, getForagingConditions(RootsTags.Blocks.FORAGEABLE_DOUBLE_BLOCKS, true, null, true), ModItems.GROVE_SPORES));
 
-    this.add("wildroot_from_forageable_single_blocks", new AddGrassDropsModifier(getForagingConditions(RootsTags.Blocks.FORAGEABLE_SINGLE_BLOCKS, false, null, false), ModItems.WILDROOT));
-    this.add("wildroot_from_foragable_double_blocks", new AddGrassDropsModifier(getForagingConditions(RootsTags.Blocks.FORAGEABLE_DOUBLE_BLOCKS, false, null, true), ModItems.WILDROOT));
+    this.add("wildroot_from_forageable_single_blocks", new AddGrassDropsModifier(GLMs.WILDROOT_SINGLE, getForagingConditions(RootsTags.Blocks.FORAGEABLE_SINGLE_BLOCKS, false, null, false), ModItems.WILDROOT));
+    this.add("wildroot_from_foragable_double_blocks", new AddGrassDropsModifier(GLMs.WILDROOT_DOUBLE, getForagingConditions(RootsTags.Blocks.FORAGEABLE_DOUBLE_BLOCKS, false, null, true), ModItems.WILDROOT));
 
     this.add("squid_tentacles", new AddTableLootModifier(new LootItemCondition[]{LootItemEntityPropertyCondition.hasProperties(
         LootContext.EntityTarget.THIS,

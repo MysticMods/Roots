@@ -6,7 +6,8 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mysticmods.roots.api.RootsAPI;
-import mysticmods.roots.api.recipe.output.ChanceOutput;
+import mysticmods.roots.api.recipe.output.StaticChanceOutput;
+import mysticmods.roots.api.recipe.output.VariableOutput;
 import mysticmods.roots.init.ModItems;
 import mysticmods.roots.integration.jei.RootsJEIPlugin;
 import mysticmods.roots.integration.jei.categories.RootsRecipeBaseCategory;
@@ -26,11 +27,6 @@ public class SproutGiftCategory extends RootsRecipeBaseCategory<SproutGiftRecipe
   }
 
   @Override
-  public List<ChanceOutput> getChanceOutputs(SproutGiftRecipe recipe) {
-    return recipe.outputs();
-  }
-
-  @Override
   public void setRecipe(IRecipeLayoutBuilder builder, SproutGiftRecipe recipe, IFocusGroup iFocusGroup) {
     var collector = builder.addInvisibleIngredients(RecipeIngredientRole.INPUT);
 
@@ -44,7 +40,7 @@ public class SproutGiftCategory extends RootsRecipeBaseCategory<SproutGiftRecipe
     int row = 0;
     int column = 0;
 
-    List<ChanceOutput> outputs = recipe.outputs();
+    List<VariableOutput> outputs = recipe.outputs();
 
     for (int i = 0; i < outputs.size(); i++) {
       if (i % 7 == 0 && i != 0) {

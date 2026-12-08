@@ -10,7 +10,8 @@ import mezz.jei.api.ingredients.IIngredientRenderer;
 import mezz.jei.api.ingredients.IIngredientType;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mysticmods.roots.api.condition.ConditionIngredient;
-import mysticmods.roots.api.recipe.output.ChanceOutput;
+import mysticmods.roots.api.recipe.output.StaticChanceOutput;
+import mysticmods.roots.api.recipe.output.VariableOutput;
 import mysticmods.roots.integration.jei.categories.defaulted.IPositioned;
 import mysticmods.roots.integration.jei.ingredient.condition.RootsConditionRenderer;
 import mysticmods.roots.util.Pos;
@@ -45,19 +46,23 @@ public record CustomIngredient<I>(
     }
   };
 
-  public static ChanceOutputTooltip chance(ChanceOutput chanceOutput) {
+  public static ChanceOutputTooltip chance(VariableOutput chanceOutput) {
     return new ChanceOutputTooltip(chanceOutput);
   }
 
   public record ChanceOutputTooltip(ItemStack stack,
-                                    float chance) implements IRecipeSlotRichTooltipCallback, Consumer<IRecipeSlotBuilder> {
-    public ChanceOutputTooltip(ChanceOutput chanceOutput) {
-      this(chanceOutput.output(), chanceOutput.chance());
+                                    float chance, boolean varies) implements IRecipeSlotRichTooltipCallback, Consumer<IRecipeSlotBuilder> {
+    public ChanceOutputTooltip(VariableOutput chanceOutput) {
+      this(chanceOutput.output(), chanceOutput.chance(), chanceOutput.varies());
     }
 
     @Override
     public void onRichTooltip(IRecipeSlotView recipeSlotView, ITooltipBuilder tooltip) {
-      tooltip.add(Component.translatable("roots.tooltip.chance", String.format("%.2f", chance * 100)));
+      if (varies) {
+        tooltip.add(Component.translatable("roots.tooltip.chance_varies"));
+      } else {
+        tooltip.add(Component.translatable("roots.tooltip.chance", String.format("%.2f", chance * 100)));
+      }
     }
 
     @Override

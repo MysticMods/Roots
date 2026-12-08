@@ -7,7 +7,8 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import mysticmods.roots.api.recipe.RootsRecipe;
-import mysticmods.roots.api.recipe.output.ChanceOutput;
+import mysticmods.roots.api.recipe.output.StaticChanceOutput;
+import mysticmods.roots.api.recipe.output.VariableOutput;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -28,13 +29,6 @@ public abstract class RootsRecipeBaseCategory<T> implements IRecipeCategory<T> {
     this.background = helper.createDrawable(background, 0, 0, width, height);
     this.icon = helper.createDrawableIngredient(VanillaTypes.ITEM_STACK, icon.get());
     this.title = title;
-  }
-
-  public List<ChanceOutput> getChanceOutputs(T recipe) {
-    if (recipe instanceof RootsRecipe<?, ?> rootsRecipe) {
-      return rootsRecipe.getChanceOutputs();
-    }
-    throw new NotImplementedException();
   }
 
   @Override

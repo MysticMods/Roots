@@ -1,7 +1,7 @@
 package mysticmods.roots.util;
 
 import com.mojang.datafixers.util.Either;
-import mysticmods.roots.api.recipe.output.ChanceOutput;
+import mysticmods.roots.api.recipe.output.StaticChanceOutput;
 import mysticmods.roots.mixin.accessor.*;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
@@ -71,8 +71,8 @@ public class LootTableUtil {
     return result;
   }
 
-  public static List<ChanceOutput> parseLootTable(LootTable table, HolderGetter.Provider provider) {
-    List<ChanceOutput> outputs = new ArrayList<>();
+  public static List<StaticChanceOutput> parseLootTable(LootTable table, HolderGetter.Provider provider) {
+    List<StaticChanceOutput> outputs = new ArrayList<>();
 
     List<LootPool> pools = ((AccessorMixinLootTable) table).roots$GetPools();
 
@@ -98,7 +98,7 @@ public class LootTableUtil {
         if (entry instanceof LootItem lootItem) {
           float weight = ((AccessorMixinLootPoolSingletonContainer) lootItem).roots$GetWeight();
           float chance = weight / totalWeight;
-          ChanceOutput output = new ChanceOutput(new ItemStack(((AccessorMixinLootItem) lootItem).roots$GetItem()
+          StaticChanceOutput output = new StaticChanceOutput(new ItemStack(((AccessorMixinLootItem) lootItem).roots$GetItem()
               .value()), chance);
           outputs.add(output);
         } else if (entry instanceof TagEntry tagEntry) {
@@ -114,13 +114,13 @@ public class LootTableUtil {
                 ;
                 float weight = ((AccessorMixinLootPoolSingletonContainer) entry).roots$GetWeight();
                 float chance = weight / finalTotalWeight;
-                ChanceOutput output = new ChanceOutput(new ItemStack(item.value()), chance);
+                StaticChanceOutput output = new StaticChanceOutput(new ItemStack(item.value()), chance);
                 outputs.add(output);
               });
             } else {
               float weight = ((AccessorMixinLootPoolSingletonContainer) entry).roots$GetWeight();
               float chance = weight / totalWeight;
-              ChanceOutput output = new ChanceOutput(new ItemStack(actualTag.get(0)), chance);
+              StaticChanceOutput output = new StaticChanceOutput(new ItemStack(actualTag.get(0)), chance);
               outputs.add(output);
             }
           }

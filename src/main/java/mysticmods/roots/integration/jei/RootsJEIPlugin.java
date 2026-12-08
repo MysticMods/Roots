@@ -26,7 +26,7 @@ import mysticmods.roots.api.grove.IGroveValue;
 import mysticmods.roots.api.grove.SimpleGroveValue;
 import mysticmods.roots.api.grove.Symmetry;
 import mysticmods.roots.api.recipe.RootsTileRecipe;
-import mysticmods.roots.api.recipe.output.ChanceOutput;
+import mysticmods.roots.api.recipe.output.StaticChanceOutput;
 import mysticmods.roots.api.recipe.output.Cooldown;
 import mysticmods.roots.api.registry.RootsRegistries;
 import mysticmods.roots.api.ritual.Ritual;
@@ -272,7 +272,7 @@ public class RootsJEIPlugin implements IModPlugin {
     registration.addRecipes(GROVE_REPUTATION_ENTRY_TYPE, recipes);
     // TODO: why are these not data driven?
     List<RecipeHolder<FakeEntityInteractionRecipe>> entityInteractionRecipes = new ArrayList<>();
-    entityInteractionRecipes.add(new RecipeHolder<>(RootsAPI.rl("/squid_ink_bottles"), new FakeEntityInteractionRecipe(new EntityInteractionRecipe(new EntityTagTest(RootsTags.Entities.SQUID), Ingredient.of(RootsTags.Items.BOTTLES), List.of(new ChanceOutput(new ItemStack(ModItems.INK_BOTTLE), 1.0f)), 20 * 15))));
+    entityInteractionRecipes.add(new RecipeHolder<>(RootsAPI.rl("/squid_ink_bottles"), new FakeEntityInteractionRecipe(new EntityInteractionRecipe(new EntityTagTest(RootsTags.Entities.SQUID), Ingredient.of(RootsTags.Items.BOTTLES), List.of(new StaticChanceOutput(new ItemStack(ModItems.INK_BOTTLE), 1.0f)), 20 * 15))));
     registration.addRecipes(ENTITY_INTERACTION_TYPE, entityInteractionRecipes);
     registration.addRecipes(GROVE_POWER_RECIPE_TYPE, GroveBlockPowerRecipe.generate());
     registration.addRecipes(GROVE_ENTITY_POWER_RECIPE_TYPE, GroveEntityPowerRecipe.generate());

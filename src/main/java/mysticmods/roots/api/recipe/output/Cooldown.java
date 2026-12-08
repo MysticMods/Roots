@@ -1,16 +1,15 @@
 package mysticmods.roots.api.recipe.output;
 
 import com.mojang.serialization.Codec;
-import mysticmods.roots.api.RootsAPI;
+import mysticmods.roots.api.util.FontUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
-public record Cooldown(int ticks) implements IOutput {
+public record Cooldown(int ticks) implements VariableOutput {
   public static final Codec<Cooldown> CODEC = Codec.INT.xmap(Cooldown::new, Cooldown::ticks);
 
   public MutableComponent asNumber() {
-    return Component.literal(String.join("\uf801", String.valueOf(ticks / 20)
-        .split(""))).withStyle(style -> style.withFont(RootsAPI.MINI_OUTLINE_FONT));
+    return FontUtil.outlineLiteral(ticks / 20);
   }
 
   public Component asComponent () {
@@ -19,5 +18,15 @@ public record Cooldown(int ticks) implements IOutput {
 
   public Component asTooltip () {
     return Component.translatable("roots.text.cooldown.description", String.valueOf(ticks / 20));
+  }
+
+  @Override
+  public VariableOutput copy() {
+    return new Cooldown(ticks);
+  }
+
+  @Override
+  public VariableOutput multiply(int amount) {
+    return new Cooldown(ticks * amount);
   }
 }

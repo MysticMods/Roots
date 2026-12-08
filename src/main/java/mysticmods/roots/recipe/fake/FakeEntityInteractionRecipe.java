@@ -2,7 +2,7 @@ package mysticmods.roots.recipe.fake;
 
 import mysticmods.roots.api.recipe.BaseRecipeData;
 import mysticmods.roots.api.recipe.RootsRecipe;
-import mysticmods.roots.api.recipe.output.ChanceOutput;
+import mysticmods.roots.api.recipe.output.VariableOutput;
 import mysticmods.roots.api.test.entity.EntityTest;
 import mysticmods.roots.recipe.SimpleWorldCrafting;
 import net.minecraft.core.HolderLookup;
@@ -45,7 +45,7 @@ public class FakeEntityInteractionRecipe extends RootsRecipe<ItemStackHandler, S
   }
 
   @Override
-  public List<ChanceOutput> getChanceOutputs() {
+  public List<VariableOutput> getVaryingOutputs() {
     return recipe.outputs();
   }
 

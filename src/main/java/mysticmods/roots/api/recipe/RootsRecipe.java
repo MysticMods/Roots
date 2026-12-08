@@ -5,7 +5,7 @@ import mysticmods.roots.api.attachment.Unlock;
 import mysticmods.roots.api.condition.ICondition;
 import mysticmods.roots.api.grove.power.consumer.PowerCollection;
 import mysticmods.roots.api.recipe.crafting.IRootsCrafting;
-import mysticmods.roots.api.recipe.output.ChanceOutput;
+import mysticmods.roots.api.recipe.output.VariableOutput;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
@@ -39,11 +39,11 @@ public abstract class RootsRecipe<H extends IItemHandler, W extends IRootsCrafti
   }
 
   @Override
-  public List<ChanceOutput> getChanceOutputs() {
-    if (this.data.chanceOutputs == null) {
+  public List<VariableOutput> getVaryingOutputs() {
+    if (this.data.variableOutputs == null) {
       return Collections.emptyList();
     }
-    return this.data.chanceOutputs;
+    return this.data.variableOutputs;
   }
 
   @Override

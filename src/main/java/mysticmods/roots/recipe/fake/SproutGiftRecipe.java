@@ -3,7 +3,8 @@ package mysticmods.roots.recipe.fake;
 import mysticmods.roots.api.RootsTags;
 import mysticmods.roots.api.datamap.DataMaps;
 import mysticmods.roots.api.datamap.SproutGift;
-import mysticmods.roots.api.recipe.output.ChanceOutput;
+import mysticmods.roots.api.recipe.output.StaticChanceOutput;
+import mysticmods.roots.api.recipe.output.VariableOutput;
 import mysticmods.roots.config.ConfigManager;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -14,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.*;
 
-public record SproutGiftRecipe(EntityType<?> sprout, List<ChanceOutput> outputs) {
+public record SproutGiftRecipe(EntityType<?> sprout, List<VariableOutput> outputs) {
   public static List<SproutGiftRecipe> getRecipes() {
     Map<EntityType<?>, Set<Gift>> aggregate = new HashMap<>();
     for (Holder<Item> i : BuiltInRegistries.ITEM.getTag(RootsTags.Items.SPROUT_BREEDING_REWARDS).orElseThrow()) {
@@ -37,13 +38,14 @@ public record SproutGiftRecipe(EntityType<?> sprout, List<ChanceOutput> outputs)
     for (Map.Entry<EntityType<?>, Set<Gift>> i : aggregate.entrySet()) {
       EntityType<?> type = i.getKey();
       Set<Gift> values = i.getValue();
-      List<ChanceOutput> outputs = new ArrayList<>();
+      List<VariableOutput> outputs = new ArrayList<>();
       int total = values.stream().mapToInt(Gift::chance).sum();
       for (Gift gift : values) {
         float weight = ((float) gift.chance() / (float) total);
-        outputs.add(new ChanceOutput(new ItemStack(gift.item()), weight));
+        outputs.add(new StaticChanceOutput(new ItemStack(gift.item()), weight));
       }
-      outputs.sort(Comparator.comparingDouble(ChanceOutput::chance));
+      // TODO: Consider comparingBoolean?
+      outputs.sort(Comparator.comparingDouble(VariableOutput::chance));
       recipes.add(new SproutGiftRecipe(type, outputs));
     }
     return recipes;

@@ -11,7 +11,8 @@ import mysticmods.roots.api.grove.Grove;
 import mysticmods.roots.api.grove.SimpleGroveValue;
 import mysticmods.roots.api.grove.power.consumer.PowerCollection;
 import mysticmods.roots.api.grove.power.consumer.PowerRequest;
-import mysticmods.roots.api.recipe.output.ChanceOutput;
+import mysticmods.roots.api.recipe.output.StaticChanceOutput;
+import mysticmods.roots.api.recipe.output.VariableOutput;
 import net.minecraft.core.Holder;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -43,8 +44,8 @@ public class BaseRecipeData {
       ).forGetter(o -> o.ingredients),
       ICondition.LIST_CODEC.optionalFieldOf("conditions", Collections.emptyList()).forGetter(o -> o.conditions),
       ItemStack.CODEC.optionalFieldOf("result", ItemStack.EMPTY).forGetter(o -> o.result),
-      ChanceOutput.LIST_CODEC.optionalFieldOf("chance_outputs", Collections.emptyList())
-          .forGetter(o -> o.chanceOutputs),
+      VariableOutput.LIST_CODEC.optionalFieldOf("chance_outputs", Collections.emptyList())
+          .forGetter(o -> o.variableOutputs),
       Unlock.LIST_CODEC.optionalFieldOf("unlocks", Collections.emptyList()).forGetter(o -> o.unlocks),
       PowerCollection.LIST_CODEC.optionalFieldOf("power_requirements", new PowerCollection())
           .forGetter(o -> o.powerRequirements),
@@ -57,7 +58,7 @@ public class BaseRecipeData {
       ByteBufCodecs.optional(INGREDIENT_LIST_STREAM), o -> c(o.ingredients),
       ByteBufCodecs.optional(ICondition.LIST_STREAM_CODEC), o -> c(o.conditions),
       ByteBufCodecs.optional(ItemStack.STREAM_CODEC), o -> o.result == null || o.result.isEmpty() ? Optional.empty() : Optional.of(o.result),
-      ByteBufCodecs.optional(ChanceOutput.LIST_STREAM_CODEC), o -> c(o.chanceOutputs),
+      ByteBufCodecs.optional(VariableOutput.LIST_STREAM_CODEC), o -> c(o.variableOutputs),
       ByteBufCodecs.optional(Unlock.LIST_STREAM_CODEC), o -> c(o.unlocks),
       ByteBufCodecs.optional(PowerCollection.LIST_STREAM_CODEC), o -> o.powerRequirements.isEmpty() ? Optional.empty() : Optional.of(o.powerRequirements),
       ByteBufCodecs.VAR_INT, o -> o.priority,
@@ -67,7 +68,7 @@ public class BaseRecipeData {
   public NonNullList<Ingredient> ingredients;
   public List<Holder<ICondition>> conditions;
   public ItemStack result;
-  public List<ChanceOutput> chanceOutputs;
+  public List<VariableOutput> variableOutputs;
   public List<Unlock<?>> unlocks;
   public int priority;
   public PowerCollection powerRequirements;
@@ -75,33 +76,33 @@ public class BaseRecipeData {
   public BaseRecipeData() {
   }
 
-  public BaseRecipeData(NonNullList<Ingredient> ingredients, List<Holder<ICondition>> levelConditions, ItemStack result, List<ChanceOutput> chanceOutputs, List<Unlock<?>> unlocks, PowerCollection powerRequirements, int priority) {
+  public BaseRecipeData(NonNullList<Ingredient> ingredients, List<Holder<ICondition>> levelConditions, ItemStack result, List<VariableOutput> variableOutputs, List<Unlock<?>> unlocks, PowerCollection powerRequirements, int priority) {
     this.ingredients = ingredients;
     this.conditions = Collections.unmodifiableList(levelConditions);
     this.result = result;
-    this.chanceOutputs = Collections.unmodifiableList(chanceOutputs);
+    this.variableOutputs = Collections.unmodifiableList(variableOutputs);
     this.unlocks = Collections.unmodifiableList(unlocks);
     this.priority = priority;
     this.powerRequirements = powerRequirements;
   }
 
   @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
-  private BaseRecipeData(Optional<NonNullList<Ingredient>> ingredients, Optional<List<Holder<ICondition>>> levelConditions, Optional<ItemStack> itemStack, Optional<List<ChanceOutput>> chanceOutputs, Optional<List<Unlock<?>>> unlocks, Optional<PowerCollection> powerRequirements, int priority) {
-    this(ingredients.orElse(NonNullList.create()), levelConditions.orElse(new ArrayList<>()), itemStack.orElse(ItemStack.EMPTY), chanceOutputs.orElse(new ArrayList<>()), unlocks.orElse(new ArrayList<>()), powerRequirements.orElse(new PowerCollection()), priority);
+  private BaseRecipeData(Optional<NonNullList<Ingredient>> ingredients, Optional<List<Holder<ICondition>>> levelConditions, Optional<ItemStack> itemStack, Optional<List<VariableOutput>> variableOutputs, Optional<List<Unlock<?>>> unlocks, Optional<PowerCollection> powerRequirements, int priority) {
+    this(ingredients.orElse(NonNullList.create()), levelConditions.orElse(new ArrayList<>()), itemStack.orElse(ItemStack.EMPTY), variableOutputs.orElse(new ArrayList<>()), unlocks.orElse(new ArrayList<>()), powerRequirements.orElse(new PowerCollection()), priority);
   }
 
   public void updateFrom(BaseRecipeData data) {
     this.ingredients = data.ingredients;
     this.conditions = data.conditions;
     this.result = data.result;
-    this.chanceOutputs = data.chanceOutputs;
+    this.variableOutputs = data.variableOutputs;
     this.unlocks = data.unlocks;
     this.powerRequirements = data.powerRequirements;
     this.priority = data.priority;
   }
 
   public boolean isEmpty() {
-    return ingredients.isEmpty() && conditions.isEmpty() && result.isEmpty() && chanceOutputs.isEmpty() && unlocks.isEmpty() && powerRequirements.isEmpty();
+    return ingredients.isEmpty() && conditions.isEmpty() && result.isEmpty() && variableOutputs.isEmpty() && unlocks.isEmpty() && powerRequirements.isEmpty();
   }
 
   public boolean hasTaggedCondition(TagKey<ICondition> tag) {
@@ -126,16 +127,16 @@ public class BaseRecipeData {
     private final List<Ingredient> ingredients;
     private final List<Holder<ICondition>> conditions;
     private ItemStack result;
-    private final List<ChanceOutput> chanceOutputs;
+    private final List<VariableOutput> variableOutputs;
     private final List<Unlock<?>> unlocks;
     private int priority;
     private final List<PowerRequest> powerRequirements;
 
-    protected Builder(List<Ingredient> ingredients, List<Holder<ICondition>> conditions, ItemStack result, List<ChanceOutput> chanceOutputs, List<Unlock<?>> unlocks, List<PowerRequest> powerRequirements, int priority) {
+    protected Builder(List<Ingredient> ingredients, List<Holder<ICondition>> conditions, ItemStack result, List<VariableOutput> variableOutputs, List<Unlock<?>> unlocks, List<PowerRequest> powerRequirements, int priority) {
       this.ingredients = ingredients;
       this.conditions = conditions;
       this.result = result;
-      this.chanceOutputs = chanceOutputs;
+      this.variableOutputs = variableOutputs;
       this.unlocks = unlocks;
       this.powerRequirements = powerRequirements;
       this.priority = priority;
@@ -145,7 +146,7 @@ public class BaseRecipeData {
       this.ingredients = new ArrayList<>();
       this.conditions = new ArrayList<>();
       this.result = ItemStack.EMPTY;
-      this.chanceOutputs = new ArrayList<>();
+      this.variableOutputs = new ArrayList<>();
       this.unlocks = new ArrayList<>();
       this.powerRequirements = new ArrayList<>();
       this.priority = 0;
@@ -230,13 +231,13 @@ public class BaseRecipeData {
       return this;
     }
 
-    public Builder chanceOutput(ChanceOutput chanceOutput) {
-      this.chanceOutputs.add(chanceOutput);
+    public Builder chanceOutput(StaticChanceOutput chanceOutput) {
+      this.variableOutputs.add(chanceOutput);
       return this;
     }
 
     public Builder chanceOutput(ItemStack itemStack, float chance) {
-      this.chanceOutputs.add(new ChanceOutput(itemStack, chance));
+      this.variableOutputs.add(new StaticChanceOutput(itemStack, chance));
       return this;
     }
 
@@ -268,10 +269,10 @@ public class BaseRecipeData {
 
     public Builder multiplty(int value) {
       List<Ingredient> newIngredients = new ArrayList<>();
-      List<ChanceOutput> newChances = new ArrayList<>();
+      List<VariableOutput> newChances = new ArrayList<>();
       for (int i = 0; i < value; i++) {
         newIngredients.addAll(ingredients);
-        newChances.addAll(chanceOutputs);
+        newChances.addAll(variableOutputs);
       }
       ItemStack newResult = result.copy();
       newResult.setCount(newResult.getCount() * value);
@@ -279,7 +280,7 @@ public class BaseRecipeData {
     }
 
     public BaseRecipeData build() {
-      return new BaseRecipeData(NonNullList.copyOf(ingredients), conditions, result, chanceOutputs, unlocks, new PowerCollection(powerRequirements), priority);
+      return new BaseRecipeData(NonNullList.copyOf(ingredients), conditions, result, variableOutputs, unlocks, new PowerCollection(powerRequirements), priority);
     }
 
     public static Builder create() {

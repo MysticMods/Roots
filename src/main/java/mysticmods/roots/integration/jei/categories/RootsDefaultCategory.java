@@ -11,8 +11,9 @@ import mysticmods.roots.api.condition.ConditionIngredient;
 import mysticmods.roots.api.condition.ICondition;
 import mysticmods.roots.api.grove.power.consumer.PowerRequest;
 import mysticmods.roots.api.recipe.RootsRecipe;
-import mysticmods.roots.api.recipe.output.ChanceOutput;
+import mysticmods.roots.api.recipe.output.StaticChanceOutput;
 import mysticmods.roots.api.recipe.output.Cooldown;
+import mysticmods.roots.api.recipe.output.VariableOutput;
 import mysticmods.roots.integration.jei.RootsJEIPlugin;
 import mysticmods.roots.integration.jei.categories.defaulted.IPositioned;
 import mysticmods.roots.integration.jei.ingredient.CustomIngredient;
@@ -179,7 +180,7 @@ public abstract class RootsDefaultCategory<V extends RootsRecipe<?, ?>, T extend
     }
 
     if (recipe.hasChanceOutputs(provider)) {
-      for (ChanceOutput chanceOutput : recipe.getChanceOutputs()) {
+      for (VariableOutput chanceOutput : recipe.getVaryingOutputs()) {
         outputs.add(new CustomIngredient<>(RecipeIngredientRole.OUTPUT, VanillaTypes.ITEM_STACK, List.of(chanceOutput.output()), null, CustomIngredient.chance(chanceOutput)));
       }
     }

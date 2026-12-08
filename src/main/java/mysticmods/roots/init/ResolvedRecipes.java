@@ -5,6 +5,7 @@ import mysticmods.roots.api.attachment.Unlock;
 import mysticmods.roots.api.recipe.type.ResolvingRecipeType;
 import mysticmods.roots.api.ritual.Ritual;
 import mysticmods.roots.api.spell.Spell;
+import mysticmods.roots.loot.modifiers.AddGrassDropsModifier;
 import mysticmods.roots.recipe.SimpleWorldCrafting;
 import mysticmods.roots.recipe.grove.GroveCrafting;
 import mysticmods.roots.recipe.grove.GroveRecipe;
@@ -20,6 +21,7 @@ import mysticmods.roots.recipe.runic.RunicEntityCrafting;
 import mysticmods.roots.recipe.runic.RunicEntityRecipe;
 import mysticmods.roots.recipe.transmutation.TransmutationCrafting;
 import mysticmods.roots.recipe.transmutation.TransmutationRecipe;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
@@ -62,7 +64,7 @@ public class ResolvedRecipes {
       .getPriority())), null);
 
   // TODO: Move this out of this class
-  @SubscribeEvent
+  @SubscribeEvent(priority= EventPriority.HIGH)
   public static void onReloadListeners(AddReloadListenerEvent event) {
     event.addListener(GROVE);
     event.addListener(MORTAR);
@@ -72,6 +74,7 @@ public class ResolvedRecipes {
     event.addListener(RUNIC_ENTITY);
     event.addListener(SUMMON_CREATURES);
     event.addListener(TRANSMUTATION);
+    event.addListener(AddGrassDropsModifier.Clearer.getInstance());
   }
 
   public static void reset() {

@@ -860,6 +860,7 @@
   "roots.text.durability.description": "Consumes %s durability of the tool used, adjusted by the Unbreaking enchantment.",
   "roots.tooltip.alt": "Alt",
   "roots.tooltip.chance": "Chance: %s%%",
+  "roots.tooltip.chance_varies": "Chance varies.",
   "roots.tooltip.cost.charge_type": "[Charges %s.]",
   "roots.tooltip.cost.charge_type.instance": "per cast",
   "roots.tooltip.cost.charge_type.operation": "per operation",

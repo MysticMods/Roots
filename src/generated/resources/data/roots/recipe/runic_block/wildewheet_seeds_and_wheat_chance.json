@@ -8,7 +8,8 @@
         "output": {
           "count": 1,
           "id": "roots:wildewheet"
-        }
+        },
+        "varies": false
       }
     ],
     "priority": 0,

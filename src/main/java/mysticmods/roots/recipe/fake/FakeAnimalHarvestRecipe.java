@@ -2,7 +2,7 @@ package mysticmods.roots.recipe.fake;
 
 import mysticmods.roots.api.recipe.BaseRecipeData;
 import mysticmods.roots.api.recipe.RootsRecipe;
-import mysticmods.roots.api.recipe.output.ChanceOutput;
+import mysticmods.roots.api.recipe.output.VariableOutput;
 import mysticmods.roots.recipe.AnimalHarvestRecipe;
 import mysticmods.roots.recipe.SimpleWorldCrafting;
 import net.minecraft.core.HolderLookup;
@@ -36,7 +36,7 @@ public class FakeAnimalHarvestRecipe extends RootsRecipe<ItemStackHandler, Simpl
   }
 
   @Override
-  public List<ChanceOutput> getChanceOutputs() {
+  public List<VariableOutput> getVaryingOutputs() {
     return recipe.loot();
   }
 

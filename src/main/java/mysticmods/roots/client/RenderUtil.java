@@ -10,6 +10,7 @@ import com.mojang.math.Axis;
 import com.mojang.math.MatrixUtil;
 import mysticmods.roots.api.Color;
 import mysticmods.roots.api.RootsAPI;
+import mysticmods.roots.api.util.FontUtil;
 import mysticmods.roots.mixin.client.accessor.AccessorMixinCompositeRenderType;
 import mysticmods.roots.mixin.client.accessor.AccessorMixinCompositeState;
 import mysticmods.roots.mixin.client.accessor.AccessorMixinFrustum;
@@ -639,9 +640,7 @@ public class RenderUtil {
   }
 
   public static void renderItemDecorationsInMini(GuiGraphics graphics, Font font, ItemStack stack, int x, int y, int customValue, boolean doColour) {
-    renderItemDecorationsInMini(graphics, font, stack, x, y, Component.literal(String.join("\uf801", String.valueOf(customValue)
-        .split(""))).withStyle(style -> {
-      var s = style.withFont(RootsAPI.MINI_OUTLINE_FONT);
+    renderItemDecorationsInMini(graphics, font, stack, x, y, FontUtil.outlineLiteral(customValue).withStyle(s -> {
       if (doColour) {
         s = s.withColor(customValue < 0 ? TextColor.fromRgb(16733525) : TextColor.fromRgb(16777215));
       }

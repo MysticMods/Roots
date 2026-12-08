@@ -17,7 +17,8 @@ import mysticmods.roots.api.grove.power.consumer.PowerCollection;
 import mysticmods.roots.api.grove.power.consumer.PowerRecord;
 import mysticmods.roots.api.grove.power.consumer.PowerRequest;
 import mysticmods.roots.api.grove.power.distributor.IGrovePowerDistributor;
-import mysticmods.roots.api.recipe.output.ChanceOutput;
+import mysticmods.roots.api.recipe.output.VariableOutput;
+import mysticmods.roots.api.recipe.output.VariableOutput;
 import mysticmods.roots.api.ritual.IRitualInstance;
 import mysticmods.roots.api.ritual.Ritual;
 import mysticmods.roots.api.spell.Spell;
@@ -303,16 +304,16 @@ public class HudOverlay {
       Component comp1 = CommonComponents.EMPTY;
       Component comp2 = CommonComponents.EMPTY;
       Component comp3 = CommonComponents.EMPTY;
-      List<ChanceOutput> outputs = Collections.emptyList();
+      List<VariableOutput> outputs = Collections.emptyList();
 
       if (cachedRecipe != null && activeRitual == null) {
         output = nextRitual != null ? nextRitual.getRitualIcon() : cachedRecipe.getResultItem(mc.level.registryAccess());
         comp1 = Component.translatable("roots.hud.pyre.begin1");
         comp2 = Component.translatable(nextRitual != null ? "roots.hud.pyre.begin2" : "roots.hud.pyre.begin3", nextRitual != null ? nextRitual.getName() : output.getHoverName());
-        outputs = cachedRecipe.getChanceOutputs();
+        outputs = cachedRecipe.getVaryingOutputs();
       } else if (cachedRecipe != null && cachedRecipe == lastRecipe) {
         output = nextRitual != null ? nextRitual.getRitualIcon() : cachedRecipe.getResultItem(mc.level.registryAccess());
-        outputs = cachedRecipe.getChanceOutputs();
+        outputs = cachedRecipe.getVaryingOutputs();
         if (active) {
           comp1 = nextRitual != null ? nextRitual.getName() : output.getHoverName();
           comp2 = Component.translatable("roots.hud.pyre.auto1");
@@ -322,7 +323,7 @@ public class HudOverlay {
         }
       } else if (lastRecipe != null && empty) {
         output = lastRitual != null ? lastRitual.getRitualIcon() : lastRecipe.getResultItem(mc.level.registryAccess());
-        outputs = lastRecipe.getChanceOutputs();
+        outputs = lastRecipe.getVaryingOutputs();
         comp1 = Component.translatable("roots.hud.pyre.restart1");
         comp2 = Component.translatable("roots.hud.pyre.restart2");
         comp3 = nextRitual != null ? nextRitual.getName() : output.getHoverName();
@@ -337,7 +338,7 @@ public class HudOverlay {
       int rowSpacing = 18;
       int itemsPerRow = 2;
 
-      ChanceOutput chanceOutput = cycleTimer.getCycled(outputs);
+      VariableOutput chanceOutput = cycleTimer.getCycled(outputs);
 
       if (chanceOutput != null) {
 /*      for (int i = 0; i < outputs.size(); i++) {
@@ -408,7 +409,7 @@ public class HudOverlay {
       Component comp2 = CommonComponents.EMPTY;
       Component comp3 = CommonComponents.EMPTY;
       Component comp4 = CommonComponents.EMPTY;
-      List<ChanceOutput> outputs = Collections.emptyList();
+      List<VariableOutput> outputs = Collections.emptyList();
 
 
       if (transmuter.is(ProgressState.CONSUMING_POWER)) {
@@ -433,10 +434,10 @@ public class HudOverlay {
           comp1 = Component.translatable("roots.hud.transmuter.begin1");
           comp2 = Component.translatable("roots.hud.transmuter.begin2");
           comp3 = Component.translatable("roots.hud.transmuter.begin3", output.getHoverName());
-          outputs = cachedRecipe.getChanceOutputs();
+          outputs = cachedRecipe.getVaryingOutputs();
         } else if (lastRecipe != null && empty) {
           output = lastRecipe.getResultItem(mc.level.registryAccess());
-          outputs = lastRecipe.getChanceOutputs();
+          outputs = lastRecipe.getVaryingOutputs();
           comp1 = Component.translatable("roots.hud.transmuter.restart1");
           comp2 = Component.translatable("roots.hud.transmuter.restart2");
           comp3 = output.getHoverName();
@@ -455,7 +456,7 @@ public class HudOverlay {
       //Component comp4 = Component.empty();
       //Component.translatable("roots.hud.transmuter.power", requiredPower, transmuter.getPower()/*, transmuter.getMaxPower()*/);
 
-      ChanceOutput chanceOutput = cycleTimer.getCycled(outputs);
+      VariableOutput chanceOutput = cycleTimer.getCycled(outputs);
 
       if (chanceOutput != null) {
 
@@ -543,11 +544,11 @@ public class HudOverlay {
       ItemStack output = ItemStack.EMPTY;
       Component comp1 = CommonComponents.EMPTY;
       Component comp2 = CommonComponents.EMPTY;
-      List<ChanceOutput> outputs = Collections.emptyList();
+      List<VariableOutput> outputs = Collections.emptyList();
 
       if (cachedRecipe != null && !groveCrafter.isCrafting()) {
         output = cachedRecipe.getResultItem(mc.level.registryAccess());
-        outputs = cachedRecipe.getChanceOutputs();
+        outputs = cachedRecipe.getVaryingOutputs();
         comp1 = Component.translatable("roots.hud.grove_crafter");
         comp2 = output.getHoverName();
       }
@@ -562,7 +563,7 @@ public class HudOverlay {
       int rowSpacing = 18;
       int itemsPerRow = 2;
 
-      ChanceOutput chanceOutput = cycleTimer.getCycled(outputs);
+      VariableOutput chanceOutput = cycleTimer.getCycled(outputs);
 
       if (chanceOutput != null) {
 
@@ -707,7 +708,7 @@ public class HudOverlay {
       Component comp2 = CommonComponents.EMPTY;
       Component comp3 = CommonComponents.EMPTY;
       Component comp4 = CommonComponents.EMPTY;
-      List<ChanceOutput> outputs = Collections.emptyList();
+      List<VariableOutput> outputs = Collections.emptyList();
 
       if (cachedRecipe != null) {
         Either<ItemStack, Spell> outputItemOrSpell = cachedRecipe.getOutputItemOrSpell(mc.level.registryAccess());
@@ -716,7 +717,7 @@ public class HudOverlay {
         } else {
           output = outputItemOrSpell.left().orElse(ItemStack.EMPTY);
         }
-        outputs = cachedRecipe.getChanceOutputs();
+        outputs = cachedRecipe.getVaryingOutputs();
         comp1 = Component.translatable("roots.hud.mortar.crafting1");
         int val = (cachedRecipe.getTimes() - mortar.getUses());
         if (val == 1) {
@@ -727,7 +728,7 @@ public class HudOverlay {
         comp3 = spell != null ? spell.getStyledName() : getItemNameWithCount(output);
       } else if (lastRecipe != null && empty) {
         Either<ItemStack, Spell> outputItemOrSpell = lastRecipe.getOutputItemOrSpell(mc.level.registryAccess());
-        outputs = lastRecipe.getChanceOutputs();
+        outputs = lastRecipe.getVaryingOutputs();
         if (outputItemOrSpell.left().isEmpty()) {
           spell = outputItemOrSpell.right().orElse(null);
         } else {
@@ -754,7 +755,7 @@ public class HudOverlay {
       int rowSpacing = 18;
       int itemsPerRow = 2;
 
-      ChanceOutput chanceOutput = cycleTimer.getCycled(outputs);
+      VariableOutput chanceOutput = cycleTimer.getCycled(outputs);
 
       if (chanceOutput != null) {
 /*      for (int i = 0; i < outputs.size(); i++) {

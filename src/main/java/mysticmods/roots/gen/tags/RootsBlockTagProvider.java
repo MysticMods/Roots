@@ -196,6 +196,7 @@ public final class RootsBlockTagProvider extends BlockTagsProvider {
     // This is for loot modifiers
     this.tag(RootsTags.Blocks.SHORT_GRASS).add(Blocks.SHORT_GRASS, Blocks.FERN);
     this.tag(RootsTags.Blocks.TALL_GRASS).add(Blocks.TALL_GRASS, Blocks.LARGE_FERN);
+    this.tag(RootsTags.Blocks.GRASS).addTags(RootsTags.Blocks.SHORT_GRASS).addTags(RootsTags.Blocks.TALL_GRASS);
     this.tag(RootsTags.Blocks.LEVERS).add(Blocks.LEVER);
     this.tag(RootsTags.Blocks.GROWTH_FORCE);
     this.tag(RootsTags.Blocks.GROWTH_BLACKLIST);

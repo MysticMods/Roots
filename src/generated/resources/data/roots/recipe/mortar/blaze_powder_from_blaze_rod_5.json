@@ -7,35 +7,40 @@
         "output": {
           "count": 1,
           "id": "minecraft:blaze_powder"
-        }
+        },
+        "varies": false
       },
       {
         "chance": 0.5,
         "output": {
           "count": 1,
           "id": "minecraft:blaze_powder"
-        }
+        },
+        "varies": false
       },
       {
         "chance": 0.5,
         "output": {
           "count": 1,
           "id": "minecraft:blaze_powder"
-        }
+        },
+        "varies": false
       },
       {
         "chance": 0.5,
         "output": {
           "count": 1,
           "id": "minecraft:blaze_powder"
-        }
+        },
+        "varies": false
       },
       {
         "chance": 0.5,
         "output": {
           "count": 1,
           "id": "minecraft:blaze_powder"
-        }
+        },
+        "varies": false
       }
     ],
     "ingredients": [
