@@ -16,7 +16,9 @@ import mysticmods.roots.util.Pos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Block;
@@ -25,7 +27,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class ForagingCategory extends RootsDefaultCategory<FakeForagingRecipe, RecipeHolder<FakeForagingRecipe>> {
   public ForagingCategory(IGuiHelper helper) {
@@ -36,6 +40,7 @@ public class ForagingCategory extends RootsDefaultCategory<FakeForagingRecipe, R
   protected void addInputs(IRecipeLayoutBuilder builder, FakeForagingRecipe recipe, IFocusGroup iFocusGroup, Pos pos) {
     super.addInputs(builder, recipe, iFocusGroup, pos);
 
+    Set<Item> invisibleItems = new HashSet<>();
     List<SimpleBlockType> ingredient = new ArrayList<>();
     BuiltInRegistries.BLOCK.getTag(recipe.getInput()).ifPresent(tag -> {
       for (Holder<Block> holder : tag) {
@@ -47,16 +52,20 @@ public class ForagingCategory extends RootsDefaultCategory<FakeForagingRecipe, R
         if (recipe.isWaterlogged()) {
           if (state.hasProperty(WaterloggedBlock.WATERLOGGED)) {
             state = state.setValue(WaterloggedBlock.WATERLOGGED, true);
+            invisibleItems.add(state.getBlock().asItem());
             ingredient.add(new SimpleBlockType(state));
           }
         } else {
           ingredient.add(new SimpleBlockType(state));
+          invisibleItems.add(state.getBlock().asItem());
         }
       }
     });
     builder.addSlot(RecipeIngredientRole.INPUT, 76, 25)
         .addIngredients(RootsJEIPlugin.BLOCK_TYPE, ingredient)
         .setCustomRenderer(RootsJEIPlugin.BLOCK_TYPE, RootsJEIPlugin.BLOCK_RENDERER);
+    invisibleItems.removeIf(o -> o == Items.AIR);
+    builder.addInvisibleIngredients(RecipeIngredientRole.INPUT).addItemStacks(invisibleItems.stream().map(ItemStack::new).toList());
   }
 
   @Override
