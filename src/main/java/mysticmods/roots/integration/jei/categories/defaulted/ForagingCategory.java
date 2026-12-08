@@ -42,25 +42,31 @@ public class ForagingCategory extends RootsDefaultCategory<FakeForagingRecipe, R
 
     Set<Item> invisibleItems = new HashSet<>();
     List<SimpleBlockType> ingredient = new ArrayList<>();
-    BuiltInRegistries.BLOCK.getTag(recipe.getInput()).ifPresent(tag -> {
-      for (Holder<Block> holder : tag) {
-        BlockState state = holder.value().defaultBlockState();
-        if (state.hasProperty(DoublePlantBlock.HALF)) {
-          state = state.setValue(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER);
-        }
-
-        if (recipe.isWaterlogged()) {
-          if (state.hasProperty(WaterloggedBlock.WATERLOGGED)) {
-            state = state.setValue(WaterloggedBlock.WATERLOGGED, true);
-            invisibleItems.add(state.getBlock().asItem());
-            ingredient.add(new SimpleBlockType(state));
+    if (recipe.getInput() != null) {
+      BuiltInRegistries.BLOCK.getTag(recipe.getInput()).ifPresent(tag -> {
+        for (Holder<Block> holder : tag) {
+          BlockState state = holder.value().defaultBlockState();
+          if (state.hasProperty(DoublePlantBlock.HALF)) {
+            state = state.setValue(DoublePlantBlock.HALF, DoubleBlockHalf.UPPER);
           }
-        } else {
-          ingredient.add(new SimpleBlockType(state));
-          invisibleItems.add(state.getBlock().asItem());
+
+          if (recipe.isWaterlogged()) {
+            if (state.hasProperty(WaterloggedBlock.WATERLOGGED)) {
+              state = state.setValue(WaterloggedBlock.WATERLOGGED, true);
+              invisibleItems.add(state.getBlock().asItem());
+              ingredient.add(new SimpleBlockType(state));
+            }
+          } else {
+            ingredient.add(new SimpleBlockType(state));
+            invisibleItems.add(state.getBlock().asItem());
+          }
         }
-      }
-    });
+      });
+    }
+    if (recipe.getInputState() != null) {
+      ingredient.add(new SimpleBlockType(recipe.getInputState()));
+      invisibleItems.add(recipe.getInputState().getBlock().asItem());
+    }
     builder.addSlot(RecipeIngredientRole.INPUT, 76, 25)
         .addIngredients(RootsJEIPlugin.BLOCK_TYPE, ingredient)
         .setCustomRenderer(RootsJEIPlugin.BLOCK_TYPE, RootsJEIPlugin.BLOCK_RENDERER);

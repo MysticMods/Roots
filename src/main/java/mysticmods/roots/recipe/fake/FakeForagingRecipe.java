@@ -10,8 +10,11 @@ import mysticmods.roots.api.recipe.output.StaticChanceOutput;
 import mysticmods.roots.api.recipe.output.VariableOutput;
 import mysticmods.roots.api.recipe.output.VaryingChanceOutput;
 import mysticmods.roots.api.reference.GLMs;
+import mysticmods.roots.api.test.world.AlwaysTrueWorldTest;
 import mysticmods.roots.api.test.world.TagMatchWorldTest;
+import mysticmods.roots.block.WildRootsBlock;
 import mysticmods.roots.config.ConfigManager;
+import mysticmods.roots.init.ModBlocks;
 import mysticmods.roots.init.ModItems;
 import mysticmods.roots.loot.modifiers.AddGrassDropsModifier;
 import mysticmods.roots.recipe.SimpleWorldCrafting;
@@ -26,6 +29,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -39,8 +43,11 @@ public class FakeForagingRecipe extends WorldRecipe<SimpleWorldCrafting> {
 
   private final Ingredient tool;
   private final TagKey<Item> ingredient;
+  @Nullable
   private final TagKey<Block> input;
   private final List<VariableOutput> output;
+  @Nullable
+  private final BlockState inputState;
   private final boolean waterlogged;
 
   public FakeForagingRecipe(TagKey<Block> input, List<VariableOutput> output, boolean waterlogged) {
@@ -58,14 +65,31 @@ public class FakeForagingRecipe extends WorldRecipe<SimpleWorldCrafting> {
     this.input = input;
     this.output = output;
     this.waterlogged = waterlogged;
+    this.inputState = null;
+  }
+
+  public FakeForagingRecipe(BlockState input, List<VariableOutput> output) {
+    super(new BaseRecipeData(), new AlwaysTrueWorldTest(), null, Collections.emptyList(), Collections.emptyList());
+    this.input = null;
+    this.output = output;
+    this.inputState = input;
+    this.waterlogged = false;
+    this.tool = Ingredient.EMPTY;
+    this.ingredient = null;
   }
 
   public boolean isWaterlogged() {
     return waterlogged;
   }
 
+  @Nullable
   public TagKey<Block> getInput() {
     return input;
+  }
+
+  @Nullable
+  public BlockState getInputState () {
+    return inputState;
   }
 
   public Ingredient getTool() {
@@ -140,7 +164,9 @@ public class FakeForagingRecipe extends WorldRecipe<SimpleWorldCrafting> {
     }
 
     // TODO: Squeeze in default block drops
-    //result.add(new RecipeHolder<>(RootsAPI.rl("/default_wildroot_drops")))
+    result.add(new RecipeHolder<>(RootsAPI.rl("/default_wildroot_drops"), new FakeForagingRecipe(ModBlocks.WILD_ROOTS.value().defaultBlockState(), List.of(new StaticChanceOutput(new ItemStack(ModItems.WILDROOT), 1f)))));
+    result.add(new RecipeHolder<>(RootsAPI.rl("/default_mossy_wildroot_drops"), new FakeForagingRecipe(ModBlocks.WILD_ROOTS.value().defaultBlockState().setValue(WildRootsBlock.MOSSY, true), List.of(new StaticChanceOutput(new ItemStack(ModItems.WILDROOT), 1f), new StaticChanceOutput(new ItemStack(ModItems.GROVE_SPORES), 1f)))));
+    result.add(new RecipeHolder<>(RootsAPI.rl("/default_grove_moss_drops"), new FakeForagingRecipe(RootsTags.Blocks.GROVE_MOSS, List.of(new StaticChanceOutput(new ItemStack(ModItems.GROVE_MOSS), 1f)), false)));
 
     return result;
   }
