@@ -95,7 +95,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
   private double oSpin;
 
   @Override
-  protected IRecipeValidator getRecipeValidator() {
+  protected IRecipeValidator<Ritual, PyreCrafting, PyreRecipe> getRecipeValidator() {
     return recipeCache;
   }
 

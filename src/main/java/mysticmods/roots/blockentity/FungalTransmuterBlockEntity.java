@@ -12,6 +12,7 @@ import mysticmods.roots.api.grove.power.consumer.PowerTicket;
 import mysticmods.roots.api.recipe.ConditionResult;
 import mysticmods.roots.api.recipe.RecipeUtil;
 import mysticmods.roots.api.recipe.UnlockResult;
+import mysticmods.roots.api.recipe.cache.IRecipeValidator;
 import mysticmods.roots.api.recipe.cache.TriRecipeCache;
 import mysticmods.roots.api.recipe.inventory.RecipeInventory;
 import mysticmods.roots.api.state.*;
@@ -91,7 +92,6 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
     @Override
     protected void onContentsChanged(int slot) {
       if (FungalTransmuterBlockEntity.this.hasLevel() && !FungalTransmuterBlockEntity.this.getLevel().isClientSide()) {
-        FungalTransmuterBlockEntity.this.lastRevalidationTick = -1;
         FungalTransmuterBlockEntity.this.setChanged();
         FungalTransmuterBlockEntity.this.revalidateRecipe();
         FungalTransmuterBlockEntity.this.requestUpdateThisTick();
@@ -111,11 +111,6 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
   private PowerTicket ticket = null;
   private PowerRecord record = null;
 
-  private ResourceLocation cachedRecipeId = null;
-  private ResourceLocation lastRecipeId = null;
-  private ResourceLocation currentRecipeId = null;
-
-  private long lastRevalidationTick = -1;
   private boolean revalidatedRecipes = false;
   private Player lastPlayer;
   private UUID lastUuid;
@@ -394,7 +389,6 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
     }
     this.lifetime = tag.contains("crafting_ticks", CompoundTag.TAG_INT) ? tag.getInt("crafting_ticks") : tag.contains("lifetime", CompoundTag.TAG_INT) ? tag.getInt("lifetime") : -1;
     this.revalidatedRecipes = false;
-    this.lastRevalidationTick = -1;
     this.ticksConsumingPower = tag.getInt("ticks_consuming_power");
 
     if (tag.contains("power_record")) {
@@ -708,6 +702,11 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
     for (ItemStack item : inventory.getItemsAndClear()) {
       ItemUtil.Spawn.spawnItem(level, getBlockPos(), item);
     }
+  }
+
+  @Override
+  protected @Nullable IRecipeValidator<Void, TransmutationCrafting, TransmutationRecipe> getRecipeValidator() {
+    return recipeCache;
   }
 
   @Override

@@ -46,11 +46,11 @@ public abstract class BaseBlockEntity extends BlockEntity {
   }
 
   @Nullable
-  protected IRecipeValidator getRecipeValidator () {
+  protected IRecipeValidator<?, ?, ?> getRecipeValidator () {
     return null;
   }
 
-  protected void tryOperation (Consumer<IRecipeValidator> consumer) {
+  protected void tryOperation (Consumer<IRecipeValidator<?, ?, ?>> consumer) {
     var validator = getRecipeValidator();
     if (validator != null) {
       consumer.accept(validator);
