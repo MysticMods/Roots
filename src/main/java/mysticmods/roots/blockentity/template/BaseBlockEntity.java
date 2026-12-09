@@ -2,6 +2,7 @@ package mysticmods.roots.blockentity.template;
 
 import mysticmods.roots.api.blockentity.ClientTickBlockEntity;
 import mysticmods.roots.api.blockentity.ServerTickBlockEntity;
+import mysticmods.roots.api.recipe.cache.IRecipeValidator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -13,6 +14,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import javax.annotation.Nullable;
+import java.util.function.Consumer;
 
 public abstract class BaseBlockEntity extends BlockEntity {
   private boolean syncRequested = false;
@@ -41,6 +43,34 @@ public abstract class BaseBlockEntity extends BlockEntity {
       transmitUpdatePacket();
       syncRequested = false;
     }
+  }
+
+  @Nullable
+  protected IRecipeValidator getRecipeValidator () {
+    return null;
+  }
+
+  protected void tryOperation (Consumer<IRecipeValidator> consumer) {
+    var validator = getRecipeValidator();
+    if (validator != null) {
+      consumer.accept(validator);
+    }
+  }
+
+  protected void revalidateRecipe() {
+    tryOperation(validator -> {
+      var level = getLevel();
+      if (level == null) {
+        return;
+      }
+      var result = validator.revalidateRecipe(level);
+      recomputeState();
+
+      if (result && !level.isClientSide()) {
+        setChanged();
+        requestUpdateThisTick();
+      }
+    });
   }
 
   protected boolean recomputeState() {
@@ -88,5 +118,17 @@ public abstract class BaseBlockEntity extends BlockEntity {
     CompoundTag pTag = new CompoundTag();
     saveAdditional(pTag, lookup);
     return pTag;
+  }
+
+  @Override
+  protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    super.saveAdditional(tag, registries);
+    tryOperation(v -> v.saveAdditional(tag, registries));
+  }
+
+  @Override
+  protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    super.loadAdditional(tag, registries);
+    tryOperation(v -> v.loadAdditional(tag, registries));
   }
 }

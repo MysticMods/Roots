@@ -12,6 +12,7 @@ import mysticmods.roots.api.grove.power.consumer.PowerTicket;
 import mysticmods.roots.api.recipe.ConditionResult;
 import mysticmods.roots.api.recipe.RecipeUtil;
 import mysticmods.roots.api.recipe.UnlockResult;
+import mysticmods.roots.api.recipe.cache.TriRecipeCache;
 import mysticmods.roots.api.recipe.inventory.RecipeInventory;
 import mysticmods.roots.api.state.*;
 import mysticmods.roots.blockentity.template.StatefulBlockEntity;
@@ -63,13 +64,13 @@ import java.util.UUID;
 public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity implements ServerTickBlockEntity, ClientTickBlockEntity, IGrovePowerConsumer, InventoryBlockEntity, RefillProvider, ClearableBlockEntity, FakeMenuBlockEntity, StatefulBlockEntity<FungalTransmuterBlockEntity> {
   private static final StateSchema<FungalTransmuterBlockEntity> STATE_SCHEMA = StateSchema.<FungalTransmuterBlockEntity>builder()
       .add(StateCategories.INVENTORY, be -> InventoryState.of(be.inventory))
-      .add(StateCategories.RECIPE, be -> RecipeState.of(be.currentRecipe != null || be.cachedRecipe != null))
-      .add(StateCategories.LOCK, be -> LockState.of(be.isCrafting() || be.currentRecipe != null))
+      .add(StateCategories.RECIPE, be -> RecipeState.of(be.recipeCache.hasCurrentRecipe() || be.recipeCache.hasCachedRecipe()))
+      .add(StateCategories.LOCK, be -> LockState.of(be.isCrafting() || be.recipeCache.hasCurrentRecipe()))
       .add(StateCategories.PROGRESS, be -> {
         if (be.isCrafting()) {
           return ProgressState.CRAFTING;
         }
-        if (be.currentRecipe != null) {
+        if (be.recipeCache.hasCurrentRecipe()) {
           return ProgressState.CONSUMING_POWER;
         }
         return ProgressState.NONE;
@@ -78,7 +79,7 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
         if (be.isCrafting()) {
           return AnimationState.CRAFTING;
         }
-        if (be.currentRecipe != null) {
+        if (be.recipeCache.hasCurrentRecipe()) {
           return AnimationState.CONSUMING_POWER;
         }
         return AnimationState.NONE;
@@ -102,9 +103,8 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
   private final List<ItemStack> storedOutputs = new ArrayList<>();
   private final List<ItemStack> storedInputs = new ArrayList<>();
 
-  private RecipeHolder<TransmutationRecipe> lastRecipe = null;
-  private RecipeHolder<TransmutationRecipe> cachedRecipe = null;
-  private RecipeHolder<TransmutationRecipe> currentRecipe = null;
+  private final TriRecipeCache<Void, TransmutationCrafting, TransmutationRecipe> recipeCache = new TriRecipeCache<>(ResolvedRecipes.TRANSMUTATION, this::getPlayerlessCrafting);
+
   private int ticksConsumingPower = -1;
   private int lifetime = -1;
 
@@ -180,8 +180,8 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
         }
       }
     } else if (stack.isEmpty() && player.isCrouching()) {
-      if (lastRecipe != null && stateHolder.is(InventoryState.EMPTY)) {
-        RecipeUtil.refillRecipeFromPlayer((ServerPlayer) player, lastRecipe.value(), inventory);
+      if (recipeCache.hasLastRecipe() && stateHolder.is(InventoryState.EMPTY)) {
+        RecipeUtil.refillRecipeFromPlayer((ServerPlayer) player, getLastRecipe().value(), inventory);
       }
     } else if (stack.is(RootsTags.Items.FUNGAL_TRANSMUTER_ACTIVATION)) {
       InteractionResult result = startConsuming(player);
@@ -215,7 +215,10 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
       return InteractionResult.SUCCESS_NO_ITEM_USED;
     }
 
-    RecipeHolder<TransmutationRecipe> recipe = cachedRecipe;
+    RecipeHolder<TransmutationRecipe> recipe = recipeCache.getCachedRecipeHolder();
+    if (recipe == null) {
+      throw new IllegalStateException("Recipe cache has no cached recipe despite saying it does!");
+    }
     ConditionResult result = recipe.value()
         .checkConditions(level, player, PyreBlockEntity.getPyreBoundingBox(), getBlockPos());
     if (result.anyFailed()) {
@@ -232,7 +235,7 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
 
     lastPlayer = player;
     lastUuid = null;
-    currentRecipe = recipe;
+    recipeCache.setCurrentRecipe(recipe);
     lifetime = -1;
     ticksConsumingPower = 0;
     ticksWithoutPower = 0;
@@ -268,8 +271,8 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
     for (ItemStack stack : processed) {
       ItemUtil.Spawn.spawnItem(level, spawnPos, stack);
     }
-    lastRecipe = recipe;
-    cachedRecipe = null;
+    recipeCache.setLastRecipe(recipe);
+    recipeCache.clearCachedRecipe();
     lifetime = 100;
     record = null;
     ticksConsumingPower = -1;
@@ -281,17 +284,17 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
 
   // The recipe currently being crafted
   public RecipeHolder<TransmutationRecipe> getCurrentRecipe() {
-    return currentRecipe;
+    return recipeCache.getCurrentRecipeHolder();
   }
 
   // The recipe currently in the block
   public RecipeHolder<TransmutationRecipe> getCachedRecipe() {
-    return cachedRecipe;
+    return recipeCache.getCachedRecipeHolder();
   }
 
   // The last recipe that was successfully crafted
   public RecipeHolder<TransmutationRecipe> getLastRecipe() {
-    return lastRecipe;
+    return recipeCache.getLastRecipeHolder();
   }
 
   @Override
@@ -304,77 +307,8 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
     }
   }
 
-  protected boolean revalidateRecipe() {
-    if (getLevel() == null) {
-      return false;
-    }
-
-    long tick = getLevel().getGameTime();
-    if (tick == lastRevalidationTick) {
-      return false;
-    }
-
-    lastRevalidationTick = tick;
-
-    boolean changed = false;
-    if (cachedRecipeId != null) {
-      cachedRecipe = ResolvedRecipes.TRANSMUTATION.getRecipe(getLevel(), cachedRecipeId);
-      if (cachedRecipe != null) {
-        cachedRecipeId = null;
-        changed = true;
-      }
-    }
-
-    if (lastRecipeId != null) {
-      lastRecipe = ResolvedRecipes.TRANSMUTATION.getRecipe(getLevel(), lastRecipeId);
-      if (lastRecipe != null) {
-        lastRecipeId = null;
-        changed = true;
-      }
-    }
-
-    if (currentRecipeId != null) {
-      currentRecipe = ResolvedRecipes.TRANSMUTATION.getRecipe(getLevel(), currentRecipeId);
-      if (currentRecipe != null) {
-        currentRecipeId = null;
-        changed = true;
-      }
-    }
-
-    boolean matched = false;
-
-    if (currentRecipe != null) {
-      if (!currentRecipe.value().matches(playerlessCrafting, getLevel())) {
-        currentRecipe = null;
-        changed = true;
-      }
-    }
-
-    if (cachedRecipe == null) {
-      if (lastRecipe != null && lastRecipe.value().matches(playerlessCrafting, getLevel())) {
-        cachedRecipe = lastRecipe;
-        matched = true;
-        changed = true;
-      } else {
-        cachedRecipe = ResolvedRecipes.TRANSMUTATION.findRecipe(playerlessCrafting, getLevel());
-        changed = true;
-      }
-    }
-
-    if (cachedRecipe != null) {
-      if (!matched && !cachedRecipe.value().matches(playerlessCrafting, getLevel())) {
-        cachedRecipe = null;
-      }
-    }
-
-    recomputeState();
-
-    if (changed && !getLevel().isClientSide()) {
-      setChanged();
-      requestUpdateThisTick();
-    }
-
-    return changed;
+  private TransmutationCrafting getPlayerlessCrafting() {
+    return playerlessCrafting;
   }
 
   @Override
@@ -388,15 +322,6 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
   @Override
   protected void saveAdditional(CompoundTag pTag, HolderLookup.Provider lookup) {
     super.saveAdditional(pTag, lookup);
-    if (cachedRecipe != null) {
-      pTag.putString("cached_recipe", cachedRecipe.id().toString());
-    }
-    if (lastRecipe != null) {
-      pTag.putString("last_recipe", lastRecipe.id().toString());
-    }
-    if (currentRecipe != null) {
-      pTag.putString("current_recipe", currentRecipe.id().toString());
-    }
     ListTag storedItems = new ListTag();
     for (ItemStack stack : this.storedOutputs) {
       if (!stack.isEmpty()) {
@@ -436,18 +361,6 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
   @Override
   protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
     super.loadAdditional(tag, registries);
-    cachedRecipeId = null;
-    if (tag.contains("cached_recipe", CompoundTag.TAG_STRING)) {
-      cachedRecipeId = ResourceLocation.parse(tag.getString("cached_recipe"));
-    }
-    lastRecipeId = null;
-    if (tag.contains("last_recipe", CompoundTag.TAG_STRING)) {
-      lastRecipeId = ResourceLocation.parse(tag.getString("last_recipe"));
-    }
-    currentRecipeId = null;
-    if (tag.contains("current_recipe", CompoundTag.TAG_STRING)) {
-      currentRecipeId = ResourceLocation.parse(tag.getString("current_recipe"));
-    }
     if (tag.contains("inventory", CompoundTag.TAG_COMPOUND)) {
       inventory.deserializeNBT(registries, tag.getCompound("inventory"));
     }
@@ -578,7 +491,7 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
   }
 
   @Nullable
-  public PowerRecord getRecord () {
+  public PowerRecord getRecord() {
     PowerCollection power = getPowerCollection();
     if (power == null) {
       return null;
@@ -592,7 +505,7 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
   }
 
   @Nullable
-  public PowerRecord.Typed getTypedRecord () {
+  public PowerRecord.Typed getTypedRecord() {
     PowerCollection power = getPowerCollection();
     if (power == null) {
       return null;
@@ -664,12 +577,12 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
       }
     }
     storedOutputs.clear();
-    if (lastRecipe != null && player != null && ModActions.CRAFT_RECIPE.get().shouldTest()) {
+    if (recipeCache.hasLastRecipe() && player != null && ModActions.CRAFT_RECIPE.get().shouldTest()) {
       CraftRecipeAction.Context context = new CraftRecipeAction.Context(
           (ServerLevel) level,
           (ServerPlayer) player,
-          lastRecipe.id(),
-          lastRecipe.value(),
+          recipeCache.getLastRecipeHolder().id(),
+          recipeCache.getLastRecipe(),
           this
       );
       ModActions.CRAFT_RECIPE.get().accept(context);
@@ -677,7 +590,7 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
     storedInputs.clear();
     ticksConsumingPower = -1;
     record = null;
-    currentRecipe = null;
+    recipeCache.clearCachedRecipe();
     lastPlayer = null;
     lastUuid = null;
     lifetime = -1;
@@ -777,7 +690,7 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
 
   @Override
   public @Nullable Recipe<?> getRefillRecipe() {
-    return lastRecipe != null ? lastRecipe.value() : null;
+    return recipeCache.getLastRecipe();
   }
 
   @Override

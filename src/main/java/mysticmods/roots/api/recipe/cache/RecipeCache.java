@@ -1,5 +1,6 @@
-package mysticmods.roots.api.recipe;
+package mysticmods.roots.api.recipe.cache;
 
+import mysticmods.roots.api.recipe.IRootsRecipe;
 import mysticmods.roots.api.recipe.type.ResolvingRecipeType;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -14,6 +15,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.function.Supplier;
 
 public class RecipeCache<V, R extends RecipeInput, T extends Recipe<R> & IRootsRecipe<R>> {
+  @Nullable
   private RecipeHolder<T> holder;
   @Nullable
   private ResourceLocation cachedId;
@@ -21,7 +23,7 @@ public class RecipeCache<V, R extends RecipeInput, T extends Recipe<R> & IRootsR
   private final ResolvingRecipeType<V, R, T> resolver;
   private final String name;
 
-  public RecipeCache(String name ,ResolvingRecipeType<V, R, T> resolver, Supplier<R> craftingSupplier) {
+  public RecipeCache(String name, ResolvingRecipeType<V, R, T> resolver, Supplier<R> craftingSupplier) {
     this.name = name;
     this.resolver = resolver;
     this.craftingSupplier = craftingSupplier;
@@ -32,13 +34,8 @@ public class RecipeCache<V, R extends RecipeInput, T extends Recipe<R> & IRootsR
     this.cachedId = null;
   }
 
-  public void setCachedId(@Nullable ResourceLocation cachedId) {
-    this.holder = null;
-    this.cachedId = cachedId;
-  }
-
   @Nullable
-  public RecipeHolder<T> getRecipeHolder () {
+  public RecipeHolder<T> getRecipeHolder() {
     return this.holder;
   }
 
@@ -56,7 +53,7 @@ public class RecipeCache<V, R extends RecipeInput, T extends Recipe<R> & IRootsR
     return this.holder == null;
   }
 
-  public boolean hasRecipe () {
+  public boolean hasRecipe() {
     return !isEmpty();
   }
 
@@ -65,7 +62,7 @@ public class RecipeCache<V, R extends RecipeInput, T extends Recipe<R> & IRootsR
   }
 
   @Nullable
-  public T getRecipe () {
+  public T getRecipe() {
     var holder = getRecipeHolder();
     if (holder == null) {
       return null;
@@ -92,7 +89,7 @@ public class RecipeCache<V, R extends RecipeInput, T extends Recipe<R> & IRootsR
     }
   }
 
-  public boolean validate (Level level) {
+  public boolean validate(Level level) {
     if (this.cachedId != null) {
       this.holder = resolver.getRecipe(level, this.cachedId);
 
