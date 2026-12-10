@@ -8,7 +8,10 @@ import mysticmods.roots.api.blockentity.*;
 import mysticmods.roots.api.recipe.ConditionResult;
 import mysticmods.roots.api.recipe.RecipeUtil;
 import mysticmods.roots.api.recipe.UnlockResult;
+import mysticmods.roots.api.recipe.cache.BiRecipeCache;
+import mysticmods.roots.api.recipe.cache.IRecipeValidator;
 import mysticmods.roots.api.recipe.inventory.RecipeInventory;
+import mysticmods.roots.api.spell.Spell;
 import mysticmods.roots.blockentity.template.UseDelegatedBlockEntity;
 import mysticmods.roots.config.ConfigManager;
 import mysticmods.roots.init.ModActions;
@@ -67,10 +70,13 @@ public class MortarBlockEntity extends UseDelegatedBlockEntity implements Server
   };
   private final MortarCrafting playerlessCrafting = new MortarCrafting(inventory, this, null);
   private final List<ItemStack> previousRecipeItems = new ArrayList<>();
-  private RecipeHolder<MortarRecipe> lastRecipe = null;
-  private RecipeHolder<MortarRecipe> cachedRecipe = null;
   private int uses = -1;
   private BlockCapabilityCache<IItemHandler, Direction> capabilityCache;
+  private BiRecipeCache<Spell, MortarCrafting, MortarRecipe> recipeCache = new BiRecipeCache<>(ResolvedRecipes.MORTAR, this::getPlayerlessCrafting);
+
+  private MortarCrafting getPlayerlessCrafting() {
+    return playerlessCrafting;
+  }
 
   public MortarBlockEntity(BlockEntityType<?> pType, BlockPos pWorldPosition, BlockState pBlockState) {
     super(pType, pWorldPosition, pBlockState);
@@ -95,64 +101,16 @@ public class MortarBlockEntity extends UseDelegatedBlockEntity implements Server
   }
 
   public RecipeHolder<MortarRecipe> getCachedRecipe() {
-    return cachedRecipe;
+    return recipeCache.getCachedRecipeHolder();
   }
 
   public RecipeHolder<MortarRecipe> getLastRecipe() {
-    return lastRecipe;
+    return recipeCache.getLastRecipeHolder();
   }
 
-  protected void revalidateRecipe() {
-    if (getLevel() == null) {
-      return;
-    }
-
-    boolean changed = false;
-
-    if (cachedRecipeId != null) {
-      cachedRecipe = ResolvedRecipes.MORTAR.getRecipe(getLevel(), cachedRecipeId);
-      if (cachedRecipe != null) {
-        cachedRecipeId = null;
-        changed = true;
-      }
-    }
-    if (lastRecipeId != null) {
-      lastRecipe = ResolvedRecipes.MORTAR.getRecipe(getLevel(), lastRecipeId);
-      if (lastRecipe != null) {
-        lastRecipeId = null;
-        changed = true;
-      }
-    }
-
-    boolean matched = false;
-    if (cachedRecipe == null) {
-      uses = -1;
-      if (lastRecipe != null && lastRecipe.value().matches(playerlessCrafting, getLevel())) {
-        cachedRecipe = lastRecipe;
-        changed = true;
-        matched = true;
-      } else {
-        cachedRecipe = ResolvedRecipes.MORTAR.findRecipe(playerlessCrafting, getLevel());
-        changed = true;
-      }
-    }
-
-    if (cachedRecipe != null) {
-      // only test once
-      if (matched || cachedRecipe.value().matches(playerlessCrafting, getLevel())) {
-        if (uses == -1) {
-          uses = 0;
-        }
-      } else {
-        cachedRecipe = null;
-        uses = -1;
-      }
-    }
-
-    if (changed && !getLevel().isClientSide()) {
-      setChanged();
-      requestUpdateThisTick();
-    }
+  @Override
+  protected @Nullable IRecipeValidator<?, ?, ?> getRecipeValidator() {
+    return recipeCache;
   }
 
   @Override
@@ -174,17 +132,8 @@ public class MortarBlockEntity extends UseDelegatedBlockEntity implements Server
       pTag.put("MortarPreviousItems", previousItems);
     }
 
-    if (cachedRecipe != null) {
-      pTag.putString("MortarCachedRecipe", cachedRecipe.id().toString());
-    }
-    if (lastRecipe != null) {
-      pTag.putString("MortarLastRecipe", lastRecipe.id().toString());
-    }
     pTag.put("MortarInventory", inventory.serializeNBT(provider));
   }
-
-  private ResourceLocation cachedRecipeId = null;
-  private ResourceLocation lastRecipeId = null;
 
   @Override
   public void loadAdditional(CompoundTag pTag, HolderLookup.Provider provider) {
@@ -199,14 +148,6 @@ public class MortarBlockEntity extends UseDelegatedBlockEntity implements Server
       for (int i = 0; i < previousItems.size(); i++) {
         ItemStack.parse(provider, previousItems.getCompound(i)).ifPresent(previousRecipeItems::add);
       }
-    }
-    cachedRecipeId = null;
-    if (pTag.contains("MortarCachedRecipe", Tag.TAG_STRING)) {
-      cachedRecipeId = ResourceLocation.parse(pTag.getString("MortarCachedRecipe"));
-    }
-    lastRecipeId = null;
-    if (pTag.contains("MortarLastRecipe", Tag.TAG_STRING)) {
-      lastRecipeId = ResourceLocation.parse(pTag.getString("MortarLastRecipe"));
     }
     if (pTag.contains("MortarInventory", Tag.TAG_COMPOUND)) {
       inventory.deserializeNBT(provider, pTag.getCompound("MortarInventory"));
@@ -242,18 +183,19 @@ public class MortarBlockEntity extends UseDelegatedBlockEntity implements Server
       }
       // TODO: This only ever fires IF the hand is empty as otherwise the item consumes the event
     } else if (/*inHand.isEmpty() && */player.isCrouching()) {
-      if (lastRecipe != null && inventory.isEmpty()) {
-        if (RecipeUtil.refillRecipeFromPlayer((ServerPlayer) player, lastRecipe.value(), inventory)) {
+      if (recipeCache.hasLastRecipe() && inventory.isEmpty()) {
+        if (RecipeUtil.refillRecipeFromPlayer((ServerPlayer) player, recipeCache.getLastRecipe(), inventory)) {
           revalidateRecipe();
         }
       }
     } else if (inHand.is(RootsTags.Items.MORTAR_ACTIVATION) && !inventory.isEmpty()) {
       if (player.isFakePlayer() || !cooldowns.isOnCooldown(inHand.getItem())) {
-        if (cachedRecipe == null) {
+        if (!recipeCache.hasCachedRecipe()) {
           revalidateRecipe();
         }
         // TODO: Provider better feedback to the player
-        if (cachedRecipe != null && cachedRecipe.value().matches(playerlessCrafting, level)) {
+        RecipeHolder<MortarRecipe> cachedRecipe = recipeCache.getCachedRecipeHolder();
+        if (cachedRecipe != null && recipeCache.hasCachedRecipe() && cachedRecipe.value().matches(playerlessCrafting, level)) {
           ConditionResult conditionResult = cachedRecipe.value()
               .checkConditions(level, player, PyreBlockEntity.getPyreBoundingBox(), pos);
           if (conditionResult.anyFailed()) {
@@ -277,7 +219,7 @@ public class MortarBlockEntity extends UseDelegatedBlockEntity implements Server
 
           if (uses >= cachedRecipe.value().getTimes()) {
             MortarCrafting playerCrafting = new MortarCrafting(inventory, this, player);
-            lastRecipe = cachedRecipe;
+            recipeCache.setLastRecipe(cachedRecipe);
             previousRecipeItems.clear();
             previousRecipeItems.addAll(inventory.getItemsCopy());
             List<ItemStack> results = cachedRecipe.value()
@@ -299,8 +241,8 @@ public class MortarBlockEntity extends UseDelegatedBlockEntity implements Server
               CraftRecipeAction.Context context = new CraftRecipeAction.Context(
                   (ServerLevel) level,
                   (ServerPlayer) player,
-                  lastRecipe.id(),
-                  lastRecipe.value(),
+                  recipeCache.getLastRecipeHolder().id(),
+                  recipeCache.getLastRecipe(),
                   this
               );
               ModActions.CRAFT_RECIPE.get().accept(context);
@@ -347,7 +289,7 @@ public class MortarBlockEntity extends UseDelegatedBlockEntity implements Server
 
   @Override
   public @Nullable Recipe<?> getRefillRecipe() {
-    return lastRecipe != null ? lastRecipe.value() : null;
+    return recipeCache.getLastRecipe();
   }
 
   @Override

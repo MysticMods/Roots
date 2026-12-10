@@ -57,4 +57,9 @@ public class TriRecipeCache<V, R extends RecipeInput, T extends Recipe<R> & IRoo
   public Collection<RecipeCache<V, R, T>> getCaches() {
     return List.of(lastRecipe, cachedRecipe, currentRecipe);
   }
+
+  @Override
+  public void clearCurrentRecipe() {
+    currentRecipe.clear();
+  }
 }

@@ -12,6 +12,8 @@ import mysticmods.roots.api.blockentity.ServerTickBlockEntity;
 import mysticmods.roots.api.condition.GroveType;
 import mysticmods.roots.api.recipe.ConditionResult;
 import mysticmods.roots.api.recipe.UnlockResult;
+import mysticmods.roots.api.recipe.cache.BiRecipeCache;
+import mysticmods.roots.api.recipe.cache.IRecipeValidator;
 import mysticmods.roots.api.reference.Constants;
 import mysticmods.roots.block.GroveCrafterBlock;
 import mysticmods.roots.blockentity.template.UseDelegatedBlockEntity;
@@ -59,8 +61,11 @@ import javax.annotation.Nullable;
 import java.util.*;
 
 public class GroveCrafterBlockEntity extends UseDelegatedBlockEntity implements ServerTickBlockEntity, ClientTickBlockEntity, FakeMenuBlockEntity, ClearableBlockEntity {
-  private RecipeHolder<GroveRecipe> lastRecipe = null;
-  private RecipeHolder<GroveRecipe> cachedRecipe = null;
+  private final BiRecipeCache<Void, GroveCrafting, GroveRecipe> recipeCache = new BiRecipeCache<>(ResolvedRecipes.GROVE, this::getPlayerlessCrafting);
+
+  private GroveCrafting getPlayerlessCrafting() {
+    return getCrafting(null, false);
+  }
 
   private final List<ItemStack> storedItems = new ArrayList<>();
   private int craftingTicks = 0;
@@ -75,7 +80,7 @@ public class GroveCrafterBlockEntity extends UseDelegatedBlockEntity implements 
   }
 
   public GroveCrafterBlockEntity(BlockPos pWorldPosition, BlockState pBlockState) {
-    super(ModBlockEntities.GROVE_CRAFTER.get(), pWorldPosition, pBlockState);
+    this(ModBlockEntities.GROVE_CRAFTER.get(), pWorldPosition, pBlockState);
   }
 
   protected void outputStoredItems(@Nullable Player player) {
@@ -99,12 +104,12 @@ public class GroveCrafterBlockEntity extends UseDelegatedBlockEntity implements 
       }
     }
     storedItems.clear();
-    if (lastRecipe != null && player != null && ModActions.CRAFT_RECIPE.get().shouldTest()) {
+    if (recipeCache.hasLastRecipe() && player != null && ModActions.CRAFT_RECIPE.get().shouldTest()) {
       CraftRecipeAction.Context context = new CraftRecipeAction.Context(
           (ServerLevel) level,
           (ServerPlayer) player,
-          lastRecipe.id(),
-          lastRecipe.value(),
+          recipeCache.getLastRecipeHolder().id(),
+          recipeCache.getLastRecipe(),
           this
       );
       ModActions.CRAFT_RECIPE.get().accept(context);
@@ -144,13 +149,15 @@ public class GroveCrafterBlockEntity extends UseDelegatedBlockEntity implements 
     }
 
     GroveCrafting playerCrafting = getCrafting(player, false);
-    if (cachedRecipe == null) {
-      cachedRecipe = ResolvedRecipes.GROVE.findRecipe(playerCrafting, getLevel());
+    if (!recipeCache.hasCachedRecipe()) {
+      recipeCache.setCachedRecipe(ResolvedRecipes.GROVE.findRecipe(playerCrafting, getLevel()));
     }
-    if (cachedRecipe == null) {
+    if (!recipeCache.hasCachedRecipe()) {
       return InteractionResult.FAIL;
     }
     // TODO: Provider better feedback to the player
+    RecipeHolder<GroveRecipe> cachedRecipe = recipeCache.getCachedRecipeHolder();
+
     ConditionResult conditionResult = cachedRecipe.value()
         .checkConditions(level, player, PyreBlockEntity.getPyreBoundingBox(), pos);
     if (conditionResult.anyFailed()) {
@@ -164,7 +171,7 @@ public class GroveCrafterBlockEntity extends UseDelegatedBlockEntity implements 
     }
     lastPlayer = player;
     lastUuid = null;
-    lastRecipe = cachedRecipe;
+    recipeCache.setLastRecipe(cachedRecipe);
     // TODO: We never cleared storedItems here, unlike the pyre
     List<TaggedPedestalCrafting.ItemPosition> positions = playerCrafting.getItemsAndPositions();
     // Guard against #1348
@@ -179,7 +186,7 @@ public class GroveCrafterBlockEntity extends UseDelegatedBlockEntity implements 
         .assembleOutputs(playerCrafting, level.getRandom(), level.registryAccess(), playerCrafting::popAndAnimateItems);
     storedItems.addAll(results);
     this.craftingTicks = Constants.GROVE_CRAFTING_ANIMATION_TICKS;
-    cachedRecipe = null;
+    recipeCache.clearCachedRecipe();
     if (!level.isClientSide()) {
       setChanged();
       level.setBlock(getBlockPos(), getBlockState().setValue(GroveCrafterBlock.CRAFTING, true), 3);
@@ -192,26 +199,14 @@ public class GroveCrafterBlockEntity extends UseDelegatedBlockEntity implements 
 
   public static final GroveStoneCondition ANY_VALID_GROVE_STONE = new GroveStoneCondition(GroveType.ANY, GroveStoneCondition.GroveStoneState.ACTIVE);
 
+  @Override
+  protected @org.jetbrains.annotations.Nullable IRecipeValidator<?, ?, ?> getRecipeValidator() {
+    return recipeCache;
+  }
+
   protected void revalidateRecipe() {
     if (getLevel() == null) {
       return;
-    }
-
-    boolean changed = false;
-
-    if (cachedRecipeId != null) {
-      cachedRecipe = ResolvedRecipes.GROVE.getRecipe(getLevel(), cachedRecipeId);
-      if (cachedRecipe != null) {
-        cachedRecipeId = null;
-        changed = true;
-      }
-    }
-    if (lastRecipeId != null) {
-      lastRecipe = ResolvedRecipes.GROVE.getRecipe(getLevel(), lastRecipeId);
-      if (lastRecipe != null) {
-        lastRecipeId = null;
-        changed = true;
-      }
     }
 
     boolean active = getBlockState().getValue(GroveCrafterBlock.ACTIVE);
@@ -225,31 +220,15 @@ public class GroveCrafterBlockEntity extends UseDelegatedBlockEntity implements 
 
     List<Pair<BlockPos, PedestalBlockEntity>> pedestals = getPedestals();
     if (pedestals.isEmpty()) {
-      cachedRecipe = null;
+      recipeCache.clearCachedRecipe();
       if (!getLevel().isClientSide()) {
         setChanged();
         requestUpdateThisTick();
       }
-      return;
-    }
-    GroveCrafting playerlessCrafting = getCrafting(null, false); //new GroveCrafting(this, null);
-
-    if (cachedRecipe == null) {
-      cachedRecipe = ResolvedRecipes.GROVE.findRecipe(playerlessCrafting, getLevel());
-      if (cachedRecipe != null) {
-        changed = true;
-      }
-    } else {
-      if (!cachedRecipe.value().matches(playerlessCrafting, getLevel())) {
-        cachedRecipe = null;
-        changed = true;
-      }
     }
 
-    if (changed && !getLevel().isClientSide()) {
-      setChanged();
-      requestUpdateThisTick();
-    }
+    super.revalidateRecipe();
+
   }
 
   public GroveCrafting getCrafting(@Nullable Player player, boolean allowEmpty) {
@@ -274,12 +253,6 @@ public class GroveCrafterBlockEntity extends UseDelegatedBlockEntity implements 
   @Override
   protected void saveAdditional(CompoundTag pTag, HolderLookup.Provider lookup) {
     super.saveAdditional(pTag, lookup);
-    if (cachedRecipe != null) {
-      pTag.putString("cached_recipe", cachedRecipe.id().toString());
-    }
-    if (lastRecipe != null) {
-      pTag.putString("last_recipe", lastRecipe.id().toString());
-    }
     ListTag storedItems = new ListTag();
     for (ItemStack stack : this.storedItems) {
       if (!stack.isEmpty()) {
@@ -297,20 +270,9 @@ public class GroveCrafterBlockEntity extends UseDelegatedBlockEntity implements 
     }
   }
 
-  private ResourceLocation cachedRecipeId = null;
-  private ResourceLocation lastRecipeId = null;
-
   @Override
   public void loadAdditional(CompoundTag pTag, HolderLookup.Provider lookup) {
     super.loadAdditional(pTag, lookup);
-    cachedRecipe = null;
-    if (pTag.contains("cached_recipe", Tag.TAG_STRING)) {
-      cachedRecipeId = RootsAPI.parse(pTag.getString("cached_recipe"));
-    }
-    lastRecipe = null;
-    if (pTag.contains("last_recipe", Tag.TAG_STRING)) {
-      lastRecipeId = RootsAPI.parse(pTag.getString("last_recipe"));
-    }
     if (!storedItems.isEmpty()) {
       outputStoredItems(getLastPlayer());
     }
@@ -351,7 +313,7 @@ public class GroveCrafterBlockEntity extends UseDelegatedBlockEntity implements 
 
   @Nullable
   public RecipeHolder<GroveRecipe> getRecipe() {
-    return cachedRecipe;
+    return recipeCache.getCachedRecipeHolder();
   }
 
   @Nullable
@@ -359,7 +321,7 @@ public class GroveCrafterBlockEntity extends UseDelegatedBlockEntity implements 
     if (craftingTicks == 0) {
       return getRecipe();
     } else {
-      return lastRecipe;
+      return recipeCache.getLastRecipeHolder();
     }
   }
 
@@ -390,8 +352,7 @@ public class GroveCrafterBlockEntity extends UseDelegatedBlockEntity implements 
       loadAdditional(tag, lookup);
       revalidateRecipe();
     } else {
-      lastRecipe = null;
-      cachedRecipe = null;
+      recipeCache.clear();
     }
   }
 

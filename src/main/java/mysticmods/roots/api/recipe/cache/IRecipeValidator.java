@@ -83,4 +83,12 @@ public interface IRecipeValidator<V, R extends RecipeInput, T extends Recipe<R> 
   }
 
   void clearCachedRecipe();
+
+  void clearLastRecipe();
+
+  void clearCurrentRecipe();
+
+  default void clear() {
+    getCaches().forEach(RecipeCache::clear);
+  }
 }

@@ -132,4 +132,13 @@ public class BiRecipeCache<V, R extends RecipeInput, T extends Recipe<R> & IRoot
   public void clearCachedRecipe() {
     cachedRecipe.clear();
   }
+
+  @Override
+  public void clearLastRecipe() {
+    lastRecipe.clear();
+  }
+
+  @Override
+  public void clearCurrentRecipe() {
+  }
 }
