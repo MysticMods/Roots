@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "roots:block/wardstone_tile",
+    "side": "roots:block/wardstone_tile",
+    "top": "roots:block/wardstone_tile"
+  }
+}

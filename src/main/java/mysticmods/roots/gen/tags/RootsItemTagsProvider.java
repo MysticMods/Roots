@@ -85,9 +85,9 @@ public final class RootsItemTagsProvider extends ItemTagsProvider {
     this.tag(RootsTags.Items.PELT).add(ModItems.PELT.get());
     this.tag(RootsTags.Items.ANTLERS).add(ModItems.ANTLERS.get());
 
-    this.tag(RootsTags.Items.RUNED_CAPSTONES).add(ModItems.CHISELED_RUNED_OBSIDIAN.get());
-    this.tag(RootsTags.Items.RUNED_PILLARS)
-        .add(ModItems.RUNED_OBSIDIAN.get(), ModItems.RUNED_BRICK.get(), ModItems.RUNED_TILE.get());
+    this.tag(RootsTags.Items.WARDED_CAPSTONES).add(ModItems.CHISELED_WARDSTONE.get());
+    this.tag(RootsTags.Items.WARDED_PILLARS)
+        .add(ModItems.WARDSTONE.get(), ModItems.WARDSTONE_BRICK.get(), ModItems.WARDSTONE_TILE.get());
     this.tag(RootsTags.Items.RUNE_CAPSTONES).add(ModItems.CHISELED_RUNESTONE.get());
     this.tag(RootsTags.Items.RUNE_PILLARS)
         .add(ModItems.RUNESTONE.get(), ModItems.RUNESTONE_BRICK.get(), ModItems.MOSSY_RUNESTONE.get(), ModItems.RUNESTONE_TILE.get());
@@ -119,9 +119,9 @@ public final class RootsItemTagsProvider extends ItemTagsProvider {
     this.copy(RootsTags.Blocks.TALL_RUNESTONE_PILLARS, RootsTags.Items.TALL_RUNESTONE_PILLARS);
     this.copy(RootsTags.Blocks.SHORT_RUNESTONE_PILLARS, RootsTags.Items.SHORT_RUNESTONE_PILLARS);
     this.copy(RootsTags.Blocks.RUNESTONE_PILLARS, RootsTags.Items.RUNESTONE_PILLARS);
-    this.copy(RootsTags.Blocks.RUNED_OBSIDIAN_PILLARS, RootsTags.Items.RUNED_OBSIDIAN_PILLARS);
-    this.copy(RootsTags.Blocks.SHORT_RUNED_OBSIDIAN_PILLARS, RootsTags.Items.SHORT_RUNED_OBSIDIAN_PILLARS);
-    this.copy(RootsTags.Blocks.TALL_RUNED_OBSIDIAN_PILLARS, RootsTags.Items.TALL_RUNED_OBSIDIAN_PILLARS);
+    this.copy(RootsTags.Blocks.WARDSTONE_PILLARS, RootsTags.Items.WARDSTONE_PILLARS);
+    this.copy(RootsTags.Blocks.SHORT_WARDSTONE_PILLARS, RootsTags.Items.SHORT_WARDSTONE_PILLARS);
+    this.copy(RootsTags.Blocks.TALL_WARDSTONE_PILLARS, RootsTags.Items.TALL_WARDSTONE_PILLARS);
     this.copy(RootsTags.Blocks.TALL_PILLARS, RootsTags.Items.TALL_PILLARS);
     this.copy(RootsTags.Blocks.SHORT_PILLARS, RootsTags.Items.SHORT_PILLARS);
 
@@ -150,7 +150,7 @@ public final class RootsItemTagsProvider extends ItemTagsProvider {
     this.copy(RootsTags.Blocks.FIRE_SOIL, RootsTags.Items.FIRE_SOIL);
     this.copy(RootsTags.Blocks.BASE_ELEMENTAL_SOIL, RootsTags.Items.BASE_ELEMENTAL_SOIL);
     this.copy(RootsTags.Blocks.TYPED_ELEMENTAL_SOIL, RootsTags.Items.ELEMENTAL_SOIL);
-    this.copy(RootsTags.Blocks.RUNED_OBSIDIAN, RootsTags.Items.RUNED_OBSIDIAN);
+    this.copy(RootsTags.Blocks.WARDSTONE, RootsTags.Items.WARDSTONE);
     this.copy(RootsTags.Blocks.RUNESTONE, RootsTags.Items.RUNESTONE);
     this.copy(RootsTags.Blocks.WILDWOOD_LOGS, RootsTags.Items.WILDWOOD_LOGS);
     this.copy(RootsTags.Blocks.WILDWOOD_PLANKS, RootsTags.Items.WILDWOOD_PLANKS);
@@ -296,18 +296,18 @@ public final class RootsItemTagsProvider extends ItemTagsProvider {
 
     this.tag(ItemTags.ARROWS).add(ModItems.LIVING_ARROW.get());
 
-    this.tag(ItemTags.HOES).add(ModItems.COPPER_HOE.get(), ModItems.LIVING_HOE.get(), ModItems.RUNED_HOE.get());
-    this.tag(ItemTags.AXES).add(ModItems.COPPER_AXE.get(), ModItems.LIVING_AXE.get(), ModItems.RUNED_AXE.get());
+    this.tag(ItemTags.HOES).add(ModItems.COPPER_HOE.get(), ModItems.LIVING_HOE.get(), ModItems.WARDED_HOE.get());
+    this.tag(ItemTags.AXES).add(ModItems.COPPER_AXE.get(), ModItems.LIVING_AXE.get(), ModItems.WARDED_AXE.get());
     this.tag(ItemTags.PICKAXES)
-        .add(ModItems.COPPER_PICKAXE.get(), ModItems.LIVING_PICKAXE.get(), ModItems.RUNED_PICKAXE.get());
+        .add(ModItems.COPPER_PICKAXE.get(), ModItems.LIVING_PICKAXE.get(), ModItems.WARDED_PICKAXE.get());
     this.tag(ItemTags.SHOVELS)
-        .add(ModItems.COPPER_SHOVEL.get(), ModItems.LIVING_SHOVEL.get(), ModItems.RUNED_SHOVEL.get());
-    this.tag(ItemTags.SWORDS).add(ModItems.COPPER_SWORD.get(), ModItems.LIVING_SWORD.get(), ModItems.RUNED_SWORD.get());
+        .add(ModItems.COPPER_SHOVEL.get(), ModItems.LIVING_SHOVEL.get(), ModItems.WARDED_SHOVEL.get());
+    this.tag(ItemTags.SWORDS).add(ModItems.COPPER_SWORD.get(), ModItems.LIVING_SWORD.get(), ModItems.WARDED_SWORD.get());
 
     this.tag(RootsTags.Items.RUNED_LOG_HERBS).add(ModItems.WILDROOT.get(), ModItems.GROVE_MOSS.get());
 
     this.tag(RootsTags.Items.NYI)
-        .add(ModItems.APPLE_CORDIAL.get(), ModItems.CACTUS_SYRUP.get(), ModItems.DANDELION_CORDIAL.get(), ModItems.LILAC_CORDIAL.get(), ModItems.PEONY_CORDIAL.get(), ModItems.ROSE_CORDIAL.get(), ModItems.RUNED_DAGGER.get(), ModItems.RUNED_SHOVEL.get(), ModItems.RUNED_PICKAXE.get(), ModItems.RUNED_AXE.get(), ModItems.RUNED_HOE.get(), ModItems.RUNED_SWORD.get(), ModItems.RELIQUARY.get(), ModItems.SPIRIT_BAG.get(), ModItems.LIFE_ESSENCE.get(), ModItems.WILDWOOD_BOW.get(), ModItems.WILDWOOD_QUIVER.get(), ModItems.MYSTIC_FEATHER.get(), ModItems.STRANGE_OOZE.get(), ModItems.SILVER_STATER.get());
+        .add(ModItems.APPLE_CORDIAL.get(), ModItems.CACTUS_SYRUP.get(), ModItems.DANDELION_CORDIAL.get(), ModItems.LILAC_CORDIAL.get(), ModItems.PEONY_CORDIAL.get(), ModItems.ROSE_CORDIAL.get(), ModItems.WARDED_DAGGER.get(), ModItems.WARDED_SHOVEL.get(), ModItems.WARDED_PICKAXE.get(), ModItems.WARDED_AXE.get(), ModItems.WARDED_HOE.get(), ModItems.WARDED_SWORD.get(), ModItems.RELIQUARY.get(), ModItems.SPIRIT_BAG.get(), ModItems.LIFE_ESSENCE.get(), ModItems.WILDWOOD_BOW.get(), ModItems.WILDWOOD_QUIVER.get(), ModItems.MYSTIC_FEATHER.get(), ModItems.STRANGE_OOZE.get(), ModItems.SILVER_STATER.get());
     this.tag(RootsTags.Items.WIP)
         .add(ModItems.BEETLE_BOOTS.get(), ModItems.BEETLE_CHESTPLATE.get(), ModItems.BEETLE_HELMET.get(), ModItems.BEETLE_LEGGINGS.get(), ModItems.ANTLER_HAT.get(), ModItems.ALERTNESS_CHARM.get(), ModItems.BAFFLECAP_FAIRY_HUT.get(), ModItems.RED_FAIRY_HUT.get(), ModItems.BROWN_FAIRY_HUT.get(), ModItems.CRIMSON_FAIRY_HUT.get(), ModItems.WARPED_FAIRY_HUT.get(), ModItems.FUNGAL_TRANSMUTER.get());
 
@@ -315,7 +315,7 @@ public final class RootsItemTagsProvider extends ItemTagsProvider {
         .add(ModItems.WOODEN_SHEARS.get(), ModItems.RUNIC_SHEARS.get());
     this.tag(ItemTags.MINING_LOOT_ENCHANTABLE).addTag(RootsTags.Items.KNIVES)
         .add(ModItems.WOODEN_SHEARS.get(), ModItems.RUNIC_SHEARS.get());
-    this.tag(ItemTags.SHARP_WEAPON_ENCHANTABLE).addTag(RootsTags.Items.KNIVES).add(ModItems.RUNED_DAGGER.get());
+    this.tag(ItemTags.SHARP_WEAPON_ENCHANTABLE).addTag(RootsTags.Items.KNIVES).add(ModItems.WARDED_DAGGER.get());
     this.tag(ItemTags.DURABILITY_ENCHANTABLE).addTag(RootsTags.Items.KNIVES)
         .add(ModItems.WOODEN_SHEARS.get(), ModItems.RUNIC_SHEARS.get());
 
@@ -427,13 +427,13 @@ public final class RootsItemTagsProvider extends ItemTagsProvider {
 
     // Additions manually copied from RootsBlockTagProvider
     this.tag(ItemTags.SLABS)
-        .add(RUNED_SLAB.get(), RUNED_BRICK_SLAB.get(), RUNED_TILE_SLAB.get(), RUNESTONE_SLAB.get(), RUNESTONE_BRICK_SLAB.get(), RUNESTONE_TILE_SLAB.get(), MOSSY_RUNESTONE_SLAB.get(), WILDWOOD_BUTTON.get());
+        .add(WARDSTONE_SLAB.get(), WARDSTONE_BRICK_SLAB.get(), WARDSTONE_TILE_SLAB.get(), RUNESTONE_SLAB.get(), RUNESTONE_BRICK_SLAB.get(), RUNESTONE_TILE_SLAB.get(), MOSSY_RUNESTONE_SLAB.get(), WILDWOOD_BUTTON.get());
     this.tag(ItemTags.WOODEN_SLABS).add(WILDWOOD_SLAB.get());
     this.tag(ItemTags.WOODEN_STAIRS).add(WILDWOOD_STAIRS.get());
     this.tag(ItemTags.STAIRS)
-        .add(RUNESTONE_STAIRS.get(), RUNESTONE_BRICK_STAIRS.get(), RUNESTONE_TILE_STAIRS.get(), MOSSY_RUNESTONE_STAIRS.get(), RUNED_STAIRS.get(), RUNED_TILE_STAIRS.get(), RUNED_BRICK_STAIRS.get());
+        .add(RUNESTONE_STAIRS.get(), RUNESTONE_BRICK_STAIRS.get(), RUNESTONE_TILE_STAIRS.get(), MOSSY_RUNESTONE_STAIRS.get(), WARDSTONE_STAIRS.get(), WARDSTONE_TILE_STAIRS.get(), WARDSTONE_BRICK_STAIRS.get());
     this.tag(ItemTags.WALLS)
-        .add(RUNED_WALL.get(), RUNED_BRICK_WALL.get(), RUNED_TILE_WALL.get(), RUNESTONE_WALL.get(), RUNESTONE_BRICK_WALL.get(), RUNESTONE_TILE_WALL.get(), MOSSY_RUNESTONE_WALL.get());
+        .add(WARDSTONE_WALL.get(), WARDSTONE_BRICK_WALL.get(), WARDSTONE_TILE_WALL.get(), RUNESTONE_WALL.get(), RUNESTONE_BRICK_WALL.get(), RUNESTONE_TILE_WALL.get(), MOSSY_RUNESTONE_WALL.get());
     this.tag(ItemTags.WOODEN_FENCES).add(WILDWOOD_FENCE.get());
     this.tag(Tags.Items.FENCES_WOODEN).add(WILDWOOD_FENCE.get());
 
@@ -443,7 +443,7 @@ public final class RootsItemTagsProvider extends ItemTagsProvider {
     this.tag(Tags.Items.ORES).addTags(RootsTags.Items.SILVER_ORE, RootsTags.Items.QUARTZ_ORE);
 
     this.tag(ItemTags.BUTTONS)
-        .add(RUNED_BUTTON.get(), RUNED_TILE_BUTTON.get(), RUNED_BRICK_BUTTON.get(), MOSSY_RUNESTONE_BUTTON.get(), RUNESTONE_BUTTON.get(), RUNESTONE_BRICK_BUTTON.get(), RUNESTONE_TILE_BUTTON.get());
+        .add(WARDSTONE_BUTTON.get(), WARDSTONE_TILE_BUTTON.get(), WARDSTONE_BRICK_BUTTON.get(), MOSSY_RUNESTONE_BUTTON.get(), RUNESTONE_BUTTON.get(), RUNESTONE_BRICK_BUTTON.get(), RUNESTONE_TILE_BUTTON.get());
     this.tag(ItemTags.WOODEN_BUTTONS).add(WILDWOOD_BUTTON.get());
     this.tag(ItemTags.WOODEN_PRESSURE_PLATES).add(WILDWOOD_PRESSURE_PLATE.get());
 

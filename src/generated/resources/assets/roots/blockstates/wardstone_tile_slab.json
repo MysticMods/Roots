@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "roots:block/wardstone_tile_slab"
+    },
+    "type=double": {
+      "model": "roots:block/wardstone_tile"
+    },
+    "type=top": {
+      "model": "roots:block/wardstone_tile_slab_top"
+    }
+  }
+}

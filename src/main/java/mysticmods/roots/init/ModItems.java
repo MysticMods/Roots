@@ -93,10 +93,10 @@ public class ModItems {
   public static final DeferredHolder<Item, BlockItem> CHISELED_RUNESTONE = ITEMS.register("chiseled_runestone", () -> new BlockItem(ModBlocks.CHISELED_RUNESTONE.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> RUNESTONE_BRICK = ITEMS.register("runestone_brick", () -> new BlockItem(ModBlocks.RUNESTONE_BRICK.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> RUNESTONE_TILE = ITEMS.register("runestone_tile", () -> new BlockItem(ModBlocks.RUNESTONE_TILE.get(), new Item.Properties()));
-  public static final DeferredHolder<Item, BlockItem> RUNED_OBSIDIAN = ITEMS.register("runed_obsidian", () -> new BlockItem(ModBlocks.RUNED_OBSIDIAN.get(), new Item.Properties().fireResistant()));
-  public static final DeferredHolder<Item, BlockItem> CHISELED_RUNED_OBSIDIAN = ITEMS.register("chiseled_runed_obsidian", () -> new BlockItem(ModBlocks.CHISELED_RUNED_OBSIDIAN.get(), new Item.Properties().fireResistant()));
-  public static final DeferredHolder<Item, BlockItem> RUNED_BRICK = ITEMS.register("runed_brick", () -> new BlockItem(ModBlocks.RUNED_BRICK.get(), new Item.Properties().fireResistant()));
-  public static final DeferredHolder<Item, BlockItem> RUNED_TILE = ITEMS.register("runed_tile", () -> new BlockItem(ModBlocks.RUNED_TILE.get(), new Item.Properties().fireResistant()));
+  public static final DeferredHolder<Item, BlockItem> WARDSTONE = ITEMS.register("wardstone", () -> new BlockItem(ModBlocks.WARDSTONE.get(), new Item.Properties().fireResistant()));
+  public static final DeferredHolder<Item, BlockItem> CHISELED_WARDSTONE = ITEMS.register("chiseled_wardstone", () -> new BlockItem(ModBlocks.CHISELED_WARDSTONE.get(), new Item.Properties().fireResistant()));
+  public static final DeferredHolder<Item, BlockItem> WARDSTONE_BRICK = ITEMS.register("wardstone_brick", () -> new BlockItem(ModBlocks.WARDSTONE_BRICK.get(), new Item.Properties().fireResistant()));
+  public static final DeferredHolder<Item, BlockItem> WARDSTONE_TILE = ITEMS.register("wardstone_tile", () -> new BlockItem(ModBlocks.WARDSTONE_TILE.get(), new Item.Properties().fireResistant()));
   public static final DeferredHolder<Item, BlockItem> SILVER_ORE = ITEMS.register("silver_ore", () -> new BlockItem(ModBlocks.SILVER_ORE.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> DEEPSLATE_SILVER_ORE = ITEMS.register("deepslate_silver_ore", () -> new BlockItem(ModBlocks.DEEPSLATE_SILVER_ORE.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> GRANITE_QUARTZ_ORE = ITEMS.register("granite_quartz_ore", () -> new BlockItem(ModBlocks.GRANITE_QUARTZ_ORE.get(), new Item.Properties()));
@@ -114,34 +114,34 @@ public class ModItems {
   public static final DeferredHolder<Item, BlockItem> MOSSY_RUNESTONE_STAIRS = ITEMS.register("mossy_runestone_stairs", () -> new BlockItem(ModBlocks.MOSSY_RUNESTONE_STAIRS.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> RUNESTONE_BRICK_STAIRS = ITEMS.register("runestone_brick_stairs", () -> new BlockItem(ModBlocks.RUNESTONE_BRICK_STAIRS.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> RUNESTONE_TILE_STAIRS = ITEMS.register("runestone_tile_stairs", () -> new BlockItem(ModBlocks.RUNESTONE_TILE_STAIRS.get(), new Item.Properties()));
-  public static final DeferredHolder<Item, BlockItem> RUNED_STAIRS = ITEMS.register("runed_stairs", () -> new BlockItem(ModBlocks.RUNED_STAIRS.get(), new Item.Properties().fireResistant()));
-  public static final DeferredHolder<Item, BlockItem> RUNED_BRICK_STAIRS = ITEMS.register("runed_brick_stairs", () -> new BlockItem(ModBlocks.RUNED_BRICK_STAIRS.get(), new Item.Properties().fireResistant()));
-  public static final DeferredHolder<Item, BlockItem> RUNED_TILE_STAIRS = ITEMS.register("runed_tile_stairs", () -> new BlockItem(ModBlocks.RUNED_TILE_STAIRS.get(), new Item.Properties().fireResistant()));
+  public static final DeferredHolder<Item, BlockItem> WARDSTONE_STAIRS = ITEMS.register("wardstone_stairs", () -> new BlockItem(ModBlocks.WARDSTONE_STAIRS.get(), new Item.Properties().fireResistant()));
+  public static final DeferredHolder<Item, BlockItem> WARDSTONE_BRICK_STAIRS = ITEMS.register("wardstone_brick_stairs", () -> new BlockItem(ModBlocks.WARDSTONE_BRICK_STAIRS.get(), new Item.Properties().fireResistant()));
+  public static final DeferredHolder<Item, BlockItem> WARDSTONE_TILE_STAIRS = ITEMS.register("wardstone_tile_stairs", () -> new BlockItem(ModBlocks.WARDSTONE_TILE_STAIRS.get(), new Item.Properties().fireResistant()));
   public static final DeferredHolder<Item, BlockItem> WILDWOOD_STAIRS = ITEMS.register("wildwood_stairs", () -> new BlockItem(ModBlocks.WILDWOOD_STAIRS.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> RUNESTONE_SLAB = ITEMS.register("runestone_slab", () -> new BlockItem(ModBlocks.RUNESTONE_SLAB.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> MOSSY_RUNESTONE_SLAB = ITEMS.register("mossy_runestone_slab", () -> new BlockItem(ModBlocks.MOSSY_RUNESTONE_SLAB.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> RUNESTONE_BRICK_SLAB = ITEMS.register("runestone_brick_slab", () -> new BlockItem(ModBlocks.RUNESTONE_BRICK_SLAB.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> RUNESTONE_TILE_SLAB = ITEMS.register("runestone_tile_slab", () -> new BlockItem(ModBlocks.RUNESTONE_TILE_SLAB.get(), new Item.Properties()));
-  public static final DeferredHolder<Item, BlockItem> RUNED_SLAB = ITEMS.register("runed_slab", () -> new BlockItem(ModBlocks.RUNED_SLAB.get(), new Item.Properties().fireResistant()));
-  public static final DeferredHolder<Item, BlockItem> RUNED_BRICK_SLAB = ITEMS.register("runed_brick_slab", () -> new BlockItem(ModBlocks.RUNED_BRICK_SLAB.get(), new Item.Properties().fireResistant()));
-  public static final DeferredHolder<Item, BlockItem> RUNED_TILE_SLAB = ITEMS.register("runed_tile_slab", () -> new BlockItem(ModBlocks.RUNED_TILE_SLAB.get(), new Item.Properties().fireResistant()));
+  public static final DeferredHolder<Item, BlockItem> WARDSTONE_SLAB = ITEMS.register("wardstone_slab", () -> new BlockItem(ModBlocks.WARDSTONE_SLAB.get(), new Item.Properties().fireResistant()));
+  public static final DeferredHolder<Item, BlockItem> WARDSTONE_BRICK_SLAB = ITEMS.register("wardstone_brick_slab", () -> new BlockItem(ModBlocks.WARDSTONE_BRICK_SLAB.get(), new Item.Properties().fireResistant()));
+  public static final DeferredHolder<Item, BlockItem> WARDSTONE_TILE_SLAB = ITEMS.register("wardstone_tile_slab", () -> new BlockItem(ModBlocks.WARDSTONE_TILE_SLAB.get(), new Item.Properties().fireResistant()));
   public static final DeferredHolder<Item, BlockItem> WILDWOOD_SLAB = ITEMS.register("wildwood_slab", () -> new BlockItem(ModBlocks.WILDWOOD_SLAB.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> WILDWOOD_FENCE = ITEMS.register("wildwood_fence", () -> new BlockItem(ModBlocks.WILDWOOD_FENCE.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> RUNESTONE_BUTTON = ITEMS.register("runestone_button", () -> new BlockItem(ModBlocks.RUNESTONE_BUTTON.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> RUNESTONE_BRICK_BUTTON = ITEMS.register("runestone_brick_button", () -> new BlockItem(ModBlocks.RUNESTONE_BRICK_BUTTON.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> MOSSY_RUNESTONE_BUTTON = ITEMS.register("mossy_runestone_button", () -> new BlockItem(ModBlocks.MOSSY_RUNESTONE_BUTTON.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> RUNESTONE_TILE_BUTTON = ITEMS.register("runestone_tile_button", () -> new BlockItem(ModBlocks.RUNESTONE_TILE_BUTTON.get(), new Item.Properties()));
-  public static final DeferredHolder<Item, BlockItem> RUNED_BUTTON = ITEMS.register("runed_button", () -> new BlockItem(ModBlocks.RUNED_BUTTON.get(), new Item.Properties().fireResistant()));
-  public static final DeferredHolder<Item, BlockItem> RUNED_BRICK_BUTTON = ITEMS.register("runed_brick_button", () -> new BlockItem(ModBlocks.RUNED_BRICK_BUTTON.get(), new Item.Properties().fireResistant()));
-  public static final DeferredHolder<Item, BlockItem> RUNED_TILE_BUTTON = ITEMS.register("runed_tile_button", () -> new BlockItem(ModBlocks.RUNED_TILE_BUTTON.get(), new Item.Properties().fireResistant()));
+  public static final DeferredHolder<Item, BlockItem> WARDSTONE_BUTTON = ITEMS.register("wardstone_button", () -> new BlockItem(ModBlocks.WARDSTONE_BUTTON.get(), new Item.Properties().fireResistant()));
+  public static final DeferredHolder<Item, BlockItem> WARDSTONE_BRICK_BUTTON = ITEMS.register("wardstone_brick_button", () -> new BlockItem(ModBlocks.WARDSTONE_BRICK_BUTTON.get(), new Item.Properties().fireResistant()));
+  public static final DeferredHolder<Item, BlockItem> WARDSTONE_TILE_BUTTON = ITEMS.register("wardstone_tile_button", () -> new BlockItem(ModBlocks.WARDSTONE_TILE_BUTTON.get(), new Item.Properties().fireResistant()));
   public static final DeferredHolder<Item, BlockItem> WILDWOOD_BUTTON = ITEMS.register("wildwood_button", () -> new BlockItem(ModBlocks.WILDWOOD_BUTTON.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> RUNESTONE_PRESSURE_PLATE = ITEMS.register("runestone_pressure_plate", () -> new BlockItem(ModBlocks.RUNESTONE_PRESSURE_PLATE.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> RUNESTONE_BRICK_PRESSURE_PLATE = ITEMS.register("runestone_brick_pressure_plate", () -> new BlockItem(ModBlocks.RUNESTONE_BRICK_PRESSURE_PLATE.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> RUNESTONE_TILE_PRESSURE_PLATE = ITEMS.register("runestone_tile_pressure_plate", () -> new BlockItem(ModBlocks.RUNESTONE_TILE_PRESSURE_PLATE.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> MOSSY_RUNESTONE_PRESSURE_PLATE = ITEMS.register("mossy_runestone_pressure_plate", () -> new BlockItem(ModBlocks.MOSSY_RUNESTONE_PRESSURE_PLATE.get(), new Item.Properties()));
-  public static final DeferredHolder<Item, BlockItem> RUNED_PRESSURE_PLATE = ITEMS.register("runed_pressure_plate", () -> new BlockItem(ModBlocks.RUNED_PRESSURE_PLATE.get(), new Item.Properties().fireResistant()));
-  public static final DeferredHolder<Item, BlockItem> RUNED_BRICK_PRESSURE_PLATE = ITEMS.register("runed_brick_pressure_plate", () -> new BlockItem(ModBlocks.RUNED_BRICK_PRESSURE_PLATE.get(), new Item.Properties().fireResistant()));
-  public static final DeferredHolder<Item, BlockItem> RUNED_TILE_PRESSURE_PLATE = ITEMS.register("runed_tile_pressure_plate", () -> new BlockItem(ModBlocks.RUNED_TILE_PRESSURE_PLATE.get(), new Item.Properties().fireResistant()));
+  public static final DeferredHolder<Item, BlockItem> WARDSTONE_PRESSURE_PLATE = ITEMS.register("wardstone_pressure_plate", () -> new BlockItem(ModBlocks.WARDSTONE_PRESSURE_PLATE.get(), new Item.Properties().fireResistant()));
+  public static final DeferredHolder<Item, BlockItem> WARDSTONE_BRICK_PRESSURE_PLATE = ITEMS.register("wardstone_brick_pressure_plate", () -> new BlockItem(ModBlocks.WARDSTONE_BRICK_PRESSURE_PLATE.get(), new Item.Properties().fireResistant()));
+  public static final DeferredHolder<Item, BlockItem> WARDSTONE_TILE_PRESSURE_PLATE = ITEMS.register("wardstone_tile_pressure_plate", () -> new BlockItem(ModBlocks.WARDSTONE_TILE_PRESSURE_PLATE.get(), new Item.Properties().fireResistant()));
   public static final DeferredHolder<Item, BlockItem> WILDWOOD_PRESSURE_PLATE = ITEMS.register("wildwood_pressure_plate", () -> new BlockItem(ModBlocks.WILDWOOD_PRESSURE_PLATE.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> WILDWOOD_DOOR = ITEMS.register("wildwood_door", () -> new BlockItem(ModBlocks.WILDWOOD_DOOR.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> WILDWOOD_TRAPDOOR = ITEMS.register("wildwood_trapdoor", () -> new BlockItem(ModBlocks.WILDWOOD_TRAPDOOR.get(), new Item.Properties()));
@@ -151,9 +151,9 @@ public class ModItems {
   public static final DeferredHolder<Item, BlockItem> MOSSY_RUNESTONE_WALL = ITEMS.register("mossy_runestone_wall", () -> new BlockItem(ModBlocks.MOSSY_RUNESTONE_WALL.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> RUNESTONE_BRICK_WALL = ITEMS.register("runestone_brick_wall", () -> new BlockItem(ModBlocks.RUNESTONE_BRICK_WALL.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> RUNESTONE_TILE_WALL = ITEMS.register("runestone_tile_wall", () -> new BlockItem(ModBlocks.RUNESTONE_TILE_WALL.get(), new Item.Properties()));
-  public static final DeferredHolder<Item, BlockItem> RUNED_WALL = ITEMS.register("runed_wall", () -> new BlockItem(ModBlocks.RUNED_WALL.get(), new Item.Properties().fireResistant()));
-  public static final DeferredHolder<Item, BlockItem> RUNED_BRICK_WALL = ITEMS.register("runed_brick_wall", () -> new BlockItem(ModBlocks.RUNED_BRICK_WALL.get(), new Item.Properties().fireResistant()));
-  public static final DeferredHolder<Item, BlockItem> RUNED_TILE_WALL = ITEMS.register("runed_tile_wall", () -> new BlockItem(ModBlocks.RUNED_TILE_WALL.get(), new Item.Properties().fireResistant()));
+  public static final DeferredHolder<Item, BlockItem> WARDSTONE_WALL = ITEMS.register("wardstone_wall", () -> new BlockItem(ModBlocks.WARDSTONE_WALL.get(), new Item.Properties().fireResistant()));
+  public static final DeferredHolder<Item, BlockItem> WARDSTONE_BRICK_WALL = ITEMS.register("wardstone_brick_wall", () -> new BlockItem(ModBlocks.WARDSTONE_BRICK_WALL.get(), new Item.Properties().fireResistant()));
+  public static final DeferredHolder<Item, BlockItem> WARDSTONE_TILE_WALL = ITEMS.register("wardstone_tile_wall", () -> new BlockItem(ModBlocks.WARDSTONE_TILE_WALL.get(), new Item.Properties().fireResistant()));
   public static final DeferredHolder<Item, BlockItem> ELEMENTAL_SOIL = ITEMS.register("elemental_soil", () -> new BlockItem(ModBlocks.ELEMENTAL_SOIL.get(), new Item.Properties().fireResistant()));
   public static final DeferredHolder<Item, BlockItem> AQUEOUS_SOIL = ITEMS.register("aqueous_soil", () -> new BlockItem(ModBlocks.AQUEOUS_SOIL.get(), new Item.Properties().fireResistant()));
   public static final DeferredHolder<Item, BlockItem> CAELIC_SOIL = ITEMS.register("caelic_soil", () -> new BlockItem(ModBlocks.CAELIC_SOIL.get(), new Item.Properties().fireResistant()));
@@ -186,8 +186,8 @@ public class ModItems {
 
   public static final DeferredHolder<Item, BlockItem> SHORT_RUNESTONE_PILLAR = ITEMS.register("short_runestone_pillar", () -> new BlockItem(ModBlocks.SHORT_RUNESTONE_PILLAR.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> TALL_RUNESTONE_PILLAR = ITEMS.register("tall_runestone_pillar", () -> new BlockItem(ModBlocks.TALL_RUNESTONE_PILLAR.get(), new Item.Properties()));
-  public static final DeferredHolder<Item, BlockItem> SHORT_RUNED_OBSIDIAN_PILLAR = ITEMS.register("short_runed_obsidian_pillar", () -> new BlockItem(ModBlocks.SHORT_RUNED_OBSIDIAN_PILLAR.get(), new Item.Properties()));
-  public static final DeferredHolder<Item, BlockItem> TALL_RUNED_OBSIDIAN_PILLAR = ITEMS.register("tall_runed_obsidian_pillar", () -> new BlockItem(ModBlocks.TALL_RUNED_OBSIDIAN_PILLAR.get(), new Item.Properties()));
+  public static final DeferredHolder<Item, BlockItem> SHORT_WARDSTONE_PILLAR = ITEMS.register("short_wardstone_pillar", () -> new BlockItem(ModBlocks.SHORT_WARDSTONE_PILLAR.get(), new Item.Properties()));
+  public static final DeferredHolder<Item, BlockItem> TALL_WARDSTONE_PILLAR = ITEMS.register("tall_wardstone_pillar", () -> new BlockItem(ModBlocks.TALL_WARDSTONE_PILLAR.get(), new Item.Properties()));
 
   public static final DeferredHolder<Item, BlockItem> WILD_GROVE_STONE = ITEMS.register("wild_grove_stone", () -> new BlockItem(ModBlocks.WILD_GROVE_STONE.get(), new Item.Properties()));
   public static final DeferredHolder<Item, BlockItem> ANIMATE_GROVE_STONE = ITEMS.register("animate_grove_stone", () -> new BlockItem(ModBlocks.ANIMATE_GROVE_STONE.get(), new Item.Properties()));
@@ -353,12 +353,13 @@ public class ModItems {
   public static final DeferredHolder<Item, LivingShovelItem> LIVING_SHOVEL = ITEMS.register("living_shovel", () -> new LivingShovelItem(RootsAPI.LIVING_TOOL_TIER, new Item.Properties().attributes(LivingShovelItem.createAttributes(RootsAPI.LIVING_TOOL_TIER, 1.5f, -3.0f))));
   public static final DeferredHolder<Item, LivingSwordItem> LIVING_SWORD = ITEMS.register("living_sword", () -> new LivingSwordItem(RootsAPI.LIVING_TOOL_TIER, new Item.Properties().attributes(LivingSwordItem.createAttributes(RootsAPI.LIVING_TOOL_TIER, 3.0f, -2.4f))));
   public static final DeferredHolder<Item, Item> PESTLE = ITEMS.register("pestle", () -> new Item(new Item.Properties().stacksTo(1)));
-  public static final DeferredHolder<Item, PickaxeItem> RUNED_PICKAXE = ITEMS.register("runed_pickaxe", () -> new PickaxeItem(RootsAPI.RUNED_TIER, new Item.Properties().attributes(PickaxeItem.createAttributes(RootsAPI.RUNED_TIER, 1f, -2.8f))));
-  public static final DeferredHolder<Item, AxeItem> RUNED_AXE = ITEMS.register("runed_axe", () -> new AxeItem(RootsAPI.RUNED_TIER, new Item.Properties().attributes(AxeItem.createAttributes(RootsAPI.RUNED_TIER, 6.0f, -3.2f))));
-  public static final DeferredHolder<Item, SwordItem> RUNED_DAGGER = ITEMS.register("runed_dagger", () -> new SwordItem(RootsAPI.RUNED_TIER, new Item.Properties().attributes(SwordItem.createAttributes(RootsAPI.RUNED_TIER, 3.0f, -2.4f))));
-  public static final DeferredHolder<Item, HoeItem> RUNED_HOE = ITEMS.register("runed_hoe", () -> new HoeItem(RootsAPI.RUNED_TIER, new Item.Properties().attributes(HoeItem.createAttributes(RootsAPI.RUNED_TIER, 0f, -3.f))));
-  public static final DeferredHolder<Item, ShovelItem> RUNED_SHOVEL = ITEMS.register("runed_shovel", () -> new ShovelItem(RootsAPI.RUNED_TIER, new Item.Properties().attributes(ShovelItem.createAttributes(RootsAPI.RUNED_TIER, 1.5f, -3.0f))));
-  public static final DeferredHolder<Item, SwordItem> RUNED_SWORD = ITEMS.register("runed_sword", () -> new SwordItem(RootsAPI.RUNED_TIER, new Item.Properties().attributes(SwordItem.createAttributes(RootsAPI.RUNED_TIER, 3.0f, -2.4f))));
+  // TODO: warded -> something else
+  public static final DeferredHolder<Item, PickaxeItem> WARDED_PICKAXE = ITEMS.register("warded_pickaxe", () -> new PickaxeItem(RootsAPI.WARDED_TIER, new Item.Properties().attributes(PickaxeItem.createAttributes(RootsAPI.WARDED_TIER, 1f, -2.8f))));
+  public static final DeferredHolder<Item, AxeItem> WARDED_AXE = ITEMS.register("warded_axe", () -> new AxeItem(RootsAPI.WARDED_TIER, new Item.Properties().attributes(AxeItem.createAttributes(RootsAPI.WARDED_TIER, 6.0f, -3.2f))));
+  public static final DeferredHolder<Item, SwordItem> WARDED_DAGGER = ITEMS.register("warded_dagger", () -> new SwordItem(RootsAPI.WARDED_TIER, new Item.Properties().attributes(SwordItem.createAttributes(RootsAPI.WARDED_TIER, 3.0f, -2.4f))));
+  public static final DeferredHolder<Item, HoeItem> WARDED_HOE = ITEMS.register("warded_hoe", () -> new HoeItem(RootsAPI.WARDED_TIER, new Item.Properties().attributes(HoeItem.createAttributes(RootsAPI.WARDED_TIER, 0f, -3.f))));
+  public static final DeferredHolder<Item, ShovelItem> WARDED_SHOVEL = ITEMS.register("warded_shovel", () -> new ShovelItem(RootsAPI.WARDED_TIER, new Item.Properties().attributes(ShovelItem.createAttributes(RootsAPI.WARDED_TIER, 1.5f, -3.0f))));
+  public static final DeferredHolder<Item, SwordItem> WARDED_SWORD = ITEMS.register("warded_sword", () -> new SwordItem(RootsAPI.WARDED_TIER, new Item.Properties().attributes(SwordItem.createAttributes(RootsAPI.WARDED_TIER, 3.0f, -2.4f))));
   public static final DeferredHolder<Item, RunicShearsItem> RUNIC_SHEARS = ITEMS.register("runic_shears", () -> new RunicShearsItem(new Item.Properties().durability(313)
       .stacksTo(1).component(DataComponents.TOOL, ShearsItem.createToolProperties())));
 

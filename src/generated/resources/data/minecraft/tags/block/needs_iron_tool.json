@@ -1,12 +1,12 @@
 {
   "values": [
-    "roots:runed_obsidian",
-    "roots:chiseled_runed_obsidian",
-    "roots:runed_brick",
-    "roots:runed_tile",
+    "roots:wardstone",
+    "roots:chiseled_wardstone",
+    "roots:wardstone_brick",
+    "roots:wardstone_tile",
     "roots:silver_ore",
     "roots:deepslate_silver_ore",
     "roots:silver_block",
-    "#roots:pillars/runed_obsidian"
+    "#roots:pillars/wardstone"
   ]
 }

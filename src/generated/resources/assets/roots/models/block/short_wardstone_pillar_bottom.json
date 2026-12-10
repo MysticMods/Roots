@@ -1,0 +1,7 @@
+{
+  "parent": "roots:block/complex/short_runestone_pillar_bottom",
+  "textures": {
+    "particle": "roots:block/wardstone_pillar",
+    "pillar": "roots:block/wardstone_pillar"
+  }
+}

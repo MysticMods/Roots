@@ -1,8 +1,8 @@
 {
   "values": [
-    "roots:runed_slab",
-    "roots:runed_brick_slab",
-    "roots:runed_tile_slab",
+    "roots:wardstone_slab",
+    "roots:wardstone_brick_slab",
+    "roots:wardstone_tile_slab",
     "roots:runestone_slab",
     "roots:runestone_brick_slab",
     "roots:runestone_tile_slab",

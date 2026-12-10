@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "roots:block/wardstone_brick",
+    "side": "roots:block/wardstone_brick",
+    "top": "roots:block/wardstone_brick"
+  }
+}

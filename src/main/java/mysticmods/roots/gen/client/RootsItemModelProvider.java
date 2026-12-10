@@ -42,10 +42,10 @@ public final class RootsItemModelProvider extends ItemModelProvider {
     simpleBlockItem(ModBlocks.CHISELED_RUNESTONE.get());
     simpleBlockItem(ModBlocks.RUNESTONE_BRICK.get());
     simpleBlockItem(ModBlocks.RUNESTONE_TILE.get());
-    simpleBlockItem(ModBlocks.RUNED_OBSIDIAN.get());
-    simpleBlockItem(ModBlocks.RUNED_BRICK.get());
-    simpleBlockItem(ModBlocks.RUNED_TILE.get());
-    simpleBlockItem(ModBlocks.CHISELED_RUNED_OBSIDIAN.get());
+    simpleBlockItem(ModBlocks.WARDSTONE.get());
+    simpleBlockItem(ModBlocks.WARDSTONE_BRICK.get());
+    simpleBlockItem(ModBlocks.WARDSTONE_TILE.get());
+    simpleBlockItem(ModBlocks.CHISELED_WARDSTONE.get());
     simpleBlockItem(ModBlocks.SILVER_ORE.get());
     simpleBlockItem(ModBlocks.DEEPSLATE_SILVER_ORE.get());
     simpleBlockItem(ModBlocks.GRANITE_QUARTZ_ORE.get());
@@ -63,17 +63,17 @@ public final class RootsItemModelProvider extends ItemModelProvider {
     simpleBlockItem(ModBlocks.RUNESTONE_BRICK_STAIRS.get());
     simpleBlockItem(ModBlocks.RUNESTONE_TILE_STAIRS.get());
     simpleBlockItem(ModBlocks.MOSSY_RUNESTONE_STAIRS.get());
-    simpleBlockItem(ModBlocks.RUNED_STAIRS.get());
-    simpleBlockItem(ModBlocks.RUNED_BRICK_STAIRS.get());
-    simpleBlockItem(ModBlocks.RUNED_TILE_STAIRS.get());
+    simpleBlockItem(ModBlocks.WARDSTONE_STAIRS.get());
+    simpleBlockItem(ModBlocks.WARDSTONE_BRICK_STAIRS.get());
+    simpleBlockItem(ModBlocks.WARDSTONE_TILE_STAIRS.get());
     simpleBlockItem(ModBlocks.WILDWOOD_STAIRS.get());
     simpleBlockItem(ModBlocks.RUNESTONE_SLAB.get());
     simpleBlockItem(ModBlocks.RUNESTONE_BRICK_SLAB.get());
     simpleBlockItem(ModBlocks.RUNESTONE_TILE_SLAB.get());
     simpleBlockItem(ModBlocks.MOSSY_RUNESTONE_SLAB.get());
-    simpleBlockItem(ModBlocks.RUNED_SLAB.get());
-    simpleBlockItem(ModBlocks.RUNED_BRICK_SLAB.get());
-    simpleBlockItem(ModBlocks.RUNED_TILE_SLAB.get());
+    simpleBlockItem(ModBlocks.WARDSTONE_SLAB.get());
+    simpleBlockItem(ModBlocks.WARDSTONE_BRICK_SLAB.get());
+    simpleBlockItem(ModBlocks.WARDSTONE_TILE_SLAB.get());
     simpleBlockItem(ModBlocks.WILDWOOD_SLAB.get());
     simpleBlockItem(ModBlocks.FURNACE_AMPLIFIER.get());
     fenceInventory(ModBlocks.WILDWOOD_FENCE.getKey().location()
@@ -88,21 +88,21 @@ public final class RootsItemModelProvider extends ItemModelProvider {
         .getPath(), modLoc("block/" + ModBlocks.MOSSY_RUNESTONE.getKey().location().getPath()));
     buttonInventory(ModBlocks.RUNESTONE_TILE_BUTTON.getKey().location()
         .getPath(), modLoc("block/" + ModBlocks.RUNESTONE_TILE.getKey().location().getPath()));
-    buttonInventory(ModBlocks.RUNED_BUTTON.getKey().location()
-        .getPath(), modLoc("block/" + ModBlocks.RUNED_OBSIDIAN.getKey().location().getPath()));
-    buttonInventory(ModBlocks.RUNED_BRICK_BUTTON.getKey().location()
-        .getPath(), modLoc("block/" + ModBlocks.RUNED_BRICK.getKey().location().getPath()));
-    buttonInventory(ModBlocks.RUNED_TILE_BUTTON.getKey().location()
-        .getPath(), modLoc("block/" + ModBlocks.RUNED_TILE.getKey().location().getPath()));
+    buttonInventory(ModBlocks.WARDSTONE_BUTTON.getKey().location()
+        .getPath(), modLoc("block/" + ModBlocks.WARDSTONE.getKey().location().getPath()));
+    buttonInventory(ModBlocks.WARDSTONE_BRICK_BUTTON.getKey().location()
+        .getPath(), modLoc("block/" + ModBlocks.WARDSTONE_BRICK.getKey().location().getPath()));
+    buttonInventory(ModBlocks.WARDSTONE_TILE_BUTTON.getKey().location()
+        .getPath(), modLoc("block/" + ModBlocks.WARDSTONE_TILE.getKey().location().getPath()));
     buttonInventory(ModBlocks.WILDWOOD_BUTTON.getKey().location()
         .getPath(), modLoc("block/" + ModBlocks.WILDWOOD_PLANKS.getKey().location().getPath()));
     simpleBlockItem(ModBlocks.RUNESTONE_PRESSURE_PLATE.get());
     simpleBlockItem(ModBlocks.RUNESTONE_BRICK_PRESSURE_PLATE.get());
     simpleBlockItem(ModBlocks.MOSSY_RUNESTONE_PRESSURE_PLATE.get());
     simpleBlockItem(ModBlocks.RUNESTONE_TILE_PRESSURE_PLATE.get());
-    simpleBlockItem(ModBlocks.RUNED_PRESSURE_PLATE.get());
-    simpleBlockItem(ModBlocks.RUNED_BRICK_PRESSURE_PLATE.get());
-    simpleBlockItem(ModBlocks.RUNED_TILE_PRESSURE_PLATE.get());
+    simpleBlockItem(ModBlocks.WARDSTONE_PRESSURE_PLATE.get());
+    simpleBlockItem(ModBlocks.WARDSTONE_BRICK_PRESSURE_PLATE.get());
+    simpleBlockItem(ModBlocks.WARDSTONE_TILE_PRESSURE_PLATE.get());
     simpleBlockItem(ModBlocks.WILDWOOD_PRESSURE_PLATE.get());
     basicItem(ModItems.WILDWOOD_DOOR.get());
     withExistingParent(ModBlocks.WILDWOOD_TRAPDOOR.getKey().location()
@@ -116,12 +116,12 @@ public final class RootsItemModelProvider extends ItemModelProvider {
         .getPath(), modLoc("block/" + ModBlocks.MOSSY_RUNESTONE.getKey().location().getPath()));
     wallInventory(ModBlocks.RUNESTONE_TILE_WALL.getKey().location()
         .getPath(), modLoc("block/" + ModBlocks.RUNESTONE_TILE.getKey().location().getPath()));
-    wallInventory(ModBlocks.RUNED_WALL.getKey().location()
-        .getPath(), modLoc("block/" + ModBlocks.RUNED_OBSIDIAN.getKey().location().getPath()));
-    wallInventory(ModBlocks.RUNED_BRICK_WALL.getKey().location()
-        .getPath(), modLoc("block/" + ModBlocks.RUNED_BRICK.getKey().location().getPath()));
-    wallInventory(ModBlocks.RUNED_TILE_WALL.getKey().location()
-        .getPath(), modLoc("block/" + ModBlocks.RUNED_TILE.getKey().location().getPath()));
+    wallInventory(ModBlocks.WARDSTONE_WALL.getKey().location()
+        .getPath(), modLoc("block/" + ModBlocks.WARDSTONE.getKey().location().getPath()));
+    wallInventory(ModBlocks.WARDSTONE_BRICK_WALL.getKey().location()
+        .getPath(), modLoc("block/" + ModBlocks.WARDSTONE_BRICK.getKey().location().getPath()));
+    wallInventory(ModBlocks.WARDSTONE_TILE_WALL.getKey().location()
+        .getPath(), modLoc("block/" + ModBlocks.WARDSTONE_TILE.getKey().location().getPath()));
     simpleBlockItem(ModBlocks.ELEMENTAL_SOIL.get());
     simpleBlockItem(ModBlocks.AQUEOUS_SOIL.get());
     simpleBlockItem(ModBlocks.CAELIC_SOIL.get());
@@ -153,8 +153,8 @@ public final class RootsItemModelProvider extends ItemModelProvider {
 
     inventoryModel(ModBlocks.BAFFLECAP_BLOCK);
     inventoryModel(ModBlocks.ANIMATE_GROVE_STONE);
-    inventoryModel(ModBlocks.TALL_RUNED_OBSIDIAN_PILLAR);
-    inventoryModel(ModBlocks.SHORT_RUNED_OBSIDIAN_PILLAR);
+    inventoryModel(ModBlocks.TALL_WARDSTONE_PILLAR);
+    inventoryModel(ModBlocks.SHORT_WARDSTONE_PILLAR);
     inventoryModel(ModBlocks.TALL_RUNESTONE_PILLAR);
     inventoryModel(ModBlocks.SHORT_RUNESTONE_PILLAR);
     inventoryModel(ModBlocks.WILD_GROVE_STONE);
@@ -305,13 +305,13 @@ public final class RootsItemModelProvider extends ItemModelProvider {
     handheld(ModItems.LIVING_SWORD, "tools");
 
     handheld(ModItems.PESTLE, "tools");
-    handheld(ModItems.RUNED_AXE, "tools");
-    handheld(ModItems.RUNED_PICKAXE, "tools");
-    handheld(ModItems.RUNED_DAGGER, "tools");
-    handheld(ModItems.RUNED_HOE, "tools");
-    handheld(ModItems.RUNED_PICKAXE, "tools");
-    handheld(ModItems.RUNED_SHOVEL, "tools");
-    handheld(ModItems.RUNED_SWORD, "tools");
+    handheld(ModItems.WARDED_AXE, "tools");
+    handheld(ModItems.WARDED_PICKAXE, "tools");
+    handheld(ModItems.WARDED_DAGGER, "tools");
+    handheld(ModItems.WARDED_HOE, "tools");
+    handheld(ModItems.WARDED_PICKAXE, "tools");
+    handheld(ModItems.WARDED_SHOVEL, "tools");
+    handheld(ModItems.WARDED_SWORD, "tools");
     handheld(ModItems.RUNIC_SHEARS, "tools");
 
     ModelFile handheld = new ModelFile.UncheckedModelFile(mcLoc("item/handheld"));

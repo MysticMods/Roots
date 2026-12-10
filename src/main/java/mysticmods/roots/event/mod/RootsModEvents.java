@@ -31,10 +31,10 @@ public class RootsModEvents {
       event.accept(ModItems.RUNESTONE_BRICK.get());
       event.accept(ModItems.RUNESTONE_TILE.get());
       event.accept(ModItems.CHISELED_RUNESTONE.get());
-      event.accept(ModItems.RUNED_OBSIDIAN.get());
-      event.accept(ModItems.RUNED_BRICK.get());
-      event.accept(ModItems.RUNED_TILE.get());
-      event.accept(ModItems.CHISELED_RUNED_OBSIDIAN.get());
+      event.accept(ModItems.WARDSTONE.get());
+      event.accept(ModItems.WARDSTONE_BRICK.get());
+      event.accept(ModItems.WARDSTONE_TILE.get());
+      event.accept(ModItems.CHISELED_WARDSTONE.get());
       event.accept(ModItems.SILVER_ORE.get());
       event.accept(ModItems.DEEPSLATE_SILVER_ORE.get());
       event.accept(ModItems.GRANITE_QUARTZ_ORE.get());
@@ -53,45 +53,45 @@ public class RootsModEvents {
       event.accept(ModItems.MOSSY_RUNESTONE_STAIRS.get());
       event.accept(ModItems.RUNESTONE_BRICK_STAIRS.get());
       event.accept(ModItems.RUNESTONE_TILE_STAIRS.get());
-      event.accept(ModItems.RUNED_STAIRS.get());
-      event.accept(ModItems.RUNED_BRICK_STAIRS.get());
-      event.accept(ModItems.RUNED_TILE_STAIRS.get());
+      event.accept(ModItems.WARDSTONE_STAIRS.get());
+      event.accept(ModItems.WARDSTONE_BRICK_STAIRS.get());
+      event.accept(ModItems.WARDSTONE_TILE_STAIRS.get());
       event.accept(ModItems.WILDWOOD_STAIRS.get());
 
       event.accept(ModItems.RUNESTONE_SLAB.get());
       event.accept(ModItems.MOSSY_RUNESTONE_SLAB.get());
       event.accept(ModItems.RUNESTONE_BRICK_SLAB.get());
       event.accept(ModItems.RUNESTONE_TILE_SLAB.get());
-      event.accept(ModItems.RUNED_SLAB.get());
-      event.accept(ModItems.RUNED_BRICK_SLAB.get());
-      event.accept(ModItems.RUNED_TILE_SLAB.get());
+      event.accept(ModItems.WARDSTONE_SLAB.get());
+      event.accept(ModItems.WARDSTONE_BRICK_SLAB.get());
+      event.accept(ModItems.WARDSTONE_TILE_SLAB.get());
       event.accept(ModItems.WILDWOOD_SLAB.get());
 
       event.accept(ModItems.RUNESTONE_BUTTON.get());
       event.accept(ModItems.RUNESTONE_BRICK_BUTTON.get());
       event.accept(ModItems.RUNESTONE_TILE_BUTTON.get());
       event.accept(ModItems.MOSSY_RUNESTONE_BUTTON.get());
-      event.accept(ModItems.RUNED_BUTTON.get());
-      event.accept(ModItems.RUNED_BRICK_BUTTON.get());
-      event.accept(ModItems.RUNED_TILE_BUTTON.get());
+      event.accept(ModItems.WARDSTONE_BUTTON.get());
+      event.accept(ModItems.WARDSTONE_BRICK_BUTTON.get());
+      event.accept(ModItems.WARDSTONE_TILE_BUTTON.get());
       event.accept(ModItems.WILDWOOD_BUTTON.get());
 
       event.accept(ModItems.RUNESTONE_PRESSURE_PLATE.get());
       event.accept(ModItems.RUNESTONE_BRICK_PRESSURE_PLATE.get());
       event.accept(ModItems.RUNESTONE_TILE_PRESSURE_PLATE.get());
       event.accept(ModItems.MOSSY_RUNESTONE_PRESSURE_PLATE.get());
-      event.accept(ModItems.RUNED_PRESSURE_PLATE.get());
-      event.accept(ModItems.RUNED_BRICK_PRESSURE_PLATE.get());
-      event.accept(ModItems.RUNED_TILE_PRESSURE_PLATE.get());
+      event.accept(ModItems.WARDSTONE_PRESSURE_PLATE.get());
+      event.accept(ModItems.WARDSTONE_BRICK_PRESSURE_PLATE.get());
+      event.accept(ModItems.WARDSTONE_TILE_PRESSURE_PLATE.get());
       event.accept(ModItems.WILDWOOD_PRESSURE_PLATE.get());
 
       event.accept(ModItems.RUNESTONE_WALL.get());
       event.accept(ModItems.MOSSY_RUNESTONE_WALL.get());
       event.accept(ModItems.RUNESTONE_BRICK_WALL.get());
       event.accept(ModItems.RUNESTONE_TILE_WALL.get());
-      event.accept(ModItems.RUNED_WALL.get());
-      event.accept(ModItems.RUNED_BRICK_WALL.get());
-      event.accept(ModItems.RUNED_TILE_WALL.get());
+      event.accept(ModItems.WARDSTONE_WALL.get());
+      event.accept(ModItems.WARDSTONE_BRICK_WALL.get());
+      event.accept(ModItems.WARDSTONE_TILE_WALL.get());
 
       event.accept(ModItems.WILDWOOD_FENCE.get());
       event.accept(ModItems.WILDWOOD_GATE.get());
@@ -112,8 +112,8 @@ public class RootsModEvents {
 
       event.accept(ModItems.TALL_RUNESTONE_PILLAR.get());
       event.accept(ModItems.SHORT_RUNESTONE_PILLAR.get());
-      event.accept(ModItems.TALL_RUNED_OBSIDIAN_PILLAR.get());
-      event.accept(ModItems.SHORT_RUNED_OBSIDIAN_PILLAR.get());
+      event.accept(ModItems.TALL_WARDSTONE_PILLAR.get());
+      event.accept(ModItems.SHORT_WARDSTONE_PILLAR.get());
 
       event.accept(ModItems.WILD_GROVE_STONE.get());
       event.accept(ModItems.ANIMATE_GROVE_STONE.get());
@@ -299,12 +299,12 @@ public class RootsModEvents {
       event.accept(ModItems.WILDWOOD_BOW.get());
       event.accept(ModItems.WILDWOOD_QUIVER.get());
 
-      event.accept(ModItems.RUNED_DAGGER.get());
-      event.accept(ModItems.RUNED_PICKAXE.get());
-      event.accept(ModItems.RUNED_AXE.get());
-      event.accept(ModItems.RUNED_HOE.get());
-      event.accept(ModItems.RUNED_SHOVEL.get());
-      event.accept(ModItems.RUNED_SWORD.get());
+      event.accept(ModItems.WARDED_DAGGER.get());
+      event.accept(ModItems.WARDED_PICKAXE.get());
+      event.accept(ModItems.WARDED_AXE.get());
+      event.accept(ModItems.WARDED_HOE.get());
+      event.accept(ModItems.WARDED_SHOVEL.get());
+      event.accept(ModItems.WARDED_SWORD.get());
 
       event.accept(ModItems.COPPER_AXE.get());
       event.accept(ModItems.COPPER_HOE.get());

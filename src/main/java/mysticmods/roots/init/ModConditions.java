@@ -24,8 +24,8 @@ public class ModConditions {
 
   public static final ResourceKey<ICondition> TALL_RUNESTONE_PILLAR = key("tall_runestone");
   public static final ResourceKey<ICondition> SHORT_RUNESTONE_PILLAR = key("short_runestone");
-  public static final ResourceKey<ICondition> TALL_RUNED_OBSIDIAN_PILLAR = key("tall_runed_obsidian");
-  public static final ResourceKey<ICondition> SHORT_RUNED_OBSIDIAN_PILLAR = key("short_runed_obsidian");
+  public static final ResourceKey<ICondition> TALL_WARDSTONE_PILLAR = key("tall_wardstone");
+  public static final ResourceKey<ICondition> SHORT_WARDSTONE_PILLAR = key("short_wardstone");
   public static final ResourceKey<ICondition> SHORT_PILLAR = key("short_pillar");
   public static final ResourceKey<ICondition> TALL_PILLAR = key("tall_pillar");
   public static final ResourceKey<ICondition> ANY_PILLAR = key("any_pillar");

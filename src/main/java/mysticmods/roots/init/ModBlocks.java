@@ -45,16 +45,16 @@ public class ModBlocks {
   public static final DeferredHolder<Block, Block> RUNESTONE_BRICK = BLOCKS.register("runestone_brick", () -> new Block(RUNESTONE_PROPERTIES));
   public static final DeferredHolder<Block, Block> RUNESTONE_TILE = BLOCKS.register("runestone_tile", () -> new Block(RUNESTONE_PROPERTIES));
 
-  private static final BlockBehaviour.Properties RUNED_OBSIDIAN_PROPERTIES = BlockBehaviour.Properties.of()
+  private static final BlockBehaviour.Properties WARDSTONE_PROPERTIES = BlockBehaviour.Properties.of()
       .mapColor(DyeColor.BLACK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
       .strength(18.0f, 1200.0f).pushReaction(PushReaction.BLOCK);
-  private static final BlockBehaviour.Properties RUNED_OBSIDIAN_DERIVATIVE_PROPERTIES = BlockBehaviour.Properties.of()
+  private static final BlockBehaviour.Properties WARDSTONE_DERIVATIVE_PROPERTIES = BlockBehaviour.Properties.of()
       .mapColor(DyeColor.BLACK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
       .strength(7.0f, 1200.0f).pushReaction(PushReaction.BLOCK);
-  public static final DeferredHolder<Block, Block> RUNED_OBSIDIAN = BLOCKS.register("runed_obsidian", () -> new Block(RUNED_OBSIDIAN_PROPERTIES));
-  public static final DeferredHolder<Block, Block> CHISELED_RUNED_OBSIDIAN = BLOCKS.register("chiseled_runed_obsidian", () -> new Block(RUNED_OBSIDIAN_PROPERTIES));
-  public static final DeferredHolder<Block, Block> RUNED_BRICK = BLOCKS.register("runed_brick", () -> new Block(RUNED_OBSIDIAN_PROPERTIES));
-  public static final DeferredHolder<Block, Block> RUNED_TILE = BLOCKS.register("runed_tile", () -> new Block(RUNED_OBSIDIAN_PROPERTIES));
+  public static final DeferredHolder<Block, Block> WARDSTONE = BLOCKS.register("wardstone", () -> new Block(WARDSTONE_PROPERTIES));
+  public static final DeferredHolder<Block, Block> CHISELED_WARDSTONE = BLOCKS.register("chiseled_wardstone", () -> new Block(WARDSTONE_PROPERTIES));
+  public static final DeferredHolder<Block, Block> WARDSTONE_BRICK = BLOCKS.register("wardstone_brick", () -> new Block(WARDSTONE_PROPERTIES));
+  public static final DeferredHolder<Block, Block> WARDSTONE_TILE = BLOCKS.register("wardstone_tile", () -> new Block(WARDSTONE_PROPERTIES));
   // TODO: Fix the experience
   public static final DeferredHolder<Block, DropExperienceBlock> SILVER_ORE = BLOCKS.register("silver_ore", () -> new DropExperienceBlock(ConstantInt.of(0), BlockBehaviour.Properties.of()
       .mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
@@ -105,27 +105,27 @@ public class ModBlocks {
       .defaultBlockState(), RUNESTONE_PROPERTIES));
   public static final DeferredHolder<Block, StairBlock> RUNESTONE_TILE_STAIRS = BLOCKS.register("runestone_tile_stairs", () -> new StairBlock(ModBlocks.RUNESTONE_TILE.get()
       .defaultBlockState(), RUNESTONE_PROPERTIES));
-  public static final DeferredHolder<Block, StairBlock> RUNED_STAIRS = BLOCKS.register("runed_stairs", () -> new StairBlock(ModBlocks.RUNED_OBSIDIAN.get()
-      .defaultBlockState(), RUNED_OBSIDIAN_DERIVATIVE_PROPERTIES));
-  public static final DeferredHolder<Block, StairBlock> RUNED_BRICK_STAIRS = BLOCKS.register("runed_brick_stairs", () -> new StairBlock(ModBlocks.RUNED_BRICK.get()
-      .defaultBlockState(), RUNED_OBSIDIAN_DERIVATIVE_PROPERTIES));
-  public static final DeferredHolder<Block, StairBlock> RUNED_TILE_STAIRS = BLOCKS.register("runed_tile_stairs", () -> new StairBlock(ModBlocks.RUNED_TILE.get()
-      .defaultBlockState(), RUNED_OBSIDIAN_DERIVATIVE_PROPERTIES));
+  public static final DeferredHolder<Block, StairBlock> WARDSTONE_STAIRS = BLOCKS.register("wardstone_stairs", () -> new StairBlock(ModBlocks.WARDSTONE.get()
+      .defaultBlockState(), WARDSTONE_DERIVATIVE_PROPERTIES));
+  public static final DeferredHolder<Block, StairBlock> WARDSTONE_BRICK_STAIRS = BLOCKS.register("wardstone_brick_stairs", () -> new StairBlock(ModBlocks.WARDSTONE_BRICK.get()
+      .defaultBlockState(), WARDSTONE_DERIVATIVE_PROPERTIES));
+  public static final DeferredHolder<Block, StairBlock> WARDSTONE_TILE_STAIRS = BLOCKS.register("wardstone_tile_stairs", () -> new StairBlock(ModBlocks.WARDSTONE_TILE.get()
+      .defaultBlockState(), WARDSTONE_DERIVATIVE_PROPERTIES));
   public static final DeferredHolder<Block, StairBlock> WILDWOOD_STAIRS = BLOCKS.register("wildwood_stairs", () -> new StairBlock(ModBlocks.WILDWOOD_PLANKS.get()
       .defaultBlockState(), WILDWOOD_PLANKS_PROPERTIES));
   public static final DeferredHolder<Block, SlabBlock> RUNESTONE_SLAB = BLOCKS.register("runestone_slab", () -> new SlabBlock(RUNESTONE_PROPERTIES));
   public static final DeferredHolder<Block, SlabBlock> MOSSY_RUNESTONE_SLAB = BLOCKS.register("mossy_runestone_slab", () -> new SlabBlock(RUNESTONE_PROPERTIES));
   public static final DeferredHolder<Block, SlabBlock> RUNESTONE_BRICK_SLAB = BLOCKS.register("runestone_brick_slab", () -> new SlabBlock(RUNESTONE_PROPERTIES));
   public static final DeferredHolder<Block, SlabBlock> RUNESTONE_TILE_SLAB = BLOCKS.register("runestone_tile_slab", () -> new SlabBlock(RUNESTONE_PROPERTIES));
-  public static final DeferredHolder<Block, SlabBlock> RUNED_SLAB = BLOCKS.register("runed_slab", () -> new SlabBlock(RUNED_OBSIDIAN_DERIVATIVE_PROPERTIES));
-  public static final DeferredHolder<Block, SlabBlock> RUNED_BRICK_SLAB = BLOCKS.register("runed_brick_slab", () -> new SlabBlock(RUNED_OBSIDIAN_DERIVATIVE_PROPERTIES));
-  public static final DeferredHolder<Block, SlabBlock> RUNED_TILE_SLAB = BLOCKS.register("runed_tile_slab", () -> new SlabBlock(RUNED_OBSIDIAN_DERIVATIVE_PROPERTIES));
+  public static final DeferredHolder<Block, SlabBlock> WARDSTONE_SLAB = BLOCKS.register("wardstone_slab", () -> new SlabBlock(WARDSTONE_DERIVATIVE_PROPERTIES));
+  public static final DeferredHolder<Block, SlabBlock> WARDSTONE_BRICK_SLAB = BLOCKS.register("wardstone_brick_slab", () -> new SlabBlock(WARDSTONE_DERIVATIVE_PROPERTIES));
+  public static final DeferredHolder<Block, SlabBlock> WARDSTONE_TILE_SLAB = BLOCKS.register("wardstone_tile_slab", () -> new SlabBlock(WARDSTONE_DERIVATIVE_PROPERTIES));
   public static final DeferredHolder<Block, SlabBlock> WILDWOOD_SLAB = BLOCKS.register("wildwood_slab", () -> new SlabBlock(WILDWOOD_PLANKS_PROPERTIES));
   public static final DeferredHolder<Block, FenceBlock> WILDWOOD_FENCE = BLOCKS.register("wildwood_fence", () -> new FenceBlock(WILDWOOD_PLANKS_PROPERTIES));
 
   private static final BlockBehaviour.Properties RUNESTONE_BUTTON_PROPERTIES = BlockBehaviour.Properties.of()
       .noCollission().strength(0.5F).sound(SoundType.STONE).pushReaction(PushReaction.DESTROY);
-  private static final BlockBehaviour.Properties RUNED_BUTTON_PROPERTIES = BlockBehaviour.Properties.of()
+  private static final BlockBehaviour.Properties WARDSTONE_BUTTON_PROPERTIES = BlockBehaviour.Properties.of()
       .noCollission().strength(0.5F, 1200f).sound(SoundType.STONE).pushReaction(PushReaction.BLOCK)
       .mapColor(DyeColor.BLACK).instrument(NoteBlockInstrument.BASEDRUM);
 
@@ -133,17 +133,17 @@ public class ModBlocks {
   public static final DeferredHolder<Block, ButtonBlock> RUNESTONE_BRICK_BUTTON = BLOCKS.register("runestone_brick_button", () -> new ButtonBlock(ModTypes.RUNESTONE_SET, 20, RUNESTONE_BUTTON_PROPERTIES));
   public static final DeferredHolder<Block, ButtonBlock> RUNESTONE_TILE_BUTTON = BLOCKS.register("runestone_tile_button", () -> new ButtonBlock(ModTypes.RUNESTONE_SET, 20, RUNESTONE_BUTTON_PROPERTIES));
   public static final DeferredHolder<Block, ButtonBlock> MOSSY_RUNESTONE_BUTTON = BLOCKS.register("mossy_runestone_button", () -> new ButtonBlock(ModTypes.RUNESTONE_SET, 20, RUNESTONE_BUTTON_PROPERTIES));
-  public static final DeferredHolder<Block, ButtonBlock> RUNED_BUTTON = BLOCKS.register("runed_button", () -> new ButtonBlock(ModTypes.RUNED_OBSIDIAN_SET, 20, RUNED_BUTTON_PROPERTIES));
-  public static final DeferredHolder<Block, ButtonBlock> RUNED_BRICK_BUTTON = BLOCKS.register("runed_brick_button", () -> new ButtonBlock(ModTypes.RUNED_OBSIDIAN_SET, 20, RUNED_BUTTON_PROPERTIES));
-  public static final DeferredHolder<Block, ButtonBlock> RUNED_TILE_BUTTON = BLOCKS.register("runed_tile_button", () -> new ButtonBlock(ModTypes.RUNED_OBSIDIAN_SET, 20, RUNED_BUTTON_PROPERTIES));
+  public static final DeferredHolder<Block, ButtonBlock> WARDSTONE_BUTTON = BLOCKS.register("wardstone_button", () -> new ButtonBlock(ModTypes.WARDSTONE_SET, 20, WARDSTONE_BUTTON_PROPERTIES));
+  public static final DeferredHolder<Block, ButtonBlock> WARDSTONE_BRICK_BUTTON = BLOCKS.register("wardstone_brick_button", () -> new ButtonBlock(ModTypes.WARDSTONE_SET, 20, WARDSTONE_BUTTON_PROPERTIES));
+  public static final DeferredHolder<Block, ButtonBlock> WARDSTONE_TILE_BUTTON = BLOCKS.register("wardstone_tile_button", () -> new ButtonBlock(ModTypes.WARDSTONE_SET, 20, WARDSTONE_BUTTON_PROPERTIES));
   public static final DeferredHolder<Block, ButtonBlock> WILDWOOD_BUTTON = BLOCKS.register("wildwood_button", () -> new ButtonBlock(ModTypes.WILDWOOD_SET, 20, WILDWOOD_PLANKS_PROPERTIES));
   public static final DeferredHolder<Block, PressurePlateBlock> RUNESTONE_PRESSURE_PLATE = BLOCKS.register("runestone_pressure_plate", () -> new PressurePlateBlock(ModTypes.RUNESTONE_SET, RUNESTONE_PROPERTIES));
   public static final DeferredHolder<Block, PressurePlateBlock> RUNESTONE_BRICK_PRESSURE_PLATE = BLOCKS.register("runestone_brick_pressure_plate", () -> new PressurePlateBlock(ModTypes.RUNESTONE_SET, RUNESTONE_PROPERTIES));
   public static final DeferredHolder<Block, PressurePlateBlock> RUNESTONE_TILE_PRESSURE_PLATE = BLOCKS.register("runestone_tile_pressure_plate", () -> new PressurePlateBlock(ModTypes.RUNESTONE_SET, RUNESTONE_PROPERTIES));
   public static final DeferredHolder<Block, PressurePlateBlock> MOSSY_RUNESTONE_PRESSURE_PLATE = BLOCKS.register("mossy_runestone_pressure_plate", () -> new PressurePlateBlock(ModTypes.RUNESTONE_SET, RUNESTONE_PROPERTIES));
-  public static final DeferredHolder<Block, PressurePlateBlock> RUNED_PRESSURE_PLATE = BLOCKS.register("runed_pressure_plate", () -> new PressurePlateBlock(ModTypes.RUNED_OBSIDIAN_SET, RUNED_OBSIDIAN_DERIVATIVE_PROPERTIES));
-  public static final DeferredHolder<Block, PressurePlateBlock> RUNED_BRICK_PRESSURE_PLATE = BLOCKS.register("runed_brick_pressure_plate", () -> new PressurePlateBlock(ModTypes.RUNED_OBSIDIAN_SET, RUNED_OBSIDIAN_DERIVATIVE_PROPERTIES));
-  public static final DeferredHolder<Block, PressurePlateBlock> RUNED_TILE_PRESSURE_PLATE = BLOCKS.register("runed_tile_pressure_plate", () -> new PressurePlateBlock(ModTypes.RUNED_OBSIDIAN_SET, RUNED_OBSIDIAN_DERIVATIVE_PROPERTIES));
+  public static final DeferredHolder<Block, PressurePlateBlock> WARDSTONE_PRESSURE_PLATE = BLOCKS.register("wardstone_pressure_plate", () -> new PressurePlateBlock(ModTypes.WARDSTONE_SET, WARDSTONE_DERIVATIVE_PROPERTIES));
+  public static final DeferredHolder<Block, PressurePlateBlock> WARDSTONE_BRICK_PRESSURE_PLATE = BLOCKS.register("wardstone_brick_pressure_plate", () -> new PressurePlateBlock(ModTypes.WARDSTONE_SET, WARDSTONE_DERIVATIVE_PROPERTIES));
+  public static final DeferredHolder<Block, PressurePlateBlock> WARDSTONE_TILE_PRESSURE_PLATE = BLOCKS.register("wardstone_tile_pressure_plate", () -> new PressurePlateBlock(ModTypes.WARDSTONE_SET, WARDSTONE_DERIVATIVE_PROPERTIES));
   public static final DeferredHolder<Block, PressurePlateBlock> WILDWOOD_PRESSURE_PLATE = BLOCKS.register("wildwood_pressure_plate", () -> new PressurePlateBlock(ModTypes.WILDWOOD_SET, BlockBehaviour.Properties.of()
       .mapColor(MapColor.WOOD).forceSolidOn().instrument(NoteBlockInstrument.BASS).noCollission().strength(0.5f)
       .ignitedByLava().pushReaction(PushReaction.DESTROY)));
@@ -162,9 +162,9 @@ public class ModBlocks {
   public static final DeferredHolder<Block, WallBlock> MOSSY_RUNESTONE_WALL = BLOCKS.register("mossy_runestone_wall", () -> new WallBlock(RUNESTONE_PROPERTIES));
   public static final DeferredHolder<Block, WallBlock> RUNESTONE_BRICK_WALL = BLOCKS.register("runestone_brick_wall", () -> new WallBlock(RUNESTONE_PROPERTIES));
   public static final DeferredHolder<Block, WallBlock> RUNESTONE_TILE_WALL = BLOCKS.register("runestone_tile_wall", () -> new WallBlock(RUNESTONE_PROPERTIES));
-  public static final DeferredHolder<Block, WallBlock> RUNED_WALL = BLOCKS.register("runed_wall", () -> new WallBlock(RUNED_OBSIDIAN_DERIVATIVE_PROPERTIES));
-  public static final DeferredHolder<Block, WallBlock> RUNED_BRICK_WALL = BLOCKS.register("runed_brick_wall", () -> new WallBlock(RUNED_OBSIDIAN_DERIVATIVE_PROPERTIES));
-  public static final DeferredHolder<Block, WallBlock> RUNED_TILE_WALL = BLOCKS.register("runed_tile_wall", () -> new WallBlock(RUNED_OBSIDIAN_DERIVATIVE_PROPERTIES));
+  public static final DeferredHolder<Block, WallBlock> WARDSTONE_WALL = BLOCKS.register("wardstone_wall", () -> new WallBlock(WARDSTONE_DERIVATIVE_PROPERTIES));
+  public static final DeferredHolder<Block, WallBlock> WARDSTONE_BRICK_WALL = BLOCKS.register("wardstone_brick_wall", () -> new WallBlock(WARDSTONE_DERIVATIVE_PROPERTIES));
+  public static final DeferredHolder<Block, WallBlock> WARDSTONE_TILE_WALL = BLOCKS.register("wardstone_tile_wall", () -> new WallBlock(WARDSTONE_DERIVATIVE_PROPERTIES));
   public static final DeferredHolder<Block, RunicWireBlock> RUNIC_DUST = BLOCKS.register("runic_dust", () -> new RunicWireBlock(BlockBehaviour.Properties.of()
       .noCollission().instabreak().pushReaction(PushReaction.DESTROY).lightLevel(o -> 4)));
   public static final DeferredHolder<Block, RunestoneTickerBlock> RUNESTONE_TICKER = BLOCKS.register("runestone_ticker", () -> new RunestoneTickerBlock(BlockBehaviour.Properties.of()
@@ -261,10 +261,10 @@ public class ModBlocks {
       .forceSolidOn().strength(2.0f, 6.0f).requiresCorrectToolForDrops().mapColor(MapColor.STONE)));
   public static final DeferredHolder<Block, PillarBlock> TALL_RUNESTONE_PILLAR = BLOCKS.register("tall_runestone_pillar", () -> new PillarBlock.Tall(BlockBehaviour.Properties.of()
       .forceSolidOn().strength(2.0f, 6.0f).requiresCorrectToolForDrops().mapColor(MapColor.STONE)));
-  public static final DeferredHolder<Block, PillarBlock> SHORT_RUNED_OBSIDIAN_PILLAR = BLOCKS.register("short_runed_obsidian_pillar", () -> new PillarBlock.Short(BlockBehaviour.Properties.of()
+  public static final DeferredHolder<Block, PillarBlock> SHORT_WARDSTONE_PILLAR = BLOCKS.register("short_wardstone_pillar", () -> new PillarBlock.Short(BlockBehaviour.Properties.of()
       .mapColor(DyeColor.BLACK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
       .strength(18.0f, 1200.0f).pushReaction(PushReaction.BLOCK).forceSolidOn()));
-  public static final DeferredHolder<Block, PillarBlock> TALL_RUNED_OBSIDIAN_PILLAR = BLOCKS.register("tall_runed_obsidian_pillar", () -> new PillarBlock.Tall(BlockBehaviour.Properties.of()
+  public static final DeferredHolder<Block, PillarBlock> TALL_WARDSTONE_PILLAR = BLOCKS.register("tall_wardstone_pillar", () -> new PillarBlock.Tall(BlockBehaviour.Properties.of()
       .mapColor(DyeColor.BLACK).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops()
       .strength(18.0f, 1200.0f).pushReaction(PushReaction.BLOCK).forceSolidOn()));
 

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "roots:wardstone_brick_stairs_from_wardstone_brick_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_wardstone_brick": {
+      "conditions": {
+        "items": [
+          {
+            "items": "roots:wardstone_brick"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_wardstone_brick"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "roots:wardstone_brick_stairs_from_wardstone_brick_stonecutting"
+    ]
+  }
+}

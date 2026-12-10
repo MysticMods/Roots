@@ -22,7 +22,6 @@ import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.client.model.generators.loaders.ObjModelBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
-import org.spongepowered.asm.mixin.injection.selectors.ITargetSelector;
 
 import java.util.List;
 
@@ -40,10 +39,10 @@ public final class RootsBlockStateProvider extends BlockStateProvider {
     simpleBlock(ModBlocks.CHISELED_RUNESTONE.get());
     simpleBlock(ModBlocks.RUNESTONE_BRICK.get());
     simpleBlock(ModBlocks.RUNESTONE_TILE.get());
-    simpleBlock(ModBlocks.RUNED_OBSIDIAN.get());
-    simpleBlock(ModBlocks.RUNED_BRICK.get());
-    simpleBlock(ModBlocks.RUNED_TILE.get());
-    simpleBlock(ModBlocks.CHISELED_RUNED_OBSIDIAN.get());
+    simpleBlock(ModBlocks.WARDSTONE.get());
+    simpleBlock(ModBlocks.WARDSTONE_BRICK.get());
+    simpleBlock(ModBlocks.WARDSTONE_TILE.get());
+    simpleBlock(ModBlocks.CHISELED_WARDSTONE.get());
     simpleBlock(ModBlocks.SILVER_ORE.get());
     simpleBlock(ModBlocks.DEEPSLATE_SILVER_ORE.get());
     simpleBlock(ModBlocks.GRANITE_QUARTZ_ORE.get());
@@ -71,17 +70,17 @@ public final class RootsBlockStateProvider extends BlockStateProvider {
     stairsBlock(ModBlocks.RUNESTONE_BRICK_STAIRS.get(), blockTexture(ModBlocks.RUNESTONE_BRICK.get()));
     stairsBlock(ModBlocks.MOSSY_RUNESTONE_STAIRS.get(), blockTexture(ModBlocks.MOSSY_RUNESTONE.get()));
     stairsBlock(ModBlocks.RUNESTONE_TILE_STAIRS.get(), blockTexture(ModBlocks.RUNESTONE_TILE.get()));
-    stairsBlock(ModBlocks.RUNED_STAIRS.get(), blockTexture(ModBlocks.RUNED_OBSIDIAN.get()));
-    stairsBlock(ModBlocks.RUNED_BRICK_STAIRS.get(), blockTexture(ModBlocks.RUNED_BRICK.get()));
-    stairsBlock(ModBlocks.RUNED_TILE_STAIRS.get(), blockTexture(ModBlocks.RUNED_TILE.get()));
+    stairsBlock(ModBlocks.WARDSTONE_STAIRS.get(), blockTexture(ModBlocks.WARDSTONE.get()));
+    stairsBlock(ModBlocks.WARDSTONE_BRICK_STAIRS.get(), blockTexture(ModBlocks.WARDSTONE_BRICK.get()));
+    stairsBlock(ModBlocks.WARDSTONE_TILE_STAIRS.get(), blockTexture(ModBlocks.WARDSTONE_TILE.get()));
     stairsBlock(ModBlocks.WILDWOOD_STAIRS.get(), blockTexture(ModBlocks.WILDWOOD_PLANKS.get()));
     slabBlock(ModBlocks.RUNESTONE_SLAB.get(), blockTexture(ModBlocks.RUNESTONE.get()), blockTexture(ModBlocks.RUNESTONE.get()));
     slabBlock(ModBlocks.RUNESTONE_BRICK_SLAB.get(), blockTexture(ModBlocks.RUNESTONE_BRICK.get()), blockTexture(ModBlocks.RUNESTONE_BRICK.get()));
     slabBlock(ModBlocks.MOSSY_RUNESTONE_SLAB.get(), blockTexture(ModBlocks.MOSSY_RUNESTONE.get()), blockTexture(ModBlocks.MOSSY_RUNESTONE.get()));
     slabBlock(ModBlocks.RUNESTONE_TILE_SLAB.get(), blockTexture(ModBlocks.RUNESTONE_TILE.get()), blockTexture(ModBlocks.RUNESTONE_TILE.get()));
-    slabBlock(ModBlocks.RUNED_SLAB.get(), blockTexture(ModBlocks.RUNED_OBSIDIAN.get()), blockTexture(ModBlocks.RUNED_OBSIDIAN.get()));
-    slabBlock(ModBlocks.RUNED_BRICK_SLAB.get(), blockTexture(ModBlocks.RUNED_BRICK.get()), blockTexture(ModBlocks.RUNED_BRICK.get()));
-    slabBlock(ModBlocks.RUNED_TILE_SLAB.get(), blockTexture(ModBlocks.RUNED_TILE.get()), blockTexture(ModBlocks.RUNED_TILE.get()));
+    slabBlock(ModBlocks.WARDSTONE_SLAB.get(), blockTexture(ModBlocks.WARDSTONE.get()), blockTexture(ModBlocks.WARDSTONE.get()));
+    slabBlock(ModBlocks.WARDSTONE_BRICK_SLAB.get(), blockTexture(ModBlocks.WARDSTONE_BRICK.get()), blockTexture(ModBlocks.WARDSTONE_BRICK.get()));
+    slabBlock(ModBlocks.WARDSTONE_TILE_SLAB.get(), blockTexture(ModBlocks.WARDSTONE_TILE.get()), blockTexture(ModBlocks.WARDSTONE_TILE.get()));
     slabBlock(ModBlocks.WILDWOOD_SLAB.get(), blockTexture(ModBlocks.WILDWOOD_PLANKS.get()), blockTexture(ModBlocks.WILDWOOD_PLANKS.get()));
     fenceBlock(ModBlocks.WILDWOOD_FENCE.get(), blockTexture(ModBlocks.WILDWOOD_PLANKS.get()));
     fenceGateBlock(ModBlocks.WILDWOOD_GATE.get(), blockTexture(ModBlocks.WILDWOOD_PLANKS.get()));
@@ -89,17 +88,17 @@ public final class RootsBlockStateProvider extends BlockStateProvider {
     buttonBlock(ModBlocks.RUNESTONE_BRICK_BUTTON.get(), blockTexture(ModBlocks.RUNESTONE_BRICK.get()));
     buttonBlock(ModBlocks.MOSSY_RUNESTONE_BUTTON.get(), blockTexture(ModBlocks.MOSSY_RUNESTONE.get()));
     buttonBlock(ModBlocks.RUNESTONE_TILE_BUTTON.get(), blockTexture(ModBlocks.RUNESTONE_TILE.get()));
-    buttonBlock(ModBlocks.RUNED_BUTTON.get(), blockTexture(ModBlocks.RUNED_OBSIDIAN.get()));
-    buttonBlock(ModBlocks.RUNED_BRICK_BUTTON.get(), blockTexture(ModBlocks.RUNED_BRICK.get()));
-    buttonBlock(ModBlocks.RUNED_TILE_BUTTON.get(), blockTexture(ModBlocks.RUNED_TILE.get()));
+    buttonBlock(ModBlocks.WARDSTONE_BUTTON.get(), blockTexture(ModBlocks.WARDSTONE.get()));
+    buttonBlock(ModBlocks.WARDSTONE_BRICK_BUTTON.get(), blockTexture(ModBlocks.WARDSTONE_BRICK.get()));
+    buttonBlock(ModBlocks.WARDSTONE_TILE_BUTTON.get(), blockTexture(ModBlocks.WARDSTONE_TILE.get()));
     buttonBlock(ModBlocks.WILDWOOD_BUTTON.get(), blockTexture(ModBlocks.WILDWOOD_PLANKS.get()));
     pressurePlateBlock(ModBlocks.RUNESTONE_PRESSURE_PLATE.get(), blockTexture(ModBlocks.RUNESTONE.get()));
     pressurePlateBlock(ModBlocks.RUNESTONE_BRICK_PRESSURE_PLATE.get(), blockTexture(ModBlocks.RUNESTONE_BRICK.get()));
     pressurePlateBlock(ModBlocks.MOSSY_RUNESTONE_PRESSURE_PLATE.get(), blockTexture(ModBlocks.MOSSY_RUNESTONE.get()));
     pressurePlateBlock(ModBlocks.RUNESTONE_TILE_PRESSURE_PLATE.get(), blockTexture(ModBlocks.RUNESTONE_TILE.get()));
-    pressurePlateBlock(ModBlocks.RUNED_PRESSURE_PLATE.get(), blockTexture(ModBlocks.RUNED_OBSIDIAN.get()));
-    pressurePlateBlock(ModBlocks.RUNED_BRICK_PRESSURE_PLATE.get(), blockTexture(ModBlocks.RUNED_BRICK.get()));
-    pressurePlateBlock(ModBlocks.RUNED_TILE_PRESSURE_PLATE.get(), blockTexture(ModBlocks.RUNED_TILE.get()));
+    pressurePlateBlock(ModBlocks.WARDSTONE_PRESSURE_PLATE.get(), blockTexture(ModBlocks.WARDSTONE.get()));
+    pressurePlateBlock(ModBlocks.WARDSTONE_BRICK_PRESSURE_PLATE.get(), blockTexture(ModBlocks.WARDSTONE_BRICK.get()));
+    pressurePlateBlock(ModBlocks.WARDSTONE_TILE_PRESSURE_PLATE.get(), blockTexture(ModBlocks.WARDSTONE_TILE.get()));
     pressurePlateBlock(ModBlocks.WILDWOOD_PRESSURE_PLATE.get(), blockTexture(ModBlocks.WILDWOOD_PLANKS.get()));
     doorBlockWithRenderType(ModBlocks.WILDWOOD_DOOR.get(), "wildwood", modLoc("block/wildwood_door_bottom"), modLoc("block/wildwood_door_top"), "translucent");
     trapdoorBlockWithRenderType(ModBlocks.WILDWOOD_TRAPDOOR.get(), "wildwood", modLoc("block/wildwood_trapdoor"), true, "translucent");
@@ -110,9 +109,9 @@ public final class RootsBlockStateProvider extends BlockStateProvider {
     wallBlock(ModBlocks.RUNESTONE_BRICK_WALL.get(), blockTexture(ModBlocks.RUNESTONE_BRICK.get()));
     wallBlock(ModBlocks.MOSSY_RUNESTONE_WALL.get(), blockTexture(ModBlocks.MOSSY_RUNESTONE.get()));
     wallBlock(ModBlocks.RUNESTONE_TILE_WALL.get(), blockTexture(ModBlocks.RUNESTONE_TILE.get()));
-    wallBlock(ModBlocks.RUNED_WALL.get(), blockTexture(ModBlocks.RUNED_OBSIDIAN.get()));
-    wallBlock(ModBlocks.RUNED_BRICK_WALL.get(), blockTexture(ModBlocks.RUNED_BRICK.get()));
-    wallBlock(ModBlocks.RUNED_TILE_WALL.get(), blockTexture(ModBlocks.RUNED_TILE.get()));
+    wallBlock(ModBlocks.WARDSTONE_WALL.get(), blockTexture(ModBlocks.WARDSTONE.get()));
+    wallBlock(ModBlocks.WARDSTONE_BRICK_WALL.get(), blockTexture(ModBlocks.WARDSTONE_BRICK.get()));
+    wallBlock(ModBlocks.WARDSTONE_TILE_WALL.get(), blockTexture(ModBlocks.WARDSTONE_TILE.get()));
     simpleBlock(ModBlocks.ELEMENTAL_SOIL.get());
     ModelFile aqueousPillar = models().cubeBottomTop(ModBlocks.AQUEOUS_SOIL.getKey().location()
         .getPath(), modLoc("block/water_soil_side"), modLoc("block/elemental_soil"), modLoc("block/water_soil_top"));
@@ -505,8 +504,8 @@ public final class RootsBlockStateProvider extends BlockStateProvider {
 
     runestonePillar(ModBlocks.TALL_RUNESTONE_PILLAR, true, RootsAPI.rl("block/runestone_pillar"));
     runestonePillar(ModBlocks.SHORT_RUNESTONE_PILLAR, false, RootsAPI.rl("block/runestone_pillar"));
-    runestonePillar(ModBlocks.TALL_RUNED_OBSIDIAN_PILLAR, true, RootsAPI.rl("block/runed_obsidian_pillar"));
-    runestonePillar(ModBlocks.SHORT_RUNED_OBSIDIAN_PILLAR, false, RootsAPI.rl("block/runed_obsidian_pillar"));
+    runestonePillar(ModBlocks.TALL_WARDSTONE_PILLAR, true, RootsAPI.rl("block/wardstone_pillar"));
+    runestonePillar(ModBlocks.SHORT_WARDSTONE_PILLAR, false, RootsAPI.rl("block/wardstone_pillar"));
 
     groveStone(ModBlocks.ANIMATE_GROVE_STONE);
     groveStone(ModBlocks.WILD_GROVE_STONE);

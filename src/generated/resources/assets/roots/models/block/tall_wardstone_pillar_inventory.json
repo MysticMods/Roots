@@ -1,0 +1,7 @@
+{
+  "parent": "roots:block/complex/tall_runestone_pillar_inventory",
+  "textures": {
+    "particle": "roots:block/wardstone_pillar",
+    "pillar": "roots:block/wardstone_pillar"
+  }
+}

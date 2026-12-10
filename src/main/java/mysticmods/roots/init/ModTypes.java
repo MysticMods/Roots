@@ -23,8 +23,8 @@ public class ModTypes {
       SoundEvents.STONE_BUTTON_CLICK_OFF,
       SoundEvents.STONE_BUTTON_CLICK_ON
   );
-  private static final BlockSetType RUNED_OBSIDIAN = new BlockSetType(
-      RootsAPI.rl("runed_obsidian").toString(),
+  private static final BlockSetType WARDSTONE = new BlockSetType(
+      RootsAPI.rl("wardstone").toString(),
       true,
       true,
       false,
@@ -41,7 +41,7 @@ public class ModTypes {
   );
 
   public static final BlockSetType RUNESTONE_SET = BlockSetType.register(RUNESTONE);
-  public static final BlockSetType RUNED_OBSIDIAN_SET = BlockSetType.register(RUNED_OBSIDIAN);
+  public static final BlockSetType WARDSTONE_SET = BlockSetType.register(WARDSTONE);
   public static final BlockSetType WILDWOOD_SET = BlockSetType.register(new BlockSetType(RootsAPI.rl("wildwood")
       .toString()));
   public static final WoodType WILDWOOD_WOOD_TYPE = WoodType.register(new WoodType(RootsAPI.rl("wildwood")

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "roots:wardstone"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "roots:wardstone_button"
+  }
+}

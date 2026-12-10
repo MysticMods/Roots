@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "roots:block/runed_brick",
-    "side": "roots:block/runed_brick",
-    "top": "roots:block/runed_brick"
-  }
-}

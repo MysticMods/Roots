@@ -369,8 +369,8 @@ public final class RootsDataGenerators {
 
                   bootstrap.register(ModConditions.TALL_RUNESTONE_PILLAR, new PillarCondition(PillarType.TALL_RUNESTONE));
                   bootstrap.register(ModConditions.SHORT_RUNESTONE_PILLAR, new PillarCondition(PillarType.SHORT_RUNESTONE));
-                  bootstrap.register(ModConditions.TALL_RUNED_OBSIDIAN_PILLAR, new PillarCondition(PillarType.TALL_RUNED_OBSIDIAN));
-                  bootstrap.register(ModConditions.SHORT_RUNED_OBSIDIAN_PILLAR, new PillarCondition(PillarType.SHORT_RUNED_OBSIDIAN));
+                  bootstrap.register(ModConditions.TALL_WARDSTONE_PILLAR, new PillarCondition(PillarType.TALL_WARDSTONE));
+                  bootstrap.register(ModConditions.SHORT_WARDSTONE_PILLAR, new PillarCondition(PillarType.SHORT_WARDSTONE));
                   bootstrap.register(ModConditions.TALL_PILLAR, new PillarCondition(PillarType.TALL));
                   bootstrap.register(ModConditions.SHORT_PILLAR, new PillarCondition(PillarType.SHORT));
                   bootstrap.register(ModConditions.ANY_PILLAR, new PillarCondition(PillarType.ANY));

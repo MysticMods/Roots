@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "roots:wardstone_slab"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_wardstone": {
+      "conditions": {
+        "items": [
+          {
+            "items": "roots:wardstone"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_wardstone"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "roots:wardstone_slab"
+    ]
+  }
+}

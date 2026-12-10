@@ -91,22 +91,22 @@ public final class RootsRecipeProvider extends RecipeProvider {
         .save(c);
 
     ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS,
-            ModBlocks.SHORT_RUNED_OBSIDIAN_PILLAR.get(), 1)
+            ModBlocks.SHORT_WARDSTONE_PILLAR.get(), 1)
         .pattern("C")
         .pattern("R")
         .pattern("R")
-        .define('C', ModBlocks.CHISELED_RUNED_OBSIDIAN.get())
-        .define('R', RootsTags.Items.RUNED_PILLARS)
-        .unlockedBy("has_chiseled_runed_obsidian", has(ModBlocks.CHISELED_RUNED_OBSIDIAN.get()))
+        .define('C', ModBlocks.CHISELED_WARDSTONE.get())
+        .define('R', RootsTags.Items.WARDED_PILLARS)
+        .unlockedBy("has_chiseled_wardstone", has(ModBlocks.CHISELED_WARDSTONE.get()))
         .save(c);
 
     ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS,
-            ModBlocks.TALL_RUNED_OBSIDIAN_PILLAR.get(), 1)
+            ModBlocks.TALL_WARDSTONE_PILLAR.get(), 1)
         .pattern("R")
         .pattern("R")
         .pattern("R")
-        .define('R', RootsTags.Items.SHORT_RUNED_OBSIDIAN_PILLARS)
-        .unlockedBy("has_short_pillar", has(ModBlocks.SHORT_RUNED_OBSIDIAN_PILLAR.get()))
+        .define('R', RootsTags.Items.SHORT_WARDSTONE_PILLARS)
+        .unlockedBy("has_short_pillar", has(ModBlocks.SHORT_WARDSTONE_PILLAR.get()))
         .save(c);
 
     ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNESTONE.get(), 3)
@@ -144,28 +144,28 @@ public final class RootsRecipeProvider extends RecipeProvider {
         .unlockedBy("has_runestone", has(ModBlocks.RUNESTONE.get()))
         .save(c, RootsAPI.rl("runestone_brick_from_runestone"));
 
-    // Grove recipe for runed obsidian
+    // Grove recipe for wardstone obsidian
 
-    ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_RUNED_OBSIDIAN.get(), 4)
+    ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_WARDSTONE.get(), 4)
         .pattern("XX")
         .pattern("XX")
-        .define('X', ModBlocks.RUNED_TILE.get())
-        .unlockedBy("has_runed_obsidian_tile", has(ModBlocks.RUNED_TILE.get()))
-        .save(c, RootsAPI.rl("chiseled_runed_obsidian_from_runed_tile"));
+        .define('X', ModBlocks.WARDSTONE_TILE.get())
+        .unlockedBy("has_wardstone_tile", has(ModBlocks.WARDSTONE_TILE.get()))
+        .save(c, RootsAPI.rl("chiseled_wardstone_from_wardstone_tile"));
 
-    ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_TILE.get(), 4)
+    ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_TILE.get(), 4)
         .pattern("XX")
         .pattern("XX")
-        .define('X', ModBlocks.RUNED_BRICK.get())
-        .unlockedBy("has_runed_obsidian_brick", has(ModBlocks.RUNED_BRICK.get()))
-        .save(c, RootsAPI.rl("runed_tile_from_runed_brick"));
+        .define('X', ModBlocks.WARDSTONE_BRICK.get())
+        .unlockedBy("has_wardstone_brick", has(ModBlocks.WARDSTONE_BRICK.get()))
+        .save(c, RootsAPI.rl("wardstone_tile_from_wardstone_brick"));
 
-    ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_BRICK.get(), 4)
+    ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_BRICK.get(), 4)
         .pattern("XX")
         .pattern("XX")
-        .define('X', ModBlocks.RUNED_OBSIDIAN.get())
-        .unlockedBy("has_runed_obsidian", has(ModBlocks.RUNED_OBSIDIAN.get()))
-        .save(c, RootsAPI.rl("runed_brick_from_runed_obsidian"));
+        .define('X', ModBlocks.WARDSTONE.get())
+        .unlockedBy("has_wardstone", has(ModBlocks.WARDSTONE.get()))
+        .save(c, RootsAPI.rl("wardstone_brick_from_wardstone"));
 
     ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RAW_SILVER_BLOCK.get(), 1)
         .pattern("XXX")
@@ -251,23 +251,23 @@ public final class RootsRecipeProvider extends RecipeProvider {
 
     stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNESTONE_TILE_STAIRS.get(), ModBlocks.RUNESTONE_TILE.get());
 
-    stairBuilder(ModBlocks.RUNED_STAIRS.get(), Ingredient.of(ModBlocks.RUNED_OBSIDIAN.get()))
-        .unlockedBy("has_runed_obsidian", has(ModBlocks.RUNED_OBSIDIAN.get()))
+    stairBuilder(ModBlocks.WARDSTONE_STAIRS.get(), Ingredient.of(ModBlocks.WARDSTONE.get()))
+        .unlockedBy("has_wardstone", has(ModBlocks.WARDSTONE.get()))
         .save(c);
 
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_STAIRS.get(), ModBlocks.RUNED_OBSIDIAN.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_STAIRS.get(), ModBlocks.WARDSTONE.get());
 
-    stairBuilder(ModBlocks.RUNED_BRICK_STAIRS.get(), Ingredient.of(ModBlocks.RUNED_BRICK.get()))
-        .unlockedBy("has_runed_brick", has(ModBlocks.RUNED_BRICK.get()))
+    stairBuilder(ModBlocks.WARDSTONE_BRICK_STAIRS.get(), Ingredient.of(ModBlocks.WARDSTONE_BRICK.get()))
+        .unlockedBy("has_wardstone_brick", has(ModBlocks.WARDSTONE_BRICK.get()))
         .save(c);
 
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_BRICK_STAIRS.get(), ModBlocks.RUNED_BRICK.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_BRICK_STAIRS.get(), ModBlocks.WARDSTONE_BRICK.get());
 
-    stairBuilder(ModBlocks.RUNED_TILE_STAIRS.get(), Ingredient.of(ModBlocks.RUNED_TILE.get()))
-        .unlockedBy("has_runed_tile", has(ModBlocks.RUNED_TILE.get()))
+    stairBuilder(ModBlocks.WARDSTONE_TILE_STAIRS.get(), Ingredient.of(ModBlocks.WARDSTONE_TILE.get()))
+        .unlockedBy("has_wardstone_tile", has(ModBlocks.WARDSTONE_TILE.get()))
         .save(c);
 
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_TILE_STAIRS.get(), ModBlocks.RUNED_TILE.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_TILE_STAIRS.get(), ModBlocks.WARDSTONE_TILE.get());
 
     stairBuilder(ModBlocks.WILDWOOD_STAIRS.get(), Ingredient.of(ModBlocks.WILDWOOD_PLANKS.get()))
         .unlockedBy("has_wildwood_planks", has(ModBlocks.WILDWOOD_PLANKS.get()))
@@ -297,23 +297,23 @@ public final class RootsRecipeProvider extends RecipeProvider {
 
     stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNESTONE_TILE_SLAB.get(), ModBlocks.RUNESTONE_TILE.get());
 
-    slabBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_SLAB.get(), Ingredient.of(ModBlocks.RUNED_OBSIDIAN.get()))
-        .unlockedBy("has_runed_obsidian", has(ModBlocks.RUNED_OBSIDIAN.get()))
+    slabBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_SLAB.get(), Ingredient.of(ModBlocks.WARDSTONE.get()))
+        .unlockedBy("has_wardstone", has(ModBlocks.WARDSTONE.get()))
         .save(c);
 
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_SLAB.get(), ModBlocks.RUNED_OBSIDIAN.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_SLAB.get(), ModBlocks.WARDSTONE.get());
 
-    slabBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_BRICK_SLAB.get(), Ingredient.of(ModBlocks.RUNED_BRICK.get()))
-        .unlockedBy("has_runed_brick", has(ModBlocks.RUNED_BRICK.get()))
+    slabBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_BRICK_SLAB.get(), Ingredient.of(ModBlocks.WARDSTONE_BRICK.get()))
+        .unlockedBy("has_wardstone_brick", has(ModBlocks.WARDSTONE_BRICK.get()))
         .save(c);
 
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_BRICK_SLAB.get(), ModBlocks.RUNED_BRICK.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_BRICK_SLAB.get(), ModBlocks.WARDSTONE_BRICK.get());
 
-    slabBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_TILE_SLAB.get(), Ingredient.of(ModBlocks.RUNED_TILE.get()))
-        .unlockedBy("has_runed_tile", has(ModBlocks.RUNED_TILE.get()))
+    slabBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_TILE_SLAB.get(), Ingredient.of(ModBlocks.WARDSTONE_TILE.get()))
+        .unlockedBy("has_wardstone_tile", has(ModBlocks.WARDSTONE_TILE.get()))
         .save(c);
 
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_TILE_SLAB.get(), ModBlocks.RUNED_TILE.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_TILE_SLAB.get(), ModBlocks.WARDSTONE_TILE.get());
 
     slabBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.WILDWOOD_SLAB.get(), Ingredient.of(ModBlocks.WILDWOOD_PLANKS.get()))
         .unlockedBy("has_wildwood_planks", has(ModBlocks.WILDWOOD_PLANKS.get()))
@@ -351,23 +351,23 @@ public final class RootsRecipeProvider extends RecipeProvider {
 
     stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.MOSSY_RUNESTONE_BUTTON.get(), ModBlocks.MOSSY_RUNESTONE.get());
 
-    buttonBuilder(ModBlocks.RUNED_BUTTON.get(), Ingredient.of(ModBlocks.RUNED_OBSIDIAN.get()))
-        .unlockedBy("has_runed_obsidian", has(ModBlocks.RUNED_OBSIDIAN.get()))
+    buttonBuilder(ModBlocks.WARDSTONE_BUTTON.get(), Ingredient.of(ModBlocks.WARDSTONE.get()))
+        .unlockedBy("has_wardstone", has(ModBlocks.WARDSTONE.get()))
         .save(c);
 
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_BUTTON.get(), ModBlocks.RUNED_OBSIDIAN.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_BUTTON.get(), ModBlocks.WARDSTONE.get());
 
-    buttonBuilder(ModBlocks.RUNED_BRICK_BUTTON.get(), Ingredient.of(ModBlocks.RUNED_BRICK.get()))
-        .unlockedBy("has_runed_brick", has(ModBlocks.RUNED_BRICK.get()))
+    buttonBuilder(ModBlocks.WARDSTONE_BRICK_BUTTON.get(), Ingredient.of(ModBlocks.WARDSTONE_BRICK.get()))
+        .unlockedBy("has_wardstone_brick", has(ModBlocks.WARDSTONE_BRICK.get()))
         .save(c);
 
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_BRICK_BUTTON.get(), ModBlocks.RUNED_BRICK.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_BRICK_BUTTON.get(), ModBlocks.WARDSTONE_BRICK.get());
 
-    buttonBuilder(ModBlocks.RUNED_TILE_BUTTON.get(), Ingredient.of(ModBlocks.RUNED_TILE.get()))
-        .unlockedBy("has_runed_tile", has(ModBlocks.RUNED_TILE.get()))
+    buttonBuilder(ModBlocks.WARDSTONE_TILE_BUTTON.get(), Ingredient.of(ModBlocks.WARDSTONE_TILE.get()))
+        .unlockedBy("has_wardstone_tile", has(ModBlocks.WARDSTONE_TILE.get()))
         .save(c);
 
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_TILE_BUTTON.get(), ModBlocks.RUNED_TILE.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_TILE_BUTTON.get(), ModBlocks.WARDSTONE_TILE.get());
 
     buttonBuilder(ModBlocks.WILDWOOD_BUTTON.get(), Ingredient.of(ModBlocks.WILDWOOD_PLANKS.get()))
         .unlockedBy("has_wildwood_planks", has(ModBlocks.WILDWOOD_PLANKS.get()))
@@ -377,9 +377,9 @@ public final class RootsRecipeProvider extends RecipeProvider {
     pressurePlate(c, ModBlocks.RUNESTONE_BRICK_PRESSURE_PLATE.get(), ModBlocks.RUNESTONE_BRICK.get());
     pressurePlate(c, ModBlocks.RUNESTONE_TILE_PRESSURE_PLATE.get(), ModBlocks.RUNESTONE_TILE.get());
     pressurePlate(c, ModBlocks.MOSSY_RUNESTONE_PRESSURE_PLATE.get(), ModBlocks.MOSSY_RUNESTONE.get());
-    pressurePlate(c, ModBlocks.RUNED_PRESSURE_PLATE.get(), ModBlocks.RUNED_OBSIDIAN.get());
-    pressurePlate(c, ModBlocks.RUNED_BRICK_PRESSURE_PLATE.get(), ModBlocks.RUNED_BRICK.get());
-    pressurePlate(c, ModBlocks.RUNED_TILE_PRESSURE_PLATE.get(), ModBlocks.RUNED_TILE.get());
+    pressurePlate(c, ModBlocks.WARDSTONE_PRESSURE_PLATE.get(), ModBlocks.WARDSTONE.get());
+    pressurePlate(c, ModBlocks.WARDSTONE_BRICK_PRESSURE_PLATE.get(), ModBlocks.WARDSTONE_BRICK.get());
+    pressurePlate(c, ModBlocks.WARDSTONE_TILE_PRESSURE_PLATE.get(), ModBlocks.WARDSTONE_TILE.get());
     pressurePlate(c, ModBlocks.WILDWOOD_PRESSURE_PLATE.get(), ModBlocks.WILDWOOD_PLANKS.get());
 
     doorBuilder(ModBlocks.WILDWOOD_DOOR.get(), Ingredient.of(ModBlocks.WILDWOOD_PLANKS.get()))
@@ -415,17 +415,17 @@ public final class RootsRecipeProvider extends RecipeProvider {
 
     stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.MOSSY_RUNESTONE_WALL.get(), ModBlocks.MOSSY_RUNESTONE.get());
 
-    wall(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_WALL.get(), ModBlocks.RUNED_OBSIDIAN.get());
+    wall(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_WALL.get(), ModBlocks.WARDSTONE.get());
 
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_WALL.get(), ModBlocks.RUNED_OBSIDIAN.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_WALL.get(), ModBlocks.WARDSTONE.get());
 
-    wall(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_BRICK_WALL.get(), ModBlocks.RUNED_BRICK.get());
+    wall(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_BRICK_WALL.get(), ModBlocks.WARDSTONE_BRICK.get());
 
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_BRICK_WALL.get(), ModBlocks.RUNED_BRICK.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_BRICK_WALL.get(), ModBlocks.WARDSTONE_BRICK.get());
 
-    wall(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_TILE_WALL.get(), ModBlocks.RUNED_TILE.get());
+    wall(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_TILE_WALL.get(), ModBlocks.WARDSTONE_TILE.get());
 
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_TILE_WALL.get(), ModBlocks.RUNED_TILE.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_TILE_WALL.get(), ModBlocks.WARDSTONE_TILE.get());
 
     stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNESTONE_BRICK.get(), ModBlocks.RUNESTONE.get());
     stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNESTONE_TILE.get(), ModBlocks.RUNESTONE.get());
@@ -444,21 +444,21 @@ public final class RootsRecipeProvider extends RecipeProvider {
     stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNESTONE_TILE.get(), ModBlocks.CHISELED_RUNESTONE.get());
 
     // Runed obsidian
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_BRICK.get(), ModBlocks.RUNED_OBSIDIAN.get());
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_TILE.get(), ModBlocks.RUNED_OBSIDIAN.get());
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_RUNED_OBSIDIAN.get(), ModBlocks.RUNED_OBSIDIAN.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_BRICK.get(), ModBlocks.WARDSTONE.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_TILE.get(), ModBlocks.WARDSTONE.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_WARDSTONE.get(), ModBlocks.WARDSTONE.get());
 
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_OBSIDIAN.get(), ModBlocks.RUNED_BRICK.get());
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_TILE.get(), ModBlocks.RUNED_BRICK.get());
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_RUNED_OBSIDIAN.get(), ModBlocks.RUNED_BRICK.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE.get(), ModBlocks.WARDSTONE_BRICK.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_TILE.get(), ModBlocks.WARDSTONE_BRICK.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_WARDSTONE.get(), ModBlocks.WARDSTONE_BRICK.get());
 
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_OBSIDIAN.get(), ModBlocks.RUNED_TILE.get());
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_BRICK.get(), ModBlocks.RUNED_TILE.get());
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_RUNED_OBSIDIAN.get(), ModBlocks.RUNED_TILE.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE.get(), ModBlocks.WARDSTONE_TILE.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_BRICK.get(), ModBlocks.WARDSTONE_TILE.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.CHISELED_WARDSTONE.get(), ModBlocks.WARDSTONE_TILE.get());
 
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_OBSIDIAN.get(), ModBlocks.CHISELED_RUNED_OBSIDIAN.get());
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_BRICK.get(), ModBlocks.CHISELED_RUNED_OBSIDIAN.get());
-    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RUNED_TILE.get(), ModBlocks.CHISELED_RUNED_OBSIDIAN.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE.get(), ModBlocks.CHISELED_WARDSTONE.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_BRICK.get(), ModBlocks.CHISELED_WARDSTONE.get());
+    stonecutterResultFromBase(c, RecipeCategory.BUILDING_BLOCKS, ModBlocks.WARDSTONE_TILE.get(), ModBlocks.CHISELED_WARDSTONE.get());
 
     ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.WILDWOOD_CHEST.get())
         .pattern("WPW")
@@ -500,8 +500,8 @@ public final class RootsRecipeProvider extends RecipeProvider {
         .pattern("RRR")
         .pattern(" R ")
         .pattern("RRR")
-        .define('R', RootsTags.Items.RUNED_OBSIDIAN)
-        .unlockedBy("has_runed_obsidian", has(RootsTags.Items.RUNED_OBSIDIAN))
+        .define('R', RootsTags.Items.WARDSTONE)
+        .unlockedBy("has_wardstone", has(RootsTags.Items.WARDSTONE))
         .save(c);
 
     ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.GROVE_CRAFTER.get())
@@ -567,17 +567,17 @@ public final class RootsRecipeProvider extends RecipeProvider {
         .pattern("RRR")
         .define('L', ItemTags.LOGS)
         .define('C', ItemTags.COALS)
-        .define('R', RootsTags.Items.RUNED_OBSIDIAN)
-        .unlockedBy("has_runestone", has(RootsTags.Items.RUNED_OBSIDIAN))
+        .define('R', RootsTags.Items.WARDSTONE)
+        .unlockedBy("has_runestone", has(RootsTags.Items.WARDSTONE))
         .save(c);
 
     ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.REINFORCED_PYRE.get())
         .pattern("XXX")
         .pattern("XCX")
         .pattern("XXX")
-        .define('X', RootsTags.Items.RUNED_OBSIDIAN)
+        .define('X', RootsTags.Items.WARDSTONE)
         .define('C', ModBlocks.PYRE.get())
-        .unlockedBy("has_runed_obsidian", has(RootsTags.Items.RUNED_OBSIDIAN))
+        .unlockedBy("has_wardstone", has(RootsTags.Items.WARDSTONE))
         .save(c, RootsAPI.rl("reinforced_pyre_from_pyre"));
 
     ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModBlocks.SOUL_PYRE.get())
@@ -591,9 +591,9 @@ public final class RootsRecipeProvider extends RecipeProvider {
         .pattern("XXX")
         .pattern("XCX")
         .pattern("XXX")
-        .define('X', RootsTags.Items.RUNED_OBSIDIAN)
+        .define('X', RootsTags.Items.WARDSTONE)
         .define('C', ModBlocks.SOUL_PYRE.get())
-        .unlockedBy("has_runed_obsidian", has(RootsTags.Items.RUNED_OBSIDIAN))
+        .unlockedBy("has_wardstone", has(RootsTags.Items.WARDSTONE))
         .save(c, RootsAPI.rl("reinforced_soul_pyre_from_soul_pyre"));
 
     ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.REINFORCED_SOUL_PYRE.get())
@@ -601,8 +601,8 @@ public final class RootsRecipeProvider extends RecipeProvider {
         .pattern("RRR")
         .define('L', ItemTags.LOGS)
         .define('C', ItemTags.SOUL_FIRE_BASE_BLOCKS)
-        .define('R', RootsTags.Items.RUNED_OBSIDIAN)
-        .unlockedBy("has_runestone", has(RootsTags.Items.RUNED_OBSIDIAN))
+        .define('R', RootsTags.Items.WARDSTONE)
+        .unlockedBy("has_runestone", has(RootsTags.Items.WARDSTONE))
         .unlockedBy("has_soul_fire_base_blocks", has(ItemTags.SOUL_FIRE_BASE_BLOCKS))
         .save(c);
 
@@ -871,19 +871,19 @@ public final class RootsRecipeProvider extends RecipeProvider {
     saver.save(GroveRecipe.Builder.create()
         .build(groveRunestoneBuilder.multiplty(10)), c, RootsAPI.rl("grove/runestone_10"));
 
-    BaseRecipeData.Builder runedObsidianBuilder = BaseRecipeData.Builder.create()
+    BaseRecipeData.Builder wardstoneObsidianBuilder = BaseRecipeData.Builder.create()
         .requires(RootsTags.Items.RUNESTONE)
         .requires(RootsTags.Items.RUNESTONE)
         .requires(RootsTags.Items.RUNESTONE)
         .requires(Tags.Items.OBSIDIANS)
         .condition(conditionLookup.getOrThrow(ModConditions.ANY_GROVE_STONE_ACTIVE))
-        .result(ModBlocks.RUNED_OBSIDIAN, 4);
+        .result(ModBlocks.WARDSTONE, 4);
 
     saver = RecipeSaver.saver().unlockedBy("has_runestone", has(RootsTags.Items.RUNESTONE))
         .unlockedBy("has_obsidian", has(Tags.Items.OBSIDIANS));
-    saver.save(GroveRecipe.Builder.create().build(runedObsidianBuilder), c, RootsAPI.rl("grove/runed_obsidian_4"));
+    saver.save(GroveRecipe.Builder.create().build(wardstoneObsidianBuilder), c, RootsAPI.rl("grove/wardstone_4"));
     saver.save(GroveRecipe.Builder.create()
-        .build(runedObsidianBuilder.multiplty(2)), c, RootsAPI.rl("grove/runed_obsidian_8"));
+        .build(wardstoneObsidianBuilder.multiplty(2)), c, RootsAPI.rl("grove/wardstone_8"));
 
     saver = RecipeSaver.saver().unlockedBy("has_sugar_cane", has(Tags.Items.CROPS_SUGAR_CANE));
     MortarRecipe.Builder mortarbuilder = MortarRecipe.Builder.create().times(5);

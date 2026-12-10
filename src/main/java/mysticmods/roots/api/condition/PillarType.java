@@ -21,8 +21,8 @@ import java.util.function.IntFunction;
 public record PillarType(String name, TagKey<Block> pillar, PillarHeight height, TagKey<Item> itemTag) {
   public static final PillarType TALL_RUNESTONE = new PillarType("tall_runestone", RootsTags.Blocks.TALL_RUNESTONE_PILLARS, PillarHeight.TALL, RootsTags.Items.TALL_RUNESTONE_PILLARS);
   public static final PillarType SHORT_RUNESTONE = new PillarType("short_runestone", RootsTags.Blocks.SHORT_RUNESTONE_PILLARS, PillarHeight.SHORT, RootsTags.Items.SHORT_RUNESTONE_PILLARS);
-  public static final PillarType TALL_RUNED_OBSIDIAN = new PillarType("tall_runed_obsidian", RootsTags.Blocks.TALL_RUNED_OBSIDIAN_PILLARS, PillarHeight.TALL, RootsTags.Items.TALL_RUNED_OBSIDIAN_PILLARS);
-  public static final PillarType SHORT_RUNED_OBSIDIAN = new PillarType("short_runestone", RootsTags.Blocks.SHORT_RUNED_OBSIDIAN_PILLARS, PillarHeight.SHORT, RootsTags.Items.SHORT_RUNED_OBSIDIAN_PILLARS);
+  public static final PillarType TALL_WARDSTONE = new PillarType("tall_wardstone", RootsTags.Blocks.TALL_WARDSTONE_PILLARS, PillarHeight.TALL, RootsTags.Items.TALL_WARDSTONE_PILLARS);
+  public static final PillarType SHORT_WARDSTONE = new PillarType("short_runestone", RootsTags.Blocks.SHORT_WARDSTONE_PILLARS, PillarHeight.SHORT, RootsTags.Items.SHORT_WARDSTONE_PILLARS);
   public static final PillarType TALL = new PillarType("tall", RootsTags.Blocks.TALL_PILLARS, PillarHeight.TALL, RootsTags.Items.TALL_PILLARS);
   public static final PillarType SHORT = new PillarType("short", RootsTags.Blocks.SHORT_PILLARS, PillarHeight.SHORT, RootsTags.Items.SHORT_PILLARS);
   public static final PillarType ANY = new PillarType("any", RootsTags.Blocks.PILLARS, PillarHeight.ANY, RootsTags.Items.PILLARS);

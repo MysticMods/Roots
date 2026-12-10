@@ -71,7 +71,7 @@ public class RootsTags {
     public static final TagKey<Block> TYPED_ELEMENTAL_SOIL = modTag("soils/typed_elemental");
     public static final TagKey<Block> ELEMENTAL_SOIL = modTag("soils/elemental");
 
-    public static final TagKey<Block> RUNED_OBSIDIAN = modTag("runed_obsidian");
+    public static final TagKey<Block> WARDSTONE = modTag("wardstone");
     public static final TagKey<Block> RUNESTONE = modTag("runestone");
     public static final TagKey<Block> WILDWOOD_LOGS = modTag("logs/wildwood");
     public static final TagKey<Block> WILDWOOD_PLANKS = modTag("planks/wildwood");
@@ -153,9 +153,9 @@ public class RootsTags {
     public static final TagKey<Block> TALL_RUNESTONE_PILLARS = modTag("pillars/runestone/tall");
     public static final TagKey<Block> SHORT_RUNESTONE_PILLARS = modTag("pillars/runestone/short");
     public static final TagKey<Block> RUNESTONE_PILLARS = modTag("pillars/runestone");
-    public static final TagKey<Block> RUNED_OBSIDIAN_PILLARS = modTag("pillars/runed_obsidian");
-    public static final TagKey<Block> SHORT_RUNED_OBSIDIAN_PILLARS = modTag("pillars/runed_obsidian/short");
-    public static final TagKey<Block> TALL_RUNED_OBSIDIAN_PILLARS = modTag("pillars/runed_obsidian/tall");
+    public static final TagKey<Block> WARDSTONE_PILLARS = modTag("pillars/wardstone");
+    public static final TagKey<Block> SHORT_WARDSTONE_PILLARS = modTag("pillars/wardstone/short");
+    public static final TagKey<Block> TALL_WARDSTONE_PILLARS = modTag("pillars/wardstone/tall");
     public static final TagKey<Block> TALL_PILLARS = modTag("pillars/tall");
     public static final TagKey<Block> SHORT_PILLARS = modTag("pillars/short");
     public static final TagKey<Block> PILLARS = modTag("pillars");
@@ -319,7 +319,7 @@ public class RootsTags {
     public static final TagKey<Item> FIRE_SOIL = modTag("soils/fire");
     public static final TagKey<Item> BASE_ELEMENTAL_SOIL = modTag("soils/base");
     public static final TagKey<Item> ELEMENTAL_SOIL = modTag("soils/elemental");
-    public static final TagKey<Item> RUNED_OBSIDIAN = modTag("runed_obsidian");
+    public static final TagKey<Item> WARDSTONE = modTag("wardstone");
     public static final TagKey<Item> RUNESTONE = modTag("runestone");
     public static final TagKey<Item> WILDWOOD_LOGS = modTag("logs/wildwood");
     public static final TagKey<Item> WILDWOOD_PLANKS = modTag("planks/wildwood");
@@ -405,15 +405,15 @@ public class RootsTags {
     // Capstones etc
     public static final TagKey<Item> RUNE_CAPSTONES = modTag("capstones/runes/rune");
     public static final TagKey<Item> RUNE_PILLARS = modTag("pillars/runes/rune");
-    public static final TagKey<Item> RUNED_CAPSTONES = modTag("capstones/runes/runed");
-    public static final TagKey<Item> RUNED_PILLARS = modTag("pillars/runes/runed");
+    public static final TagKey<Item> WARDED_CAPSTONES = modTag("capstones/runes/wardstone");
+    public static final TagKey<Item> WARDED_PILLARS = modTag("pillars/runes/wardstone");
 
     public static final TagKey<Item> TALL_RUNESTONE_PILLARS = modTag("pillars/runestone/tall");
     public static final TagKey<Item> SHORT_RUNESTONE_PILLARS = modTag("pillars/runestone/short");
     public static final TagKey<Item> RUNESTONE_PILLARS = modTag("pillars/runestone");
-    public static final TagKey<Item> RUNED_OBSIDIAN_PILLARS = modTag("pillars/runed_obsidian");
-    public static final TagKey<Item> SHORT_RUNED_OBSIDIAN_PILLARS = modTag("pillars/runed_obsidian/short");
-    public static final TagKey<Item> TALL_RUNED_OBSIDIAN_PILLARS = modTag("pillars/runed_obsidian/tall");
+    public static final TagKey<Item> WARDSTONE_PILLARS = modTag("pillars/wardstone");
+    public static final TagKey<Item> SHORT_WARDSTONE_PILLARS = modTag("pillars/wardstone/short");
+    public static final TagKey<Item> TALL_WARDSTONE_PILLARS = modTag("pillars/wardstone/tall");
     public static final TagKey<Item> TALL_PILLARS = modTag("pillars/tall");
     public static final TagKey<Item> SHORT_PILLARS = modTag("pillars/short");
     public static final TagKey<Item> PILLARS = modTag("pillars");
