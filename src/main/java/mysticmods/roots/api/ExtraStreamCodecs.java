@@ -4,6 +4,8 @@ import com.mojang.datafixers.util.Function10;
 import com.mojang.datafixers.util.Function7;
 import com.mojang.datafixers.util.Function8;
 import com.mojang.datafixers.util.Function9;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 import io.netty.buffer.ByteBuf;
 import mysticmods.roots.api.grove.Grove;
 import mysticmods.roots.api.herb.Herb;
@@ -24,6 +26,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.Optional;
 import java.util.function.Function;
 
 public class ExtraStreamCodecs {
@@ -209,5 +212,18 @@ public class ExtraStreamCodecs {
 
   public static <T> StreamCodec<ByteBuf, TagKey<T>> tagStreamCodec(ResourceKey<Registry<T>> registry) {
     return ResourceLocation.STREAM_CODEC.map(o -> TagKey.create(registry, o), TagKey::location);
+  }
+
+  public static <E> StreamCodec<ByteBuf, E> rlStreamResolver(final Function<E, ResourceLocation> toRl, final Function<ResourceLocation, E> fromRl) {
+    return ResourceLocation.STREAM_CODEC.map(fromRl, toRl);
+  }
+
+  public static <E> Codec<E> rlResolver(final Function<E, ResourceLocation> toRl, final Function<ResourceLocation, E> fromRl) {
+    return ResourceLocation.CODEC.flatXmap(
+        name -> Optional.ofNullable(fromRl.apply(name)).map(DataResult::success)
+            .orElseGet(() -> DataResult.error(() -> "Unknown element name:" + name)),
+        e -> Optional.ofNullable(toRl.apply(e)).map(DataResult::success)
+            .orElseGet(() -> DataResult.error(() -> "Element with unknown name: " + e))
+    );
   }
 }
