@@ -15,6 +15,7 @@ import mysticmods.roots.network.client.fx.screen.DesaturateScreenFXPacket;
 import mysticmods.roots.network.client.fx.screen.SaturateScreenFXPacket;
 import mysticmods.roots.network.client.light_drifter.ClientboundLightDrifterSyncPacket;
 import mysticmods.roots.network.client.light_drifter.ClientboundStopPlayerMovementPacket;
+import mysticmods.roots.network.client.recipe.ClientboundRecipeFailure;
 import mysticmods.roots.network.client.snapshot.ClientboundEntitySnapshotSyncPacket;
 import mysticmods.roots.network.client.staff.ClientboundOpenLibraryPacket;
 import mysticmods.roots.network.client.staff.ClientboundRefreshModifierScreenPacket;
@@ -119,6 +120,7 @@ public class PacketHandler {
     registrar.play(ClientboundReputationAlertPacket.TYPE, ClientboundReputationAlertPacket.CODEC);
     registrar.play(GrovePowerFXPacket.TYPE, GrovePowerFXPacket.STREAM_CODEC);
     registrar.play(ClientboundNotifyKeybind.TYPE, ClientboundNotifyKeybind.CODEC);
+    registrar.play(ClientboundRecipeFailure.TYPE, ClientboundRecipeFailure.CODEC);
   }
 
   protected record PacketRegistrar(PayloadRegistrar registrar, boolean toServer) {

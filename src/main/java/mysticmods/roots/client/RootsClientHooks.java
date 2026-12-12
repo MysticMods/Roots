@@ -5,6 +5,7 @@ import mysticmods.roots.api.RootsAPI;
 import mysticmods.roots.api.attachment.*;
 import mysticmods.roots.api.grove.Grove;
 import mysticmods.roots.api.herb.Herb;
+import mysticmods.roots.api.recipe.failure.RecipeFailure;
 import mysticmods.roots.api.registry.RootsRegistries;
 import mysticmods.roots.client.gui.layer.HerbOverlay;
 import mysticmods.roots.client.gui.layer.ReputationOverlay;
@@ -427,5 +428,9 @@ public class RootsClientHooks {
       Minecraft mc = Minecraft.getInstance();
       mc.getToasts().addToast(new KeybindItemToast(item));
     }
+  }
+
+  public static void notifyRecipeFailed(RecipeFailure failure) {
+    
   }
 }
