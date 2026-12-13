@@ -1351,10 +1351,11 @@ public final class RootsRecipeProvider extends RecipeProvider {
             .requires(Tags.Items.RAW_MATERIALS_IRON)
             .result(ModItems.STALICRIPE, 2)), c, RootsAPI.rl("pyre/stalicripe"));
 
-    RecipeSaver.saver().unlockedBy("has_spider_eye", has(Items.SPIDER_EYE)).save(MortarRecipe.Builder.create().actions(5)
-        .build(BaseRecipeData.Builder.create().requires(Items.ROTTEN_FLESH).requires(RootsTags.Items.BAFFLECAP_HERB)
-            .requires(RootsTags.Items.RUNIC_DUST).requires(RootsTags.Items.EYES).requires(ItemTags.WOOL)
-            .unlocks(Unlock.spell(ModSpells.ACID_CLOUD))), c, RootsAPI.rl("spell/acid_cloud"));
+    RecipeSaver.saver().unlockedBy("has_spider_eye", has(Items.SPIDER_EYE))
+        .save(MortarRecipe.Builder.create().actions(5)
+            .build(BaseRecipeData.Builder.create().requires(Items.ROTTEN_FLESH).requires(RootsTags.Items.BAFFLECAP_HERB)
+                .requires(RootsTags.Items.RUNIC_DUST).requires(RootsTags.Items.EYES).requires(ItemTags.WOOL)
+                .unlocks(Unlock.spell(ModSpells.ACID_CLOUD))), c, RootsAPI.rl("spell/acid_cloud"));
 
     RecipeSaver.saver().unlockedBy("has_glow_berry", has(Items.GLOW_BERRIES))
         .save(MortarRecipe.Builder.create().actions(5)
@@ -2356,6 +2357,55 @@ public final class RootsRecipeProvider extends RecipeProvider {
     cordial(c, ModItems.CACTUS_SYRUP, Tags.Items.CROPS_CACTUS, 4);
 
     // New fungal transmuter recipes
+    RecipeSaver.saver().unlockedBy("has_grove_moss", has(RootsTags.Items.GROVE_MOSS_CROP))
+        .save(
+            TransmutationRecipe.create().build(BaseRecipeData.Builder.create()
+                .result(new ItemStack(Items.GREEN_DYE))
+                .requires(RootsTags.Items.GROVE_MOSS_CROP)
+                .requires(RootsTags.Groves.FUNGAL, 200, 1)
+            ), c, RootsAPI.rl("transmute/grove_moss_to_green_dye")
+        );
+
+    RecipeSaver.saver().unlockedBy("has_green_dye", has(Items.GREEN_DYE))
+        .save(
+            TransmutationRecipe.create().build(BaseRecipeData.Builder.create()
+                .result(new ItemStack(Items.POISONOUS_POTATO))
+                .requires(Items.GREEN_DYE)
+                .requires(Items.POTATO)
+                .requires(RootsTags.Groves.FUNGAL, 500, 1)
+            ), c, RootsAPI.rl("transmute/green_potato")
+        );
+
+    RecipeSaver.saver().unlockedBy("has_blaze_powder", has(Items.BLAZE_POWDER))
+        .save(
+            TransmutationRecipe.create().build(BaseRecipeData.Builder.create()
+                .result(new ItemStack(Items.BLAZE_ROD))
+                .requires(Tags.Items.RODS_WOODEN)
+                .requires(Items.BLAZE_POWDER)
+                .requires(Items.BLAZE_POWDER)
+                .requires(Items.BLAZE_POWDER)
+                .requires(Items.BLAZE_POWDER)
+                .requires(Items.BLAZE_POWDER)
+                .requires(Items.BLAZE_POWDER)
+                .requires(RootsTags.Groves.FUNGAL, 500, 1)
+            ), c, RootsAPI.rl("transmute/blaze_rod")
+        );
+
+    RecipeSaver.saver().unlockedBy("has_green_dye", has(Items.GREEN_DYE))
+        .save(
+            TransmutationRecipe.create().build(BaseRecipeData.Builder.create()
+                .result(new ItemStack(Items.BAMBOO))
+                .requires(Items.GREEN_DYE)
+                .requires(Items.STICK)
+                .requires(Items.STICK)
+                .requires(Items.STICK)
+                .requires(Items.STICK)
+                .requires(Items.STICK)
+                .requires(RootsTags.Groves.FUNGAL, 1000, 1)
+            ), c, RootsAPI.rl("transmute/bamboo_from_sticks")
+        );
+
+
     RecipeSaver.saver().unlockedBy("has_charcoal", has(Items.CHARCOAL))
         .save(
             TransmutationRecipe.create().build(BaseRecipeData.Builder.create()

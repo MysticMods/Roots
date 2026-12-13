@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has the recipe": {
+      "conditions": {
+        "recipe": "roots:transmute/grove_moss_to_green_dye"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_grove_moss": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#roots:crops/grove_moss"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has the recipe",
+      "has_grove_moss"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "roots:transmute/grove_moss_to_green_dye"
+    ]
+  }
+}
