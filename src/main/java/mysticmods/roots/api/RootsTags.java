@@ -599,6 +599,8 @@ public class RootsTags {
     public static final TagKey<EntityType<?>> TAMEABLE = modTag("tameable");
     public static final TagKey<EntityType<?>> UNTAMEABLE_ANIMALS = modTag("untameable_animals");
 
+    public static final TagKey<EntityType<?>> HAS_HEAD_ADDITIONAL_DROP = modTag("add_head_drops");
+
     static TagKey<EntityType<?>> modTag(String name) {
       return TagKey.create(Registries.ENTITY_TYPE, RootsAPI.rl(name));
     }

@@ -1,0 +1,16 @@
+{
+  "values": [
+    "minecraft:enderman",
+    "minecraft:vindicator",
+    "minecraft:evoker",
+    "minecraft:bogged",
+    "minecraft:stray",
+    "minecraft:witch",
+    "minecraft:pillager",
+    "minecraft:illusioner",
+    "minecraft:piglin_brute",
+    "minecraft:villager",
+    "minecraft:wandering_trader",
+    "minecraft:iron_golem"
+  ]
+}

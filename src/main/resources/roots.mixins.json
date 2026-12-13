@@ -50,7 +50,11 @@
     "action.MixinCow$MilkCowAction",
     "action.MixinCuredZombieVillagerTrigger$CureVillagerAction",
     "action.MixinMushroomCow$MilkCowAction",
-    "action.MixinPiglinAi$TradeAction"
+    "action.MixinPiglinAi$TradeAction",
+    "head.MixinDrowned$DropHead",
+    "head.MixinHusk$DropHead",
+    "head.MixinZombieVillager$DropHead",
+    "head.MixinZombifiedPiglin$DropHead"
   ],
   "client": [
     "accessor.AccessorMixinSkullBlockRenderer",

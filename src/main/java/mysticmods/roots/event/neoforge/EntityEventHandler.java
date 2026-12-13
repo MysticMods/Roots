@@ -15,6 +15,7 @@ import mysticmods.roots.init.*;
 import mysticmods.roots.integration.IntegrationUtil;
 import mysticmods.roots.item.PouchItem;
 import mysticmods.roots.mixin.accessor.AccessorMixinAbstractArrow;
+import mysticmods.roots.mixin.accessor.AccessorMixinLivingEntity;
 import mysticmods.roots.network.client.ClientboundPouchPickUpHerbPacket;
 import mysticmods.roots.network.client.ClientboundSyncGeasPacket;
 import mysticmods.roots.network.client.fx.AlertnessFXPacket;
@@ -39,16 +40,21 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.ProjectileDeflection;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.bus.api.EventPriority;
@@ -65,7 +71,9 @@ import net.neoforged.neoforge.event.village.VillagerTradesEvent;
 import net.neoforged.neoforge.event.village.WandererTradesEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 
 @EventBusSubscriber(modid = RootsAPI.MODID)
@@ -582,6 +590,58 @@ public class EntityEventHandler {
         projectile.discard();
       }
       event.setCanceled(true);
+    }
+  }
+
+  private static final Map<EntityType<?>, Item> ENTITY_TO_HEAD_MAP = new HashMap<>();
+
+  @SubscribeEvent
+  public static void onLivingDrops(LivingDropsEvent event) {
+    if (ENTITY_TO_HEAD_MAP.isEmpty()) {
+      ENTITY_TO_HEAD_MAP.put(EntityType.HUSK, ModItems.HUSK_HEAD.get());
+      ENTITY_TO_HEAD_MAP.put(EntityType.DROWNED, ModItems.DROWNED_HEAD.get());
+      ENTITY_TO_HEAD_MAP.put(EntityType.ZOMBIE_VILLAGER, ModItems.ZOMBIE_VILLAGER_HEAD.get());
+      ENTITY_TO_HEAD_MAP.put(EntityType.ZOMBIFIED_PIGLIN, ModItems.ZOMBIFIED_PIGLIN_HEAD.get());
+      ENTITY_TO_HEAD_MAP.put(EntityType.ENDERMAN, ModItems.ENDERMAN_HEAD.get());
+      ENTITY_TO_HEAD_MAP.put(EntityType.BOGGED, ModItems.BOGGED_SKULL.get());
+      ENTITY_TO_HEAD_MAP.put(EntityType.STRAY, ModItems.STRAY_SKULL.get());
+      ENTITY_TO_HEAD_MAP.put(EntityType.WITCH, ModItems.WITCH_HEAD.get());
+      ENTITY_TO_HEAD_MAP.put(EntityType.PILLAGER, ModItems.PILLAGER_HEAD.get());
+      ENTITY_TO_HEAD_MAP.put(EntityType.ILLUSIONER, ModItems.ILLUSIONER_HEAD.get());
+      ENTITY_TO_HEAD_MAP.put(EntityType.PIGLIN_BRUTE, ModItems.PIGLIN_BRUTE_HEAD.get());
+      ENTITY_TO_HEAD_MAP.put(EntityType.VILLAGER, ModItems.VILLAGER_HEAD.get());
+      ENTITY_TO_HEAD_MAP.put(EntityType.WANDERING_TRADER, ModItems.WANDERING_TRADER_HEAD.get());
+      ENTITY_TO_HEAD_MAP.put(EntityType.IRON_GOLEM, ModItems.IRON_GOLEM_HEAD.get());
+      ENTITY_TO_HEAD_MAP.put(EntityType.EVOKER, ModItems.PILLAGER_HEAD.get());
+      ENTITY_TO_HEAD_MAP.put(EntityType.VINDICATOR, ModItems.PILLAGER_HEAD.get());
+    }
+    var entity = event.getEntity();
+    var level = entity.level();
+    if (level.isClientSide()) {
+      return;
+    }
+
+    if (((AccessorMixinLivingEntity) entity).roots$shouldDropLoot() && level.getGameRules()
+        .getBoolean(GameRules.RULE_DOMOBLOOT)) {
+
+      var type = event.getEntity().getType();
+
+      if (!type.is(RootsTags.Entities.HAS_HEAD_ADDITIONAL_DROP)) {
+        return;
+      }
+
+      var damageSource = event.getSource();
+
+      if (damageSource.getEntity() instanceof Creeper creeper && creeper.canDropMobsSkull()) {
+        Item item = ENTITY_TO_HEAD_MAP.get(type);
+        if (item != null) {
+          ItemStack itemstack = new ItemStack(item);
+          creeper.increaseDroppedSkulls();
+          ItemEntity itementity = new ItemEntity(level, entity.getX(), entity.getY() + 0, entity.getZ(), itemstack);
+          itementity.setDefaultPickUpDelay();
+          event.getDrops().add(itementity);
+        }
+      }
     }
   }
 

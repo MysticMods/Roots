@@ -8,4 +8,7 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 public interface AccessorMixinLivingEntity {
   @Invoker("tickEffects")
   void roots$CallTickEffects();
+
+  @Invoker("shouldDropLoot")
+  boolean roots$shouldDropLoot();
 }

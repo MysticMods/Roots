@@ -263,6 +263,23 @@ public final class RootsEntityTagsProvider extends EntityTypeTagsProvider {
             ModEntities.DEER.get(),
             ModEntities.JERBOA.get(),
             EntityType.BAT);
+    this.tag(RootsTags.Entities.HAS_HEAD_ADDITIONAL_DROP).add(
+        /*EntityType.HUSK,
+        EntityType.DROWNED,     <-- These are handled with mixin for `getSkullDrop`
+        EntityType.ZOMBIE_VILLAGER,
+        EntityType.ZOMBIFIED_PIGLIN,*/
+        EntityType.ENDERMAN,
+        EntityType.VINDICATOR,
+        EntityType.EVOKER,
+        EntityType.BOGGED,
+        EntityType.STRAY,
+        EntityType.WITCH,
+        EntityType.PILLAGER,
+        EntityType.ILLUSIONER,
+        EntityType.PIGLIN_BRUTE,
+        EntityType.VILLAGER,
+        EntityType.WANDERING_TRADER,
+        EntityType.IRON_GOLEM);
   }
 
   @Override

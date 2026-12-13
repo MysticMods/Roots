@@ -23,6 +23,7 @@
     "roots:villager_head",
     "roots:wandering_trader_head",
     "roots:iron_golem_head",
+    "roots:enderman_head",
     "roots:husk_wall_head",
     "roots:drowned_wall_head",
     "roots:zombie_villager_wall_head",
@@ -35,6 +36,7 @@
     "roots:piglin_brute_wall_head",
     "roots:villager_wall_head",
     "roots:wandering_trader_wall_head",
-    "roots:iron_golem_wall_head"
+    "roots:iron_golem_wall_head",
+    "roots:enderman_wall_head"
   ]
 }
