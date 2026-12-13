@@ -96,3 +96,38 @@
 - Temporal Morass modifier for Acid Cloud
 - Hydration modifier for Growth Infusion
 - Fertilization modifier for Growth Infusion
+
+## 4.0.0.32-alpha
+
+- Large improvements to how modifiers are generated
+- Sylvan Light now has decay and colour modifiers
+- Spell modifiers can be "transformers", changing everything about a spell dynamically, including icon, text, tooltip, etc
+- New Grove reputation screen featuring art by Kat! Default keybind is ';'
+- Grove renames: Fairy has become Unity, Sprouting has become Animate
+- Tamed entities now provide power for the Animate Grove
+- "Base" power can be generated for the wild grove without requiring any rank
+- The Fungal Transmuter no longer requires rank I with the Fungal grove to craft
+- The Fungal Transmuter now has base recipes that accept 'any' grove power, including the Wild grove
+- The Pyre items now correctly include the fire as full bright
+- Reputation notifications have been significantly improved
+- Almost every Spell, Ritual, etc, has a simple and detailed tooltip including the properties
+- New mob heads: Enderman head (animates as an angry enderman if supplied with a redstone signal), Husk, Drowned, Bogged, Stray, Pillager, Illusioner, Piglin Brute, Zombified Piglin, Zombie Villager, Villager, Wandering Trader, Witch, and Iron Golem
+- New mob heads can be obtained using charged creepers
+- Blocks that passively accept grove power now have faint particles
+- Blocks that specifically consume large amounts of power (such as the fungal transmuter) include more visible particles
+- Improved the overlay for chance outputs; now it cycles through them rather than trying to display all of them on the screen at once
+- Improved the overlay for the fungal transmuter; it now has a bar indicating which grove power is required and how much has already been consumed
+- New grove power using block: furnace amplifier consumes grove power to increase the speed of a furnace, blast furnace or smoker's crafting
+- Dramatically improve JEI support
+- Almost all of the JEI support should now work with EMI, apart from some tooltips which will require custom EMI support
+- Runestone pillars no longer consist of individual blocks placed in the world, but specifically crafted 'multiblock' blocks, similar to the grove stones
+- JEI integration now includes conditions as ingredients and provides more information about them
+- Actions such as using a pestle are now properly display as ingredients
+- Durability and cooldown costs for recipes are now properly displayed as outputs in recipes
+- When crafting an item that has an associated keybind for the first time, a toast is displayed to indicate what the name of the keybind is and whether or not it is bound
+- Wooden shears are now properly nerfed to only produce one item when shearing sheep
+- Wildwood trees now use a new foliage and trunk placer to provide a unique shape
+- The fungal transmuter will indicate if it has not been able to consume power recently
+- Foraging is now an attribute rather than a property of knives
+- The outputs of foraging is now properly displayed in JEI
+- Decorative variants of reinforced pyres now exist
