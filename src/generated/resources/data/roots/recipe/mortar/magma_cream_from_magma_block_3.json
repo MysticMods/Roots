@@ -1,5 +1,6 @@
 {
   "type": "roots:mortar",
+  "actions": 10,
   "data": {
     "ingredients": [
       {
@@ -17,6 +18,5 @@
       "count": 12,
       "id": "minecraft:magma_cream"
     }
-  },
-  "times": 10
+  }
 }

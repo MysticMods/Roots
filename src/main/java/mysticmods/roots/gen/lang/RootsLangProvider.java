@@ -877,6 +877,8 @@ public final class RootsLangProvider extends LanguageProvider {
     add("roots.text.durability.description", "Consumes %s durability of the tool used, adjusted by the Unbreaking enchantment.");
     add("roots.text.cooldown", "Cooldown: %ss");
     add("roots.text.cooldown.description", "Triggers a cooldown of %s seconds before being it can be used again.");
+    add("roots.text.pestling", "Pestling ×%s");
+    add("roots.text.pestling.description", "Requires ×%s applications of a pestle to create.");
     add("roots.jei.sprout_gifts", "Rewards for Breeding Sprouts");
     add("roots.jei.animal_harvest", "Animal Harvest");
     add("roots.jei.animal_harvest.info", "Note: Outputs shown are default and may vary based on mod interactions.");

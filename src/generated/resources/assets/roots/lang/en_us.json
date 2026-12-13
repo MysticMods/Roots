@@ -864,6 +864,8 @@
   "roots.text.cooldown.description": "Triggers a cooldown of %s seconds before being it can be used again.",
   "roots.text.durability": "Durability: %s",
   "roots.text.durability.description": "Consumes %s durability of the tool used, adjusted by the Unbreaking enchantment.",
+  "roots.text.pestling": "Pestling ×%s",
+  "roots.text.pestling.description": "Requires ×%s applications of a pestle to create.",
   "roots.tooltip.alt": "Alt",
   "roots.tooltip.chance": "Chance: %s%%",
   "roots.tooltip.chance_varies": "Chance varies.",

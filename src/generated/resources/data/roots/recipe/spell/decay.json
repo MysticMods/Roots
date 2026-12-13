@@ -1,5 +1,6 @@
 {
   "type": "roots:mortar",
+  "actions": 6,
   "data": {
     "ingredients": [
       {
@@ -25,6 +26,5 @@
         "value": "roots:decay"
       }
     ]
-  },
-  "times": 6
+  }
 }

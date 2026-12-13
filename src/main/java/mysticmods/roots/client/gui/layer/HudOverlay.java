@@ -18,7 +18,6 @@ import mysticmods.roots.api.grove.power.consumer.PowerRecord;
 import mysticmods.roots.api.grove.power.consumer.PowerRequest;
 import mysticmods.roots.api.grove.power.distributor.IGrovePowerDistributor;
 import mysticmods.roots.api.recipe.output.VariableOutput;
-import mysticmods.roots.api.recipe.output.VariableOutput;
 import mysticmods.roots.api.ritual.IRitualInstance;
 import mysticmods.roots.api.ritual.Ritual;
 import mysticmods.roots.api.spell.Spell;
@@ -719,7 +718,7 @@ public class HudOverlay {
         }
         outputs = cachedRecipe.getVaryingOutputs();
         comp1 = Component.translatable("roots.hud.mortar.crafting1");
-        int val = (cachedRecipe.getTimes() - mortar.getUses());
+        int val = (cachedRecipe.getActionCount() - mortar.getUses());
         if (val == 1) {
           comp2 = Component.translatable("roots.hud.mortar.crafting2", val);
         } else {

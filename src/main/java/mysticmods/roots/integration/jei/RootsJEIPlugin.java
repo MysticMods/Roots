@@ -7,6 +7,7 @@ import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.ingredients.IIngredientHelper;
+import mezz.jei.api.ingredients.IIngredientRenderer;
 import mezz.jei.api.ingredients.IIngredientType;
 import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
 import mezz.jei.api.ingredients.subtypes.UidContext;
@@ -27,6 +28,7 @@ import mysticmods.roots.api.grove.IGroveValue;
 import mysticmods.roots.api.grove.SimpleGroveValue;
 import mysticmods.roots.api.grove.Symmetry;
 import mysticmods.roots.api.recipe.RootsTileRecipe;
+import mysticmods.roots.api.recipe.input.Pestling;
 import mysticmods.roots.api.recipe.output.StaticChanceOutput;
 import mysticmods.roots.api.recipe.output.Cooldown;
 import mysticmods.roots.api.registry.RootsRegistries;
@@ -57,6 +59,8 @@ import mysticmods.roots.integration.jei.ingredient.entity.RootsEntityRenderer;
 import mysticmods.roots.integration.jei.ingredient.entity.RootsEntityType;
 import mysticmods.roots.integration.jei.ingredient.grove.*;
 import mysticmods.roots.integration.jei.ingredient.item.RootsRitualPedestalIngredientRenderer;
+import mysticmods.roots.integration.jei.ingredient.pestle.RootsPestlingIngredientHelper;
+import mysticmods.roots.integration.jei.ingredient.pestle.RootsPestlingIngredientRenderer;
 import mysticmods.roots.integration.jei.ingredient.ritual.RootsRitualHelper;
 import mysticmods.roots.integration.jei.ingredient.ritual.RootsRitualRenderer;
 import mysticmods.roots.integration.jei.ingredient.spell.RootsSpellHelper;
@@ -128,6 +132,7 @@ public class RootsJEIPlugin implements IModPlugin {
   public static final IIngredientType<GroveAction> GROVE_ACTION_TYPE = ingredient(GroveAction.class);
   public static final IIngredientType<ConditionIngredient> CONDITION_INGREDIENT = ingredient(ConditionIngredient.class);
   public static final IIngredientType<Cooldown> COOLDOWN_INGREDIENT = ingredient(Cooldown.class);
+  public static final IIngredientType<Pestling> PESTLING_INGREDIENT = ingredient(Pestling.class);
 
   @Override
   public ResourceLocation getPluginUid() {
@@ -341,6 +346,7 @@ public class RootsJEIPlugin implements IModPlugin {
   public static final RootsGroveRankRenderer GROVE_RANK_RENDERER = new RootsGroveRankRenderer(); // TODO???
   public static final RootsConditionIngredientRenderer CONDITION_RENDERER = new RootsConditionIngredientRenderer();
   public static final RootsCooldownIngredientRenderer COOLDOWN_RENDERER = new RootsCooldownIngredientRenderer();
+  public static final RootsPestlingIngredientRenderer PESTLING_RENDERER = new RootsPestlingIngredientRenderer();
 
   @Override
   public void registerIngredients(IModIngredientRegistration registration) {
@@ -369,6 +375,7 @@ public class RootsJEIPlugin implements IModPlugin {
         .toList(), new RootsGroveActionHelper(), GROVE_ACTION_RENDERER, RootsRegistries.GROVE_ACTIONS.byNameCodec());
     registration.register(CONDITION_INGREDIENT, Collections.emptyList(), new RootsConditionIngredientHelper(), CONDITION_RENDERER, ConditionIngredient.CODEC);
     registration.register(COOLDOWN_INGREDIENT, Collections.emptyList(), new RootsCooldownIngredientHelper(), COOLDOWN_RENDERER, Cooldown.CODEC);
+    registration.register(PESTLING_INGREDIENT, Collections.emptyList(), new RootsPestlingIngredientHelper(), PESTLING_RENDERER, Pestling.CODEC);
   }
 
   private IJeiRuntime runtime = null;

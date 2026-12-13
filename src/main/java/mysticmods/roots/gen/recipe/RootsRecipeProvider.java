@@ -886,18 +886,18 @@ public final class RootsRecipeProvider extends RecipeProvider {
         .build(wardstoneObsidianBuilder.multiplty(2)), c, RootsAPI.rl("grove/wardstone_8"));
 
     saver = RecipeSaver.saver().unlockedBy("has_sugar_cane", has(Tags.Items.CROPS_SUGAR_CANE));
-    MortarRecipe.Builder mortarbuilder = MortarRecipe.Builder.create().times(5);
+    MortarRecipe.Builder mortarbuilder = MortarRecipe.Builder.create().actions(5);
     BaseRecipeData.Builder sugarbuilder = BaseRecipeData.Builder.create().requires(Tags.Items.CROPS_SUGAR_CANE)
         .result(Items.SUGAR, 1).chanceOutput(Items.SUGAR, 0.5f);
 
     saver.save(mortarbuilder.build(sugarbuilder), c, RootsAPI.rl("mortar/sugar_from_sugar_cane_1"));
-    saver.save(mortarbuilder.times(5)
+    saver.save(mortarbuilder.actions(5)
         .build(sugarbuilder.multiplty(2)), c, RootsAPI.rl("mortar/sugar_from_sugar_cane_2"));
-    saver.save(mortarbuilder.times(5)
+    saver.save(mortarbuilder.actions(5)
         .build(sugarbuilder.multiplty(3)), c, RootsAPI.rl("mortar/sugar_from_sugar_cane_3"));
-    saver.save(mortarbuilder.times(5)
+    saver.save(mortarbuilder.actions(5)
         .build(sugarbuilder.multiplty(4)), c, RootsAPI.rl("mortar/sugar_from_sugar_cane_4"));
-    saver.save(mortarbuilder.times(5)
+    saver.save(mortarbuilder.actions(5)
         .build(sugarbuilder.multiplty(5)), c, RootsAPI.rl("mortar/sugar_from_sugar_cane_5"));
 
     RecipeSaver.saver().unlockedBy("has_runic_dust", has(ItemTags.DIRT)).save(GroveRecipe.Builder.create()
@@ -1062,29 +1062,29 @@ public final class RootsRecipeProvider extends RecipeProvider {
                 .build()
             ), c, RootsAPI.rl("runic_block/spiritleaf_from_beetroot"));
 
-    MortarRecipe.Builder flourBuilder = MortarRecipe.Builder.create().times(5);
+    MortarRecipe.Builder flourBuilder = MortarRecipe.Builder.create().actions(5);
     BaseRecipeData.Builder flourData = BaseRecipeData.Builder.create().requires(Tags.Items.CROPS_WHEAT)
         .result(ModItems.FLOUR, 1);
     saver = RecipeSaver.saver().unlockedBy("has_wheat", has(Tags.Items.CROPS_WHEAT));
 
     saver.save(flourBuilder.build(flourData), c, RootsAPI.rl("mortar/flour"));
-    saver.save(flourBuilder.times(5).build(flourData.multiplty(2)), c, RootsAPI.rl("mortar/flour_2"));
-    saver.save(flourBuilder.times(5).build(flourData.multiplty(3)), c, RootsAPI.rl("mortar/flour_3"));
-    saver.save(flourBuilder.times(5).build(flourData.multiplty(4)), c, RootsAPI.rl("mortar/flour_4"));
-    saver.save(flourBuilder.times(5).build(flourData.multiplty(5)), c, RootsAPI.rl("mortar/flour_5"));
+    saver.save(flourBuilder.actions(5).build(flourData.multiplty(2)), c, RootsAPI.rl("mortar/flour_2"));
+    saver.save(flourBuilder.actions(5).build(flourData.multiplty(3)), c, RootsAPI.rl("mortar/flour_3"));
+    saver.save(flourBuilder.actions(5).build(flourData.multiplty(4)), c, RootsAPI.rl("mortar/flour_4"));
+    saver.save(flourBuilder.actions(5).build(flourData.multiplty(5)), c, RootsAPI.rl("mortar/flour_5"));
 
-    MortarRecipe.Builder runicDustBuilder = MortarRecipe.Builder.create().times(10);
+    MortarRecipe.Builder runicDustBuilder = MortarRecipe.Builder.create().actions(10);
     BaseRecipeData.Builder runicDustData = BaseRecipeData.Builder.create().requires(RootsTags.Items.RUNESTONE)
         .result(ModItems.RUNIC_DUST, 1);
     saver = RecipeSaver.saver().unlockedBy("has_runestone", has(RootsTags.Items.RUNESTONE));
 
     saver.save(runicDustBuilder.build(runicDustData), c, RootsAPI.rl("mortar/runic_dust"));
-    saver.save(runicDustBuilder.times(10).build(runicDustData.multiplty(2)), c, RootsAPI.rl("mortar/runic_dust_2"));
-    saver.save(runicDustBuilder.times(10).build(runicDustData.multiplty(3)), c, RootsAPI.rl("mortar/runic_dust_3"));
-    saver.save(runicDustBuilder.times(10).build(runicDustData.multiplty(4)), c, RootsAPI.rl("mortar/runic_dust_4"));
-    saver.save(runicDustBuilder.times(10).build(runicDustData.multiplty(5)), c, RootsAPI.rl("mortar/runic_dust_5"));
+    saver.save(runicDustBuilder.actions(10).build(runicDustData.multiplty(2)), c, RootsAPI.rl("mortar/runic_dust_2"));
+    saver.save(runicDustBuilder.actions(10).build(runicDustData.multiplty(3)), c, RootsAPI.rl("mortar/runic_dust_3"));
+    saver.save(runicDustBuilder.actions(10).build(runicDustData.multiplty(4)), c, RootsAPI.rl("mortar/runic_dust_4"));
+    saver.save(runicDustBuilder.actions(10).build(runicDustData.multiplty(5)), c, RootsAPI.rl("mortar/runic_dust_5"));
 
-    MortarRecipe.Builder stringBuilder = MortarRecipe.Builder.create().times(7);
+    MortarRecipe.Builder stringBuilder = MortarRecipe.Builder.create().actions(7);
     BaseRecipeData.Builder stringData = BaseRecipeData.Builder.create().requires(ItemTags.WOOL)
         .result(Items.STRING.builtInRegistryHolder(), 2)
         .chanceOutput(Items.STRING, 0.5f)
@@ -1092,50 +1092,50 @@ public final class RootsRecipeProvider extends RecipeProvider {
     saver = RecipeSaver.saver().unlockedBy("has_wool", has(ItemTags.WOOL));
 
     saver.save(stringBuilder.build(stringData), c, RootsAPI.rl("mortar/string_from_wool"));
-    saver.save(stringBuilder.times(7).build(stringData.multiplty(2)), c, RootsAPI.rl("mortar/string_from_wool_2"));
-    saver.save(stringBuilder.times(7).build(stringData.multiplty(3)), c, RootsAPI.rl("mortar/string_from_wool_3"));
-    saver.save(stringBuilder.times(7).build(stringData.multiplty(4)), c, RootsAPI.rl("mortar/string_from_wool_4"));
-    saver.save(stringBuilder.times(7).build(stringData.multiplty(5)), c, RootsAPI.rl("mortar/string_from_wool_5"));
+    saver.save(stringBuilder.actions(7).build(stringData.multiplty(2)), c, RootsAPI.rl("mortar/string_from_wool_2"));
+    saver.save(stringBuilder.actions(7).build(stringData.multiplty(3)), c, RootsAPI.rl("mortar/string_from_wool_3"));
+    saver.save(stringBuilder.actions(7).build(stringData.multiplty(4)), c, RootsAPI.rl("mortar/string_from_wool_4"));
+    saver.save(stringBuilder.actions(7).build(stringData.multiplty(5)), c, RootsAPI.rl("mortar/string_from_wool_5"));
 
-    MortarRecipe.Builder bonemealBuilder = MortarRecipe.Builder.create().times(10);
+    MortarRecipe.Builder bonemealBuilder = MortarRecipe.Builder.create().actions(10);
     BaseRecipeData.Builder bonemealData = BaseRecipeData.Builder.create().requires(Tags.Items.BONES)
         .result(Items.BONE_MEAL.builtInRegistryHolder(), 3).chanceOutput(Items.BONE_MEAL, 0.5f);
     saver = RecipeSaver.saver().unlockedBy("has_bones", has(Tags.Items.BONES));
 
     saver.save(bonemealBuilder.build(bonemealData), c, RootsAPI.rl("mortar/bonemeal_from_bones"));
-    saver.save(bonemealBuilder.times(10)
+    saver.save(bonemealBuilder.actions(10)
         .build(bonemealData.multiplty(2)), c, RootsAPI.rl("mortar/bonemeal_from_bones_2"));
-    saver.save(bonemealBuilder.times(10)
+    saver.save(bonemealBuilder.actions(10)
         .build(bonemealData.multiplty(3)), c, RootsAPI.rl("mortar/bonemeal_from_bones_3"));
-    saver.save(bonemealBuilder.times(10)
+    saver.save(bonemealBuilder.actions(10)
         .build(bonemealData.multiplty(4)), c, RootsAPI.rl("mortar/bonemeal_from_bones_4"));
-    saver.save(bonemealBuilder.times(10)
+    saver.save(bonemealBuilder.actions(10)
         .build(bonemealData.multiplty(5)), c, RootsAPI.rl("mortar/bonemeal_from_bones_5"));
 
-    MortarRecipe.Builder flintBuilder = MortarRecipe.Builder.create().times(10);
+    MortarRecipe.Builder flintBuilder = MortarRecipe.Builder.create().actions(10);
     BaseRecipeData.Builder flintData = BaseRecipeData.Builder.create().requires(Tags.Items.GRAVELS)
         .result(Items.FLINT.builtInRegistryHolder(), 1);
     saver = RecipeSaver.saver().unlockedBy("has_flint", has(RootsTags.Items.FLINT));
 
     saver.save(flintBuilder.build(flintData), c, RootsAPI.rl("mortar/flint_from_gravel"));
-    saver.save(flintBuilder.times(10).build(flintData.multiplty(2)), c, RootsAPI.rl("mortar/flint_from_gravel_2"));
-    saver.save(flintBuilder.times(10).build(flintData.multiplty(3)), c, RootsAPI.rl("mortar/flint_from_gravel_3"));
-    saver.save(flintBuilder.times(10).build(flintData.multiplty(4)), c, RootsAPI.rl("mortar/flint_from_gravel_4"));
-    saver.save(flintBuilder.times(10).build(flintData.multiplty(5)), c, RootsAPI.rl("mortar/flint_from_gravel_5"));
+    saver.save(flintBuilder.actions(10).build(flintData.multiplty(2)), c, RootsAPI.rl("mortar/flint_from_gravel_2"));
+    saver.save(flintBuilder.actions(10).build(flintData.multiplty(3)), c, RootsAPI.rl("mortar/flint_from_gravel_3"));
+    saver.save(flintBuilder.actions(10).build(flintData.multiplty(4)), c, RootsAPI.rl("mortar/flint_from_gravel_4"));
+    saver.save(flintBuilder.actions(10).build(flintData.multiplty(5)), c, RootsAPI.rl("mortar/flint_from_gravel_5"));
 
-    MortarRecipe.Builder magmaCreamFromMagmaBlockBuilder = MortarRecipe.Builder.create().times(10);
+    MortarRecipe.Builder magmaCreamFromMagmaBlockBuilder = MortarRecipe.Builder.create().actions(10);
     BaseRecipeData.Builder magmaCreamFromMagmaBlockData = BaseRecipeData.Builder.create().requires(Items.MAGMA_BLOCK)
         .result(Items.MAGMA_CREAM.builtInRegistryHolder(), 4);
     saver = RecipeSaver.saver().unlockedBy("has_magma_block", has(Items.MAGMA_BLOCK));
 
     saver.save(magmaCreamFromMagmaBlockBuilder.build(magmaCreamFromMagmaBlockData), c, RootsAPI.rl("mortar/magma_cream_from_magma_block"));
-    saver.save(magmaCreamFromMagmaBlockBuilder.times(10)
+    saver.save(magmaCreamFromMagmaBlockBuilder.actions(10)
         .build(magmaCreamFromMagmaBlockData.multiplty(2)), c, RootsAPI.rl("mortar/magma_cream_from_magma_block_2"));
-    saver.save(magmaCreamFromMagmaBlockBuilder.times(10)
+    saver.save(magmaCreamFromMagmaBlockBuilder.actions(10)
         .build(magmaCreamFromMagmaBlockData.multiplty(3)), c, RootsAPI.rl("mortar/magma_cream_from_magma_block_3"));
-    saver.save(magmaCreamFromMagmaBlockBuilder.times(10)
+    saver.save(magmaCreamFromMagmaBlockBuilder.actions(10)
         .build(magmaCreamFromMagmaBlockData.multiplty(4)), c, RootsAPI.rl("mortar/magma_cream_from_magma_block_4"));
-    saver.save(magmaCreamFromMagmaBlockBuilder.times(10)
+    saver.save(magmaCreamFromMagmaBlockBuilder.actions(10)
         .build(magmaCreamFromMagmaBlockData.multiplty(5)), c, RootsAPI.rl("mortar/magma_cream_from_magma_block_5"));
 
     RecipeSaver.saver().unlockedBy("has_torch", has(Items.TORCH)).save(GroveRecipe.Builder.create()
@@ -1351,57 +1351,57 @@ public final class RootsRecipeProvider extends RecipeProvider {
             .requires(Tags.Items.RAW_MATERIALS_IRON)
             .result(ModItems.STALICRIPE, 2)), c, RootsAPI.rl("pyre/stalicripe"));
 
-    RecipeSaver.saver().unlockedBy("has_spider_eye", has(Items.SPIDER_EYE)).save(MortarRecipe.Builder.create().times(5)
+    RecipeSaver.saver().unlockedBy("has_spider_eye", has(Items.SPIDER_EYE)).save(MortarRecipe.Builder.create().actions(5)
         .build(BaseRecipeData.Builder.create().requires(Items.ROTTEN_FLESH).requires(RootsTags.Items.BAFFLECAP_HERB)
             .requires(RootsTags.Items.RUNIC_DUST).requires(RootsTags.Items.EYES).requires(ItemTags.WOOL)
             .unlocks(Unlock.spell(ModSpells.ACID_CLOUD))), c, RootsAPI.rl("spell/acid_cloud"));
 
     RecipeSaver.saver().unlockedBy("has_glow_berry", has(Items.GLOW_BERRIES))
-        .save(MortarRecipe.Builder.create().times(5)
+        .save(MortarRecipe.Builder.create().actions(5)
             .build(BaseRecipeData.Builder.create().requires(Items.GLOW_BERRIES).requires(Tags.Items.FEATHERS)
                 .requires(Items.SUNFLOWER).requires(ItemTags.CANDLES).requires(RootsTags.Items.MOONGLOW_HERB)
                 .unlocks(Unlock.spell(ModSpells.LIGHT_DRIFTER))), c, RootsAPI.rl("spell/light_drifter"));
 
     RecipeSaver.saver().unlockedBy("has_dewgonia", has(RootsTags.Items.DEWGONIA_HERB)).save(
-        MortarRecipe.Builder.create().times(5)
+        MortarRecipe.Builder.create().actions(5)
             .build(BaseRecipeData.Builder.create().requires(RootsTags.Items.DEWGONIA_HERB)
                 .requires(Tags.Items.GEMS_LAPIS).requires(Tags.Items.GLASS_BLOCKS).requires(Items.CLAY_BALL)
                 .requires(Tags.Items.CROPS_SUGAR_CANE)
                 .unlocks(Unlock.spell(ModSpells.AQUA_BUBBLE))), c, RootsAPI.rl("spell/aqua_bubble"));
 
     RecipeSaver.saver().unlockedBy("has_wildewheet", has(RootsTags.Items.WILDEWHEET_HERB)).save(
-        MortarRecipe.Builder.create().times(5)
+        MortarRecipe.Builder.create().actions(5)
             .build(BaseRecipeData.Builder.create().requires(Items.BOWL).requires(RootsTags.Items.BOTTLES)
                 .requires(Items.ROTTEN_FLESH).requires(RootsTags.Items.WILDEWHEET_HERB).requires(Tags.Items.BONES)
                 .unlocks(Unlock.spell(ModSpells.DESATURATE))), c, RootsAPI.rl("spell/desaturate"));
 
     RecipeSaver.saver().unlockedBy("has_spiritleaf", has(RootsTags.Items.SPIRITLEAF_HERB)).save(
-        MortarRecipe.Builder.create().times(5)
+        MortarRecipe.Builder.create().actions(5)
             .build(
                 BaseRecipeData.Builder.create().requires(RootsTags.Items.SPIRITLEAF_HERB).requires(Items.IRON_BARS)
                     .requires(Items.FISHING_ROD).requires(RootsTags.Items.SPIRITLEAF_HERB)
                     .requires(RootsTags.Items.LEVERS)
                     .unlocks(Unlock.spell(ModSpells.DISARM))), c, RootsAPI.rl("spell/disarm"));
 
-    RecipeSaver.saver().unlockedBy("has_dandelion", has(Items.DANDELION)).save(MortarRecipe.Builder.create().times(5)
+    RecipeSaver.saver().unlockedBy("has_dandelion", has(Items.DANDELION)).save(MortarRecipe.Builder.create().actions(5)
         .build(BaseRecipeData.Builder.create().requires(Items.DANDELION).requires(Tags.Items.CROPS_WHEAT)
             .requires(ItemTags.SMALL_FLOWERS).requires(Tags.Items.DYES_YELLOW).requires(Tags.Items.SEEDS)
             .unlocks(Unlock.spell(ModSpells.DANDELION_WINDS))), c, RootsAPI.rl("spell/dandelion_winds"));
 
-    RecipeSaver.saver().unlockedBy("has_torch", has(Items.TORCH)).save(MortarRecipe.Builder.create().times(5)
+    RecipeSaver.saver().unlockedBy("has_torch", has(Items.TORCH)).save(MortarRecipe.Builder.create().actions(5)
         .build(BaseRecipeData.Builder.create().requires(ItemTags.WOOL).requires(Items.TORCH)
             .requires(Items.JACK_O_LANTERN).requires(RootsTags.Items.COPPER_NUGGET).requires(RootsTags.Items.RUNIC_DUST)
             .unlocks(Unlock.spell(ModSpells.SYLVAN_LIGHT))), c, RootsAPI.rl("spell/sylvan_light"));
-    RecipeSaver.saver().unlockedBy("has_shield", has(Items.SHIELD)).save(MortarRecipe.Builder.create().times(5)
+    RecipeSaver.saver().unlockedBy("has_shield", has(Items.SHIELD)).save(MortarRecipe.Builder.create().actions(5)
         .build(BaseRecipeData.Builder.create().requires(ItemTags.SMALL_FLOWERS).requires(Items.SHIELD)
             .requires(Tags.Items.INGOTS_IRON).requires(Items.EGG).requires(Tags.Items.GLASS_BLOCKS)
             .unlocks(Unlock.spell(ModSpells.PETAL_SHELL))), c, RootsAPI.rl("spell/petal_shell"));
     RecipeSaver.saver().unlockedBy("has_birch_bark", has(ItemTags.BIRCH_LOGS))
-        .save(MortarRecipe.Builder.create().times(5)
+        .save(MortarRecipe.Builder.create().actions(5)
             .build(BaseRecipeData.Builder.create().requires(ItemTags.BIRCH_LOGS).requires(Items.REDSTONE_TORCH)
                 .requires(ItemTags.BOATS).requires(Tags.Items.TOOLS_BOW).requires(Tags.Items.GUNPOWDERS)
                 .unlocks(Unlock.spell(ModSpells.JAUNT))), c, RootsAPI.rl("spell/jaunt"));
-    RecipeSaver.saver().unlockedBy("has_hoe", has(ItemTags.HOES)).save(MortarRecipe.Builder.create().times(5)
+    RecipeSaver.saver().unlockedBy("has_hoe", has(ItemTags.HOES)).save(MortarRecipe.Builder.create().actions(5)
         .build(BaseRecipeData.Builder.create().requires(Tags.Items.SEEDS).requires(Items.COMPOSTER)
             .requires(ItemTags.HOES).requires(Items.BONE_MEAL).requires(ItemTags.SMALL_FLOWERS)
             .unlocks(Unlock.spell(ModSpells.GROWTH_INFUSION))), c, RootsAPI.rl("spell/growth_infusion"));
@@ -1412,24 +1412,24 @@ public final class RootsRecipeProvider extends RecipeProvider {
                 .requires(Tags.Items.CROPS_CARROT)
                 .requires(Items.MILK_BUCKET)
                 .unlocks(Unlock.spell(ModSpells.RAMPANT_GROWTH))), c, RootsAPI.rl("spell/rampant_growth"));*/
-    RecipeSaver.saver().unlockedBy("has_bow", has(Tags.Items.TOOLS_BOW)).save(MortarRecipe.Builder.create().times(5)
+    RecipeSaver.saver().unlockedBy("has_bow", has(Tags.Items.TOOLS_BOW)).save(MortarRecipe.Builder.create().actions(5)
         .build(BaseRecipeData.Builder.create().requires(Tags.Items.TOOLS_BOW).requires(Items.PAPER)
             .requires(Items.LADDER).requires(RootsTags.Items.CLOUD_BERRY_CROP).requires(Items.SHORT_GRASS)
             .unlocks(Unlock.spell(ModSpells.SKY_SOARER))), c, RootsAPI.rl("spell/sky_soarer"));
     RecipeSaver.saver().unlockedBy("has_redstone", has(Tags.Items.DUSTS_REDSTONE))
-        .save(MortarRecipe.Builder.create().times(5)
+        .save(MortarRecipe.Builder.create().actions(5)
             .build(BaseRecipeData.Builder.create().requires(Tags.Items.NUGGETS_IRON).requires(Tags.Items.DUSTS_REDSTONE)
                 .requires(RootsTags.Items.WILDROOT_CROP).requires(Items.FISHING_ROD)
                 .requires(RootsTags.Items.AUBERGINE_CROP)
                 .unlocks(Unlock.spell(ModSpells.MAGNETISM))), c, RootsAPI.rl("spell/magnetism"));
     RecipeSaver.saver().unlockedBy("has_carrots", has(Tags.Items.CROPS_CARROT))
-        .save(MortarRecipe.Builder.create().times(5)
+        .save(MortarRecipe.Builder.create().actions(5)
             .build(BaseRecipeData.Builder.create().requires(Tags.Items.CROPS_CARROT).requires(Tags.Items.NUGGETS_GOLD)
                 .requires(RootsTags.Items.GROVE_MOSS_CROP).requires(ItemTags.LOGS).requires(Items.TORCH)
                 .unlocks(Unlock.spell(ModSpells.EXTENSION))), c, RootsAPI.rl("spell/extension"));
 
     RecipeSaver.saver().unlockedBy("has_bafflecap", has(RootsTags.Items.BAFFLECAP_HERB))
-        .save(MortarRecipe.Builder.create().times(5)
+        .save(MortarRecipe.Builder.create().actions(5)
             .build(
                 BaseRecipeData.Builder.create().requires(Items.CHAIN).requires(RootsTags.Items.BAFFLECAP_HERB)
                     .requires(Items.TRIPWIRE_HOOK).requires(ItemTags.WOODEN_PRESSURE_PLATES)
@@ -1437,7 +1437,7 @@ public final class RootsRecipeProvider extends RecipeProvider {
                     .unlocks(Unlock.spell(ModSpells.GEAS))), c, RootsAPI.rl("spell/geas"));
 
     RecipeSaver.saver().unlockedBy("has_bafflecap", has(RootsTags.Items.BAFFLECAP_HERB))
-        .save(MortarRecipe.Builder.create().times(5)
+        .save(MortarRecipe.Builder.create().actions(5)
             .build(
                 BaseRecipeData.Builder.create().requires(Items.IRON_SWORD).requires(Tags.Items.RAW_MATERIALS_COPPER)
                     .requires(RootsTags.Items.BAFFLECAP_HERB).requires(Tags.Items.GUNPOWDERS)
@@ -1445,7 +1445,7 @@ public final class RootsRecipeProvider extends RecipeProvider {
                     .unlocks(Unlock.spell(ModSpells.LIFE_DRAIN))), c, RootsAPI.rl("spell/life_drain"));
 
     RecipeSaver.saver().unlockedBy("has_wildewheet", has(RootsTags.Items.WILDEWHEET_HERB))
-        .save(MortarRecipe.Builder.create().times(5)
+        .save(MortarRecipe.Builder.create().actions(5)
             .build(
                 BaseRecipeData.Builder.create().requires(Items.WOODEN_HOE).requires(Items.SWEET_BERRIES)
                     .requires(ModItems.WOODEN_SHEARS.get()).requires(Tags.Items.GEMS_EMERALD)
@@ -1454,7 +1454,7 @@ public final class RootsRecipeProvider extends RecipeProvider {
 
     // Nondetection
     RecipeSaver.saver().unlockedBy("has_spiritleaf", has(RootsTags.Items.SPIRITLEAF_HERB))
-        .save(MortarRecipe.Builder.create().times(5)
+        .save(MortarRecipe.Builder.create().actions(5)
             .build(
                 BaseRecipeData.Builder.create().requires(RootsTags.Items.SPIRITLEAF_HERB).requires(Items.TORCH)
                     .requires(ItemTags.CANDLES).requires(Items.GLOW_LICHEN)
@@ -1472,7 +1472,7 @@ public final class RootsRecipeProvider extends RecipeProvider {
 
     // Shatter
     RecipeSaver.saver().unlockedBy("has_stalicripe", has(RootsTags.Items.STALICRIPE_HERB))
-        .save(MortarRecipe.Builder.create().times(5)
+        .save(MortarRecipe.Builder.create().actions(5)
             .build(
                 BaseRecipeData.Builder.create().requires(RootsTags.Items.STALICRIPE_HERB)
                     .requires(Tags.Items.RAW_MATERIALS_IRON)
@@ -1482,7 +1482,7 @@ public final class RootsRecipeProvider extends RecipeProvider {
 
     // Saturate
     RecipeSaver.saver().unlockedBy("has_wildewheet", has(RootsTags.Items.WILDEWHEET_HERB))
-        .save(MortarRecipe.Builder.create().times(5)
+        .save(MortarRecipe.Builder.create().actions(5)
             .build(
                 BaseRecipeData.Builder.create().requires(RootsTags.Items.WILDROOT_HERB)
                     .requires(RootsTags.Items.WILDEWHEET_HERB)
@@ -1501,7 +1501,7 @@ public final class RootsRecipeProvider extends RecipeProvider {
 
     // Rose thorns
     RecipeSaver.saver().unlockedBy("has_rose_bush", has(Items.ROSE_BUSH))
-        .save(MortarRecipe.Builder.create().times(5)
+        .save(MortarRecipe.Builder.create().actions(5)
             .build(
                 BaseRecipeData.Builder.create().requires(Items.ROSE_BUSH)
                     .requires(Items.TRIPWIRE_HOOK).requires(Items.CHAIN)
@@ -1509,7 +1509,7 @@ public final class RootsRecipeProvider extends RecipeProvider {
                     .unlocks(Unlock.spell(ModSpells.ROSE_THORNS))), c, RootsAPI.rl("spell/rose_thorns"));
 
     RecipeSaver.saver().unlockedBy("has_armadillo_scute", has(Items.ARMADILLO_SCUTE))
-        .save(MortarRecipe.Builder.create().times(6)
+        .save(MortarRecipe.Builder.create().actions(6)
             .build(
                 BaseRecipeData.Builder.create().requires(RootsTags.Items.ROTTEN_FLESH).requires(Tags.Items.BONES)
                     .requires(ItemTags.COALS).requires(Items.ARMADILLO_SCUTE).requires(RootsTags.Items.BAFFLECAP_CROP)
@@ -1782,96 +1782,96 @@ public final class RootsRecipeProvider extends RecipeProvider {
         .save(c, RootsAPI.rl("writable_book_ink_bottle"));
 
     saver = RecipeSaver.saver().unlockedBy("has_fire_soil", has(RootsTags.Items.FIRE_SOIL));
-    MortarRecipe.Builder fireSoilRecipe = MortarRecipe.Builder.create().times(5);
+    MortarRecipe.Builder fireSoilRecipe = MortarRecipe.Builder.create().actions(5);
     BaseRecipeData.Builder fireSoilData = BaseRecipeData.Builder.create().requires(RootsTags.Items.FIRE_SOIL)
         .result(ModItems.INFERNO_BULB)
         .chanceOutput(ModItems.ELEMENTAL_SOIL.get(), 1);
 
     saver.save(fireSoilRecipe.build(fireSoilData), c, RootsAPI.rl("mortar/inferno_bulb_from_fire_soil"));
-    saver.save(fireSoilRecipe.times(10)
+    saver.save(fireSoilRecipe.actions(10)
         .build(fireSoilData.multiplty(2)), c, RootsAPI.rl("mortar/inferno_bulb_from_fire_soil_2"));
-    saver.save(fireSoilRecipe.times(10)
+    saver.save(fireSoilRecipe.actions(10)
         .build(fireSoilData.multiplty(3)), c, RootsAPI.rl("mortar/inferno_bulb_from_fire_soil_3"));
-    saver.save(fireSoilRecipe.times(10)
+    saver.save(fireSoilRecipe.actions(10)
         .build(fireSoilData.multiplty(4)), c, RootsAPI.rl("mortar/inferno_bulb_from_fire_soil_4"));
-    saver.save(fireSoilRecipe.times(10)
+    saver.save(fireSoilRecipe.actions(10)
         .build(fireSoilData.multiplty(5)), c, RootsAPI.rl("mortar/inferno_bulb_from_fire_soil_5"));
 
     saver = RecipeSaver.saver().unlockedBy("has_water_soil", has(RootsTags.Items.WATER_SOIL));
-    MortarRecipe.Builder waterSoilRecipe = MortarRecipe.Builder.create().times(5);
+    MortarRecipe.Builder waterSoilRecipe = MortarRecipe.Builder.create().actions(5);
     BaseRecipeData.Builder waterSoilData = BaseRecipeData.Builder.create().requires(RootsTags.Items.WATER_SOIL)
         .result(ModItems.DEWGONIA)
         .chanceOutput(ModItems.ELEMENTAL_SOIL, 1);
 
     saver.save(waterSoilRecipe.build(waterSoilData), c, RootsAPI.rl("mortar/dewgonia_from_water_soil"));
-    saver.save(waterSoilRecipe.times(10)
+    saver.save(waterSoilRecipe.actions(10)
         .build(waterSoilData.multiplty(2)), c, RootsAPI.rl("mortar/dewgonia_from_water_soil_2"));
-    saver.save(waterSoilRecipe.times(10)
+    saver.save(waterSoilRecipe.actions(10)
         .build(waterSoilData.multiplty(3)), c, RootsAPI.rl("mortar/dewgonia_from_water_soil_3"));
-    saver.save(waterSoilRecipe.times(10)
+    saver.save(waterSoilRecipe.actions(10)
         .build(waterSoilData.multiplty(4)), c, RootsAPI.rl("mortar/dewgonia_from_water_soil_4"));
-    saver.save(waterSoilRecipe.times(10)
+    saver.save(waterSoilRecipe.actions(10)
         .build(waterSoilData.multiplty(5)), c, RootsAPI.rl("mortar/dewgonia_from_water_soil_5"));
 
     saver = RecipeSaver.saver().unlockedBy("has_earth_soil", has(RootsTags.Items.EARTH_SOIL));
-    MortarRecipe.Builder earthSoilRecipe = MortarRecipe.Builder.create().times(5);
+    MortarRecipe.Builder earthSoilRecipe = MortarRecipe.Builder.create().actions(5);
     BaseRecipeData.Builder earthSoilData = BaseRecipeData.Builder.create().requires(RootsTags.Items.EARTH_SOIL)
         .result(ModItems.STALICRIPE)
         .chanceOutput(ModItems.ELEMENTAL_SOIL, 1);
 
     saver.save(earthSoilRecipe.build(earthSoilData), c, RootsAPI.rl("mortar/stalicripe_from_earth_soil"));
-    saver.save(earthSoilRecipe.times(10)
+    saver.save(earthSoilRecipe.actions(10)
         .build(earthSoilData.multiplty(2)), c, RootsAPI.rl("mortar/stalicripe_from_earth_soil_2"));
-    saver.save(earthSoilRecipe.times(10)
+    saver.save(earthSoilRecipe.actions(10)
         .build(earthSoilData.multiplty(3)), c, RootsAPI.rl("mortar/stalicripe_from_earth_soil_3"));
-    saver.save(earthSoilRecipe.times(10)
+    saver.save(earthSoilRecipe.actions(10)
         .build(earthSoilData.multiplty(4)), c, RootsAPI.rl("mortar/stalicripe_from_earth_soil_4"));
-    saver.save(earthSoilRecipe.times(10)
+    saver.save(earthSoilRecipe.actions(10)
         .build(earthSoilData.multiplty(5)), c, RootsAPI.rl("mortar/stalicripe_from_earth_soil_5"));
 
     saver = RecipeSaver.saver().unlockedBy("has_air_soil", has(RootsTags.Items.AIR_SOIL));
-    MortarRecipe.Builder airSoilRecipe = MortarRecipe.Builder.create().times(5);
+    MortarRecipe.Builder airSoilRecipe = MortarRecipe.Builder.create().actions(5);
     BaseRecipeData.Builder airSoilData = BaseRecipeData.Builder.create().requires(RootsTags.Items.AIR_SOIL)
         .result(ModItems.CLOUD_BERRY)
         .chanceOutput(ModItems.ELEMENTAL_SOIL, 1);
 
     saver.save(airSoilRecipe.build(airSoilData), c, RootsAPI.rl("mortar/cloud_berry_from_air_soil"));
-    saver.save(airSoilRecipe.times(10)
+    saver.save(airSoilRecipe.actions(10)
         .build(airSoilData.multiplty(2)), c, RootsAPI.rl("mortar/cloud_berry_from_air_soil_2"));
-    saver.save(airSoilRecipe.times(10)
+    saver.save(airSoilRecipe.actions(10)
         .build(airSoilData.multiplty(3)), c, RootsAPI.rl("mortar/cloud_berry_from_air_soil_3"));
-    saver.save(airSoilRecipe.times(10)
+    saver.save(airSoilRecipe.actions(10)
         .build(airSoilData.multiplty(4)), c, RootsAPI.rl("mortar/cloud_berry_from_air_soil_4"));
-    saver.save(airSoilRecipe.times(10)
+    saver.save(airSoilRecipe.actions(10)
         .build(airSoilData.multiplty(5)), c, RootsAPI.rl("mortar/cloud_berry_from_air_soil_5"));
 
-    MortarRecipe.Builder blazePowder1 = MortarRecipe.Builder.create().times(10);
+    MortarRecipe.Builder blazePowder1 = MortarRecipe.Builder.create().actions(10);
     BaseRecipeData.Builder blazePowderData = BaseRecipeData.Builder.create().requires(Tags.Items.RODS_BLAZE)
         .result(Items.BLAZE_POWDER.builtInRegistryHolder(), 2).chanceOutput(Items.BLAZE_POWDER, 0.5f);
     saver = RecipeSaver.saver().unlockedBy("has_blaze_rod", has(Tags.Items.RODS_BLAZE));
 
     saver.save(blazePowder1.build(blazePowderData), c, RootsAPI.rl("mortar/blaze_powder_from_blaze_rod"));
-    saver.save(blazePowder1.times(10)
+    saver.save(blazePowder1.actions(10)
         .build(blazePowderData.multiplty(2)), c, RootsAPI.rl("mortar/blaze_powder_from_blaze_rod_2"));
-    saver.save(blazePowder1.times(10)
+    saver.save(blazePowder1.actions(10)
         .build(blazePowderData.multiplty(3)), c, RootsAPI.rl("mortar/blaze_powder_from_blaze_rod_3"));
-    saver.save(blazePowder1.times(10)
+    saver.save(blazePowder1.actions(10)
         .build(blazePowderData.multiplty(4)), c, RootsAPI.rl("mortar/blaze_powder_from_blaze_rod_4"));
-    saver.save(blazePowder1.times(10)
+    saver.save(blazePowder1.actions(10)
         .build(blazePowderData.multiplty(5)), c, RootsAPI.rl("mortar/blaze_powder_from_blaze_rod_5"));
 
     blazePowderData = BaseRecipeData.Builder.create().requires(Items.MAGMA_CREAM).result(Items.SLIME_BALL, 1)
         .chanceOutput(Items.BLAZE_POWDER, 1f);
     saver = RecipeSaver.saver().unlockedBy("has_magma_cream", has(Items.MAGMA_CREAM));
-    saver.save(MortarRecipe.Builder.create().times(10)
+    saver.save(MortarRecipe.Builder.create().actions(10)
         .build(blazePowderData), c, RootsAPI.rl("mortar/blaze_powder_from_magma_cream"));
-    saver.save(MortarRecipe.Builder.create().times(10)
+    saver.save(MortarRecipe.Builder.create().actions(10)
         .build(blazePowderData.multiplty(2)), c, RootsAPI.rl("mortar/blaze_powder_from_magma_cream_2"));
-    saver.save(MortarRecipe.Builder.create().times(10)
+    saver.save(MortarRecipe.Builder.create().actions(10)
         .build(blazePowderData.multiplty(3)), c, RootsAPI.rl("mortar/blaze_powder_from_magma_cream_3"));
-    saver.save(MortarRecipe.Builder.create().times(10)
+    saver.save(MortarRecipe.Builder.create().actions(10)
         .build(blazePowderData.multiplty(4)), c, RootsAPI.rl("mortar/blaze_powder_from_magma_cream_4"));
-    saver.save(MortarRecipe.Builder.create().times(10)
+    saver.save(MortarRecipe.Builder.create().actions(10)
         .build(blazePowderData.multiplty(5)), c, RootsAPI.rl("mortar/blaze_powder_from_magma_cream_5"));
 
     // Grove Stones

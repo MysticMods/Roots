@@ -1,5 +1,6 @@
 {
   "type": "roots:mortar",
+  "actions": 5,
   "data": {
     "ingredients": [
       {
@@ -25,6 +26,5 @@
         "value": "roots:extension"
       }
     ]
-  },
-  "times": 5
+  }
 }

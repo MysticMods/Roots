@@ -26,23 +26,24 @@ import java.util.List;
 public class MortarRecipe extends RootsTileRecipe<MortarInventory, MortarBlockEntity, MortarCrafting> {
   public static MapCodec<MortarRecipe> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
       BaseRecipeData.CODEC.fieldOf("data").forGetter(o -> o.data),
-      Codec.INT.fieldOf("times").forGetter(o -> o.times)
+      Codec.INT.fieldOf("actions").forGetter(o -> o.actions)
   ).apply(instance, MortarRecipe::new));
   public static StreamCodec<RegistryFriendlyByteBuf, MortarRecipe> STREAM_CODEC = StreamCodec.composite(
       BaseRecipeData.STREAM_CODEC, o -> o.data,
-      ByteBufCodecs.VAR_INT, o -> o.times,
+      ByteBufCodecs.VAR_INT, o -> o.actions,
       MortarRecipe::new
   );
 
-  private final int times;
+  private final int actions;
 
-  public MortarRecipe(BaseRecipeData data, int times) {
+  public MortarRecipe(BaseRecipeData data, int actions) {
     super(data);
-    this.times = times;
+    this.actions = actions;
   }
 
-  public int getTimes() {
-    return times;
+  @Override
+  public int getActionCount() {
+    return actions;
   }
 
   public Either<ItemStack, Spell> getOutputItemOrSpell(HolderLookup.Provider provider) {
@@ -97,18 +98,18 @@ public class MortarRecipe extends RootsTileRecipe<MortarInventory, MortarBlockEn
   }
 
   public static class Builder {
-    private int times;
+    private int actions;
 
     protected Builder() {
     }
 
-    public Builder times(int times) {
-      this.times = times;
+    public Builder actions(int actions) {
+      this.actions = actions;
       return this;
     }
 
     public MortarRecipe build(BaseRecipeData data) {
-      return new MortarRecipe(data, times);
+      return new MortarRecipe(data, actions);
     }
 
     public MortarRecipe build(BaseRecipeData.Builder data) {

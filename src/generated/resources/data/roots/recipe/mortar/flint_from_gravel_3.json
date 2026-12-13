@@ -1,5 +1,6 @@
 {
   "type": "roots:mortar",
+  "actions": 10,
   "data": {
     "ingredients": [
       {
@@ -17,6 +18,5 @@
       "count": 3,
       "id": "minecraft:flint"
     }
-  },
-  "times": 10
+  }
 }

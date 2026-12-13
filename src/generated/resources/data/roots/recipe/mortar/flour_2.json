@@ -1,5 +1,6 @@
 {
   "type": "roots:mortar",
+  "actions": 5,
   "data": {
     "ingredients": [
       {
@@ -14,6 +15,5 @@
       "count": 2,
       "id": "roots:flour"
     }
-  },
-  "times": 5
+  }
 }

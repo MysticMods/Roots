@@ -12,7 +12,7 @@ import mysticmods.roots.api.condition.ConditionIngredient;
 import mysticmods.roots.api.condition.ICondition;
 import mysticmods.roots.api.grove.power.consumer.PowerRequest;
 import mysticmods.roots.api.recipe.RootsRecipe;
-import mysticmods.roots.api.recipe.output.StaticChanceOutput;
+import mysticmods.roots.api.recipe.input.Pestling;
 import mysticmods.roots.api.recipe.output.Cooldown;
 import mysticmods.roots.api.recipe.output.VariableOutput;
 import mysticmods.roots.integration.jei.RootsJEIPlugin;
@@ -108,7 +108,7 @@ public abstract class RootsDefaultCategory<V extends RootsRecipe<?, ?>, T extend
   }
 
   @Override
-  public int getIngredientColumnCount(){
+  public int getIngredientColumnCount() {
     return 4;
   }
 
@@ -139,12 +139,12 @@ public abstract class RootsDefaultCategory<V extends RootsRecipe<?, ?>, T extend
 
   protected abstract void addDevice(IRecipeLayoutBuilder builder, V recipe, IFocusGroup iFocusGroup);
 
-  protected Ingredient getTool () {
+  protected Ingredient getTool() {
     return Ingredient.EMPTY;
   }
 
   @Nullable
-  protected IIngredientRenderer<ItemStack> getInputRenderer () {
+  protected IIngredientRenderer<ItemStack> getInputRenderer() {
     return null;
   }
 
@@ -161,6 +161,11 @@ public abstract class RootsDefaultCategory<V extends RootsRecipe<?, ?>, T extend
       ingredients.add(new CustomIngredient<>(RecipeIngredientRole.CATALYST, RootsJEIPlugin.GROVE_POWER_TYPE, GroveGeneratedPower.fromRequest(power), RootsJEIPlugin.GROVE_POWER_RENDERER));
     }
 
+    // Action counts
+    if (recipe.hasActionCount()) {
+      ingredients.add(new CustomIngredient<>(RecipeIngredientRole.CATALYST, RootsJEIPlugin.PESTLING_INGREDIENT, List.of(new Pestling(recipe.getActionCount())), RootsJEIPlugin.PESTLING_RENDERER));
+    }
+
     // Conditions
     for (Holder<ICondition> condHolder : recipe.getConditions()) {
       List<ConditionIngredient> values = condHolder.value().getIngredient(condHolder);
@@ -172,7 +177,7 @@ public abstract class RootsDefaultCategory<V extends RootsRecipe<?, ?>, T extend
     return ingredients;
   }
 
-  public List<CustomIngredient<?>> gatherOutputs (V recipe) {
+  public List<CustomIngredient<?>> gatherOutputs(V recipe) {
     Minecraft minecraft = Minecraft.getInstance();
     if (minecraft.level == null) {
       throw new IllegalStateException("No level in Minecraft");
@@ -200,7 +205,6 @@ public abstract class RootsDefaultCategory<V extends RootsRecipe<?, ?>, T extend
         outputs.add(new CustomIngredient<>(RecipeIngredientRole.OUTPUT, VanillaTypes.ITEM_STACK, List.of(item)));
       }
     }
-
 
     if (recipe.hasDurabilityCost()) {
       Ingredient tool = getTool();

@@ -1,5 +1,6 @@
 {
   "type": "roots:mortar",
+  "actions": 10,
   "data": {
     "chance_outputs": [
       {
@@ -60,6 +61,5 @@
       "count": 10,
       "id": "minecraft:blaze_powder"
     }
-  },
-  "times": 10
+  }
 }

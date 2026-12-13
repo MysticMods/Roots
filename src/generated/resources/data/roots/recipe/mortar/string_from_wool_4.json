@@ -1,5 +1,6 @@
 {
   "type": "roots:mortar",
+  "actions": 7,
   "data": {
     "chance_outputs": [
       {
@@ -78,6 +79,5 @@
       "count": 8,
       "id": "minecraft:string"
     }
-  },
-  "times": 7
+  }
 }

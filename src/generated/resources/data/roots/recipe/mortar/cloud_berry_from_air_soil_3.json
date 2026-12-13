@@ -1,5 +1,6 @@
 {
   "type": "roots:mortar",
+  "actions": 10,
   "data": {
     "chance_outputs": [
       {
@@ -40,6 +41,5 @@
       "count": 3,
       "id": "roots:cloud_berry"
     }
-  },
-  "times": 10
+  }
 }

@@ -7,7 +7,6 @@ import mysticmods.roots.api.condition.ILevelCondition;
 import mysticmods.roots.api.condition.IPlayerCondition;
 import mysticmods.roots.api.grove.power.consumer.PowerCollection;
 import mysticmods.roots.api.recipe.crafting.IRootsCrafting;
-import mysticmods.roots.api.recipe.output.StaticChanceOutput;
 import mysticmods.roots.api.recipe.output.VariableOutput;
 import mysticmods.roots.api.util.SetUtils;
 import net.minecraft.core.BlockPos;
@@ -163,5 +162,13 @@ public interface IRootsRecipe<W extends RecipeInput> extends Recipe<W> {
 
   default boolean hasCooldown() {
     return getCooldown() >= 0;
+  }
+
+  default int getActionCount() {
+    return -1;
+  }
+
+  default boolean hasActionCount() {
+    return getActionCount() >= 0;
   }
 }
