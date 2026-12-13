@@ -116,10 +116,12 @@ public class SpellModifierScreen extends RootsScreen {
   public void drawForeground(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks) {
     super.drawForeground(graphics, mouseX, mouseY, partialTicks);
 
-    var widget = tab.root();
-    widget.drawConnectivity(graphics, 0, 0, true);
-    widget.drawConnectivity(graphics, 0, 0, false);
-    widget.draw(graphics, 0, 0); //guiLeft, guiTop/*, mouseX, mouseY/ partialTicks*/);
+    if (this.tab != null) {
+      var widget = tab.root();
+      widget.drawConnectivity(graphics, 0, 0, true);
+      widget.drawConnectivity(graphics, 0, 0, false);
+      widget.draw(graphics, 0, 0); //guiLeft, guiTop/*, mouseX, mouseY/ partialTicks*/);
+    }
   }
 
   @Override
@@ -173,9 +175,11 @@ public class SpellModifierScreen extends RootsScreen {
 
     @Override
     protected void onClick(double mouseX, double mouseY, double button) {
-      ServerboundToggleSpellModifierPacket packet = new ServerboundToggleSpellModifierPacket(hand, inventorySlot, spellSlot, tab.getTree()
-          .getObject().value(), ModifierTree.getHolder(tab.getTree(), node.key()).value());
-      PacketDistributor.sendToServer(packet);
+      if (this.tab != null) {
+        ServerboundToggleSpellModifierPacket packet = new ServerboundToggleSpellModifierPacket(hand, inventorySlot, spellSlot, tab.getTree()
+            .getObject().value(), ModifierTree.getHolder(tab.getTree(), node.key()).value());
+        PacketDistributor.sendToServer(packet);
+      }
     }
   }
 }
