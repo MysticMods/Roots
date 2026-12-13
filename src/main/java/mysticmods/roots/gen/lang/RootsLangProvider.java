@@ -851,6 +851,8 @@ public final class RootsLangProvider extends LanguageProvider {
     add("message.dandelion_cordial", "You feel more alert!");
 
     // JEI
+    add("roots.jei.requires_grove_pedestals", "Ingredients must be placed on grove pedestals.");
+    add("roots.jei.requires_ritual_pedestals", "Ingredients must be placed on ritual pedestals.");
     add("roots.jei.ingredient.grove_power_generation", " Grove Power");
     add("roots.jei.ingredient.grove_power_consumption", " Grove Power");
     add("roots.jei.ingredient.grove_reputation_gain", " Grove Reputation Gain");

@@ -2,6 +2,7 @@ package mysticmods.roots.integration.jei.categories.defaulted;
 
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.ingredients.IIngredientRenderer;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mysticmods.roots.init.ModBlocks;
@@ -12,6 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import org.jetbrains.annotations.Nullable;
 
 public class GroveCategory extends RootsDefaultCategory<GroveRecipe, RecipeHolder<GroveRecipe>> {
   public GroveCategory(IGuiHelper helper) {
@@ -22,5 +24,10 @@ public class GroveCategory extends RootsDefaultCategory<GroveRecipe, RecipeHolde
   protected void addDevice(IRecipeLayoutBuilder builder, GroveRecipe recipe, IFocusGroup iFocusGroup) {
     builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 80, 26)
         .addIngredients(Ingredient.of(ModBlocks.GROVE_CRAFTER.get()));
+  }
+
+  @Override
+  protected @Nullable IIngredientRenderer<ItemStack> getInputRenderer() {
+    return RootsJEIPlugin.GROVE_INGREDIENT_RENDERER;
   }
 }

@@ -3,6 +3,7 @@ package mysticmods.roots.integration.jei;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
+import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.ingredients.IIngredientHelper;
@@ -55,6 +56,7 @@ import mysticmods.roots.integration.jei.ingredient.entity.RootsEntityHelper;
 import mysticmods.roots.integration.jei.ingredient.entity.RootsEntityRenderer;
 import mysticmods.roots.integration.jei.ingredient.entity.RootsEntityType;
 import mysticmods.roots.integration.jei.ingredient.grove.*;
+import mysticmods.roots.integration.jei.ingredient.item.RootsRitualPedestalIngredientRenderer;
 import mysticmods.roots.integration.jei.ingredient.ritual.RootsRitualHelper;
 import mysticmods.roots.integration.jei.ingredient.ritual.RootsRitualRenderer;
 import mysticmods.roots.integration.jei.ingredient.spell.RootsSpellHelper;
@@ -78,6 +80,7 @@ import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -321,6 +324,8 @@ public class RootsJEIPlugin implements IModPlugin {
     registration.registerSubtypeInterpreter(ModItems.SYLVAN_POUCH.get(), colorInterpreter);
   }
 
+  public static final RootsRitualPedestalIngredientRenderer<ItemStack> GROVE_INGREDIENT_RENDERER = new RootsRitualPedestalIngredientRenderer<>(VanillaTypes.ITEM_STACK, RootsTags.Items.GROVE_PEDESTALS, Component.translatable("roots.jei.requires_grove_pedestals"));
+  public static final RootsRitualPedestalIngredientRenderer<ItemStack> RITUAL_INGREDIENT_RENDERER = new RootsRitualPedestalIngredientRenderer<>(VanillaTypes.ITEM_STACK, RootsTags.Items.RITUAL_PEDESTALS, Component.translatable("roots.jei.requires_ritual_pedestals"));
   public static final RootsEntityRenderer MAIN_ENTITY_RENDERER = new RootsEntityRenderer(32);
   public static final RootsEntityRenderer SMALL_ENTITY_RENDERER = new RootsEntityRenderer(16);
   public static final RootsBlockRenderer<SimpleBlockType> BLOCK_RENDERER = new RootsBlockRenderer<>();

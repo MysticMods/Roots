@@ -33,17 +33,16 @@ public class RootsGroveActionRenderer implements IIngredientRenderer<GroveAction
   @Override
   public void render(GuiGraphics guiGraphics, @Nullable GroveAction ingredient, int posX, int posY) {
     if (ingredient != null) {
-      RenderSystem.enableDepthTest();
-
       Minecraft minecraft = Minecraft.getInstance();
-      TextureAtlasSprite sprite = minecraft.getTextureAtlas(RootsAPI.OVERLAYS_ATLAS_FILE)
-          .apply(RootsAPI.rl("gui/grove_action_symbol"));
-      Font font = getFontRenderer(minecraft, ingredient);
-      // TODO: Cache this
       Item item = ingredient.builtInRegistryHolder().getData(DataMaps.GROVE_ACTION_ICONS);
       if (item == null) {
         RootsAPI.LOG.error("No item associated with grove action {}.", ingredient);
+        return;
       }
+      TextureAtlasSprite sprite = minecraft.getTextureAtlas(RootsAPI.OVERLAYS_ATLAS_FILE)
+          .apply(RootsAPI.rl("gui/grove_action_symbol"));
+
+      RenderSystem.enableDepthTest();
       ItemStack stack = new ItemStack(item);
       guiGraphics.renderFakeItem(stack, posX, posY);
       guiGraphics.pose().pushPose();

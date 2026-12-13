@@ -3,6 +3,7 @@ package mysticmods.roots.integration.jei.categories.defaulted;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.ingredients.IIngredientRenderer;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mysticmods.roots.api.RootsTags;
@@ -15,6 +16,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,5 +43,10 @@ public class BloomingCategory extends RootsDefaultCategory<FakeBloomingRecipe, R
       builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 80, 26)
           .addIngredients(Ingredient.of(ModItems.RITUAL_BLOOMING.get()));
     }
+  }
+
+  @Override
+  protected @Nullable IIngredientRenderer<ItemStack> getInputRenderer() {
+    return RootsJEIPlugin.RITUAL_INGREDIENT_RENDERER;
   }
 }

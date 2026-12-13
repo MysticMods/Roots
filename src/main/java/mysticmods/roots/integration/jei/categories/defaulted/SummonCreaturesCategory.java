@@ -2,6 +2,7 @@ package mysticmods.roots.integration.jei.categories.defaulted;
 
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.ingredients.IIngredientRenderer;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mysticmods.roots.api.RootsAPI;
@@ -19,6 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
@@ -55,5 +57,10 @@ public class SummonCreaturesCategory extends RootsDefaultCategory<SummonCreature
   protected void addDevice(IRecipeLayoutBuilder builder, SummonCreaturesRecipe recipe, IFocusGroup iFocusGroup) {
     builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 80, 26)
         .addIngredients(Ingredient.of(RootsTags.Items.RITUAL_PEDESTALS));
+  }
+
+  @Override
+  protected @Nullable IIngredientRenderer<ItemStack> getInputRenderer() {
+    return RootsJEIPlugin.RITUAL_INGREDIENT_RENDERER;
   }
 }

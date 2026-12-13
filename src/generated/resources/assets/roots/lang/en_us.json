@@ -759,6 +759,8 @@
   "roots.jei.mortar_crafting": "Mortar Crafting",
   "roots.jei.mortar_spell_crafting": "Spell Crafting",
   "roots.jei.pyre": "Pyre",
+  "roots.jei.requires_grove_pedestals": "Ingredients must be placed on grove pedestals.",
+  "roots.jei.requires_ritual_pedestals": "Ingredients must be placed on ritual pedestals.",
   "roots.jei.ritual": "Ritual",
   "roots.jei.runic_block": "Runic Shears (Block)",
   "roots.jei.runic_entity": "Runic Shears (Entity)",

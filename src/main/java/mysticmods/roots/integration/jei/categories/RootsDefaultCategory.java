@@ -3,6 +3,7 @@ package mysticmods.roots.integration.jei.categories;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.ingredients.IIngredientRenderer;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
@@ -142,12 +143,17 @@ public abstract class RootsDefaultCategory<V extends RootsRecipe<?, ?>, T extend
     return Ingredient.EMPTY;
   }
 
+  @Nullable
+  protected IIngredientRenderer<ItemStack> getInputRenderer () {
+    return null;
+  }
+
   public List<CustomIngredient<?>> gatherInputs(V recipe) {
     List<CustomIngredient<?>> ingredients = new ArrayList<>();
 
     // Actual ingredients
     for (Ingredient ingredient : recipe.getIngredients()) {
-      ingredients.add(new CustomIngredient<>(RecipeIngredientRole.INPUT, VanillaTypes.ITEM_STACK, List.of(ingredient.getItems())));
+      ingredients.add(new CustomIngredient<>(RecipeIngredientRole.INPUT, VanillaTypes.ITEM_STACK, List.of(ingredient.getItems()), getInputRenderer()));
     }
 
     // Power requirements
