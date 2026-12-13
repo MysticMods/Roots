@@ -213,6 +213,8 @@
   "condition.roots.unity_reputation_rank_second.description": "Obtain a reputation rank with the Unity Grove of at least 2.",
   "condition.roots.unity_reputation_rank_third": "Unity Grove Rank 3+",
   "condition.roots.unity_reputation_rank_third.description": "Obtain a reputation rank with the Unity Grove of at least 3.",
+  "condition.roots.valid_summon_creatures_recipe": "Valid Summon Creatures Recipe",
+  "condition.roots.valid_summon_creatures_recipe.description": "A series of ritual pedestals that contain ingredients matching one of the valid recipes for Summon Creatures.",
   "container.wildwoodchest": "Wildwood Chest",
   "curios.identifier.tome": "Tome",
   "death.attack.roots:acid_cloud": "%1$s expired in a cloud of poison",

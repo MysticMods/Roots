@@ -378,6 +378,7 @@ public final class RootsDataGenerators {
                   bootstrap.register(ModConditions.MATURE_WILDROOT_CROP, new BlockStatePropertyCondition(new PartialBlockStateMatchWorldTest(new PartialBlockState(ModBlocks.WILDROOT_CROP.get()
                       .defaultBlockState().setValue(ThreeStageCropBlock.AGE, 3), ThreeStageCropBlock.AGE)), Optional.of(Blocks.FARMLAND), Optional.of(ModItems.WILDROOT_GROWTH_CONDITION.get())));
                   bootstrap.register(ModConditions.OVERGROWTH, OvergrowthCondition.getInstance());
+                  bootstrap.register(ModConditions.VALID_SUMMON_CREATURES_RECIPE, SummonCreaturesCondition.getInstance());
                 }),
             Set.of(RootsAPI.MODID)
         )

@@ -332,6 +332,8 @@ public final class RootsLangProvider extends LanguageProvider {
     addCondition(ModConditions.MATURE_WILDROOT_CROP, "description", "A wildroot crop that has reached its final growth stage.");
     addCondition(ModConditions.OVERGROWTH, "Creeping Grove Moss or Water Source");
     addCondition(ModConditions.OVERGROWTH, "description", "An already existing block of creeping grove moss with space adjacent for future growth, or any solid block that has a water source block adjacent to it.");
+    addCondition(ModConditions.VALID_SUMMON_CREATURES_RECIPE, "Valid Summon Creatures Recipe");
+    addCondition(ModConditions.VALID_SUMMON_CREATURES_RECIPE, "description", "A series of ritual pedestals that contain ingredients matching one of the valid recipes for Summon Creatures.");
 
     addCondition(ModConditions.FUNGAL_RANK_1, "Fungal Grove Rank 1+");
     addCondition(ModConditions.FUNGAL_RANK_1, "description", "Obtain a reputation rank with the Fungal Grove of at least 1.");

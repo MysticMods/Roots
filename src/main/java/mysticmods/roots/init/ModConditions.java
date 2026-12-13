@@ -17,6 +17,7 @@ public class ModConditions {
 
   public static final DeferredHolder<MapCodec<? extends ICondition>, MapCodec<GroveStoneCondition>> GROVE_STONE_CONDITION_TYPE = TYPES.register("grove_stone_condition", () -> GroveStoneCondition.MAP_CODEC);
   public static final DeferredHolder<MapCodec<? extends ICondition>, MapCodec<PillarCondition>> PILLAR_CONDITION_TYPE = TYPES.register("pillar_condition", () -> PillarCondition.MAP_CODEC);
+  public static final DeferredHolder<MapCodec<? extends ICondition>, MapCodec<SummonCreaturesCondition>> SUMMON_CREATURES_CONDITION = TYPES.register("summon_creatures_condition", () -> SummonCreaturesCondition.MAP_CODEC);
   public static final DeferredHolder<MapCodec<? extends ICondition>, MapCodec<FluidSourcePropertyCondition>> FLUID_SOURCE_CONDITION_TYPE = TYPES.register("fluid_source_property_condition", () -> FluidSourcePropertyCondition.MAP_CODEC);
   public static final DeferredHolder<MapCodec<? extends ICondition>, MapCodec<BlockStatePropertyCondition>> BLOCK_STATE_CONDITION_TYPE = TYPES.register("block_state_property_condition", () -> BlockStatePropertyCondition.MAP_CODEC);
   public static final DeferredHolder<MapCodec<? extends ICondition>, MapCodec<OvergrowthCondition>> OVERGROWTH_CONDITION_TYPE = TYPES.register("overgrowth_condition", () -> OvergrowthCondition.MAP_CODEC);
@@ -39,6 +40,7 @@ public class ModConditions {
 
   public static final ResourceKey<ICondition> MATURE_WILDROOT_CROP = key("mature_wildroot_crop");
   public static final ResourceKey<ICondition> OVERGROWTH = key("overgrowth");
+  public static final ResourceKey<ICondition> VALID_SUMMON_CREATURES_RECIPE = key("valid_summon_creatures_recipe");
 
   public static final ResourceKey<ICondition> FUNGAL_RANK_1 = rankKey("fungal", Rank.FIRST);
   public static final ResourceKey<ICondition> ELEMENTAL_RANK_1 = rankKey("elemental", Rank.FIRST);

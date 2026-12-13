@@ -1,6 +1,9 @@
 {
   "type": "roots:pyre",
   "data": {
+    "conditions": [
+      "roots:valid_summon_creatures_recipe"
+    ],
     "ingredients": [
       {
         "tag": "c:bones"

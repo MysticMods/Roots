@@ -1285,7 +1285,8 @@ public final class RootsRecipeProvider extends RecipeProvider {
                 .requires(RootsTags.Items.SPIRITLEAF_HERB)
                 .requires(Items.APPLE) // TODO: Tag
                 .requires(Tags.Items.SEEDS)
-                .requires(Tags.Items.MUSHROOMS)), c, RootsAPI.rl("pyre/summon_creatures"));
+                .requires(Tags.Items.MUSHROOMS)
+                .condition(conditionLookup.getOrThrow(ModConditions.VALID_SUMMON_CREATURES_RECIPE))), c, RootsAPI.rl("pyre/summon_creatures"));
 
     RecipeSaver.saver().unlockedBy("has_sugar_cane", has(Tags.Items.CROPS_SUGAR_CANE))
         .save(PyreRecipe.Builder.create().ritual(ModRituals.OVERGROWTH)
