@@ -129,4 +129,8 @@ public class RecipeCache<V, R extends RecipeInput, T extends Recipe<R> & IRootsR
     }
     return result != null;
   }
+
+  public boolean is(RecipeCache<V, R, T> lastRecipe) {
+    return this.cachedId != null && this.cachedId.equals(lastRecipe.cachedId) || this.holder != null && this.holder.equals(lastRecipe.holder);
+  }
 }

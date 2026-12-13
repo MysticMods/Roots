@@ -111,6 +111,7 @@ public class BiRecipeCache<V, R extends RecipeInput, T extends Recipe<R> & IRoot
 
   @Override
   public void setLastRecipe(RecipeHolder<T> recipe) {
+    resetLastValidated();
     lastRecipe.setRecipe(recipe);
   }
 
@@ -121,24 +122,32 @@ public class BiRecipeCache<V, R extends RecipeInput, T extends Recipe<R> & IRoot
 
   @Override
   public void setCachedRecipe (RecipeHolder<T> recipe) {
+    resetLastValidated();
     cachedRecipe.setRecipe(recipe);
   }
 
   public boolean areSameRecipe () {
-    return cachedRecipe.equals(lastRecipe);
+    return cachedRecipe.is(lastRecipe);
   }
 
   @Override
   public void clearCachedRecipe() {
+    resetLastValidated();
     cachedRecipe.clear();
   }
 
   @Override
   public void clearLastRecipe() {
+    resetLastValidated();
     lastRecipe.clear();
   }
 
   @Override
   public void clearCurrentRecipe() {
+    resetLastValidated();
   }
+
+  @Override
+  public void resetLastValidated() {
+    lastValidated = -1;  }
 }

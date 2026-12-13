@@ -318,6 +318,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
     }
     recipeCache.clearCachedRecipe();
     startRitual(player);
+    recomputeState();
     setChanged();
 
     return InteractionResult.SUCCESS;
@@ -599,10 +600,11 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
       changed = true;
       setChanged();
       if (ritualInstance.getLifetime() <= 0) {
+        revalidateRecipe();
         if (stateHolder.is(RecipeState.MATCHING) && !stateHolder.is(InventoryState.EMPTY)
             && recipeCache.areSameRecipe() && getLastPlayer() != null) {
           stopRitual(true);
-          // This is broken if light fails because of conditiosn
+          // This is broken if light fails because of conditions
           if (!light(getLastPlayer()).consumesAction()) {
             stopRitual(true);
           }

@@ -5,14 +5,14 @@ import mysticmods.roots.api.RootsTags;
 import mysticmods.roots.api.condition.ConditionIngredient;
 import mysticmods.roots.api.condition.ICondition;
 import mysticmods.roots.api.condition.ILevelCondition;
-import mysticmods.roots.init.ModAttachments;
+import mysticmods.roots.blockentity.PyreBlockEntity;
 import mysticmods.roots.init.ModItems;
+import mysticmods.roots.ritual.SummonCreaturesRitual;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -37,7 +37,7 @@ public record SummonCreaturesCondition() implements ILevelCondition {
   @Override
   public Set<BlockPos> test(BlockPos pos, Level level, @Nullable Player player) {
     if (level.getBlockState(pos)
-        .is(RootsTags.Blocks.PYRES) && level.getBlockEntity(pos) instanceof BlockEntity be && be.hasData(ModAttachments.CACHED_PYRE_ENTITY)) {
+        .is(RootsTags.Blocks.PYRES) && level.getBlockEntity(pos) instanceof PyreBlockEntity be && SummonCreaturesRitual.checkSummonCreaturesRecipeCache(level, be) != null) {
       return Set.of(pos);
     } else {
       return Set.of();

@@ -46,29 +46,9 @@ public class SummonCreaturesRitual extends Ritual {
   }
 
   @Override
-  protected void functionalTick(IRitualInstance instance ,Level pLevel, BlockPos pPos, BlockState pState, @Nullable PositionCache pCache, PyreBlockEntity blockEntity, int duration, RandomSource randomSource) {
+  protected void functionalTick(IRitualInstance instance, Level pLevel, BlockPos pPos, BlockState pState, @Nullable PositionCache pCache, PyreBlockEntity blockEntity, int duration, RandomSource randomSource) {
     PyrePedestalCrafting crafting = blockEntity.getPedestalCrafting();
-    PyrePedestalRecipe.PyrePedestalRecipeHolder cachedRecipe = blockEntity.getData(ModAttachments.CACHED_PEDESTAL_RECIPE);
-    RecipeHolder<SummonCreaturesRecipe> recipe = null;
-    boolean matchedCache = false;
-    if (!cachedRecipe.isEmpty() && cachedRecipe.value() instanceof SummonCreaturesRecipe summonRecipe) {
-      if (summonRecipe.matches(crafting, pLevel)) {
-        recipe = new RecipeHolder<>(cachedRecipe.id(), summonRecipe);
-        matchedCache = true;
-      }
-    }
-    if (recipe == null) {
-      recipe = ResolvedRecipes.SUMMON_CREATURES.findRecipe(crafting, pLevel);
-    }
-    if (!matchedCache) {
-      if (recipe != null) {
-        blockEntity.setData(ModAttachments.CACHED_PEDESTAL_RECIPE, PyrePedestalRecipe.of(recipe));
-        blockEntity.setData(ModAttachments.CACHED_PYRE_ENTITY, recipe.value().getEntity());
-      } else {
-        blockEntity.setData(ModAttachments.CACHED_PEDESTAL_RECIPE, PyrePedestalRecipe.NULL);
-        blockEntity.setData(ModAttachments.CACHED_PYRE_ENTITY, ComplexEntityType.EMPTY);
-      }
-    }
+    RecipeHolder<SummonCreaturesRecipe> recipe = checkSummonCreaturesRecipeCache(pLevel, blockEntity);
 
     if (duration % instance.getInterval() == 0) {
       if (recipe != null && !recipe.value().getEntity().isEmpty()) {
@@ -105,6 +85,32 @@ public class SummonCreaturesRitual extends Ritual {
         }
       }
     }
+  }
+
+  public static RecipeHolder<SummonCreaturesRecipe> checkSummonCreaturesRecipeCache(Level pLevel, PyreBlockEntity blockEntity) {
+    PyrePedestalCrafting crafting = blockEntity.getPedestalCrafting();
+    PyrePedestalRecipe.PyrePedestalRecipeHolder cachedRecipe = blockEntity.getData(ModAttachments.CACHED_PEDESTAL_RECIPE);
+    RecipeHolder<SummonCreaturesRecipe> recipe = null;
+    boolean matchedCache = false;
+    if (!cachedRecipe.isEmpty() && cachedRecipe.value() instanceof SummonCreaturesRecipe summonRecipe) {
+      if (summonRecipe.matches(crafting, pLevel)) {
+        recipe = new RecipeHolder<>(cachedRecipe.id(), summonRecipe);
+        matchedCache = true;
+      }
+    }
+    if (recipe == null) {
+      recipe = ResolvedRecipes.SUMMON_CREATURES.findRecipe(crafting, pLevel);
+    }
+    if (!matchedCache) {
+      if (recipe != null) {
+        blockEntity.setData(ModAttachments.CACHED_PEDESTAL_RECIPE, PyrePedestalRecipe.of(recipe));
+        blockEntity.setData(ModAttachments.CACHED_PYRE_ENTITY, recipe.value().getEntity());
+      } else {
+        blockEntity.setData(ModAttachments.CACHED_PEDESTAL_RECIPE, PyrePedestalRecipe.NULL);
+        blockEntity.setData(ModAttachments.CACHED_PYRE_ENTITY, ComplexEntityType.EMPTY);
+      }
+    }
+    return recipe;
   }
 
   @Override

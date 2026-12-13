@@ -41,6 +41,7 @@ public final class RootsRitualTagsProvider extends IntrinsicHolderTagsProvider<R
         .add(ModRituals.BLOOMING.get(), ModRituals.PROTECTION.get(), ModRituals.WARDING.get());
     this.tag(RootsTags.Rituals.SUMMON_CREATURES).add(ModRituals.SUMMON_CREATURES.get());
     this.tag(RootsTags.Rituals.EMPTY).add(ModRituals.EMPTY.get());
+    this.tag(RootsTags.Rituals.PRE_TICKING_RITUAL).add(ModRituals.SUMMON_CREATURES.get());
   }
 
   @Override
