@@ -3,12 +3,14 @@ package mysticmods.roots.integration.jei.ingredient.block;
 import mezz.jei.api.ingredients.IIngredientRenderer;
 import mysticmods.roots.api.RootsAPI;
 import mysticmods.roots.client.RenderUtil;
+import mysticmods.roots.integration.jei.RootsJEIPlugin;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.block.RenderShape;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,7 +36,9 @@ public class RootsBlockRenderer<T extends IBlockType> implements IIngredientRend
 
   @Override
   public void render(GuiGraphics guiGraphics, T ingredient, int posX, int posY) {
-    if (ingredient != null) {
+    if (ingredient.state().getRenderShape() == RenderShape.INVISIBLE) {
+      RootsJEIPlugin.get().getIngredientManager().getIngredientRenderer(ingredient.stack()).render(guiGraphics, ingredient.stack(), posX, posY);
+    } else {
       RenderUtil.renderBlock(guiGraphics, ingredient.state(), posX + 8, posY + 5, 0, 45f, 10f);
     }
   }
