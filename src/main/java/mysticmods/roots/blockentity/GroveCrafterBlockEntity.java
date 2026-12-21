@@ -83,7 +83,7 @@ public class GroveCrafterBlockEntity extends UseDelegatedBlockEntity implements 
     this(ModBlockEntities.GROVE_CRAFTER.get(), pWorldPosition, pBlockState);
   }
 
-  protected void outputStoredItems(@Nullable Player player) {
+  public void outputStoredItems(@Nullable Player player) {
     if (getLevel() == null || getLevel().isClientSide()) {
       return;
     }

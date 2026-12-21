@@ -98,6 +98,9 @@ public class FungalTransmuterBlock extends UseDelegatedBlock implements EntityBl
   @Override
   protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
     super.onRemove(state, level, pos, newState, movedByPiston);
+    if (!level.isClientSide() && level.getBlockEntity(pos) instanceof FungalTransmuterBlockEntity ftbe) {
+      ftbe.emergencyEject();
+    }
     if (!newState.is(state.getBlock())) {
       level.getData(ModAttachments.GROVE_CONSUMERS).remove(pos);
     }

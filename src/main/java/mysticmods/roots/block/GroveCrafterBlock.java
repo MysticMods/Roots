@@ -2,8 +2,10 @@ package mysticmods.roots.block;
 
 import mysticmods.roots.api.block.StateProperties;
 import mysticmods.roots.api.reference.Shapes;
+import mysticmods.roots.blockentity.FungalTransmuterBlockEntity;
 import mysticmods.roots.blockentity.GroveCrafterBlockEntity;
 import mysticmods.roots.blockentity.template.BaseBlockEntity;
+import mysticmods.roots.init.ModAttachments;
 import mysticmods.roots.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
@@ -54,5 +56,13 @@ public class GroveCrafterBlock extends UseDelegatedBlock implements EntityBlock 
   protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
     super.createBlockStateDefinition(builder);
     builder.add(ACTIVE, CRAFTING);
+  }
+
+  @Override
+  protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+    super.onRemove(state, level, pos, newState, movedByPiston);
+    if (!level.isClientSide() && level.getBlockEntity(pos) instanceof GroveCrafterBlockEntity gcbe) {
+      gcbe.outputStoredItems(null);
+    }
   }
 }

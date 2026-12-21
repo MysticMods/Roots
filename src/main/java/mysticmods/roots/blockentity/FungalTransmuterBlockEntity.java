@@ -143,13 +143,15 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
 
   // TODO: "Delete" for emergency eject?
   // TODO: Hud overlay should display sneak-use to cancel craft
-  private void emergencyEject() {
+  public void emergencyEject() {
     this.record = null;
 
     List<ItemStack> removed = inventory.getItemsAndClear();
     for (ItemStack popped : removed) {
       ItemUtil.Spawn.spawnItem(level, getBlockPos(), popped);
     }
+
+    outputStoredItems(null);
 
     this.recipeCache.clearCurrentRecipe();
 
