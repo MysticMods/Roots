@@ -53,10 +53,16 @@ public class RoseThornsSpell extends Spell {
 
     BlockState stateAt = pLevel.getBlockState(supporting);
 
+    int tries = 0;
+
     while (!Block.isFaceFull(stateAt.getBlockSupportShape(pLevel, supporting), Direction.UP)) {
       supporting = supporting.relative(Direction.DOWN);
       stateAt = pLevel.getBlockState(supporting);
       if (supporting.getY() - starting.getY() > 15) {
+        break;
+      }
+      tries++;
+      if (tries > 20) {
         break;
       }
     }
