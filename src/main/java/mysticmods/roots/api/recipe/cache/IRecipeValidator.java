@@ -90,7 +90,29 @@ public interface IRecipeValidator<V, R extends RecipeInput, T extends Recipe<R> 
 
   void resetLastValidated ();
 
+  @Nullable
+  RecipeCache<V, R, T> getCachedRecipeCache ();
+
+  @Nullable
+  RecipeCache<V, R, T> getLastRecipeCache ();
+
+  @Nullable
+  default RecipeCache<V, R, T> getCurrentRecipeCache () {
+    return null;
+  }
+
   default void clear() {
-    getCaches().forEach(RecipeCache::clear);
+    var cached = getCachedRecipeCache();
+    if (cached != null) {
+      cached.clear();
+    }
+    cached = getLastRecipeCache();
+    if (cached != null) {
+      cached.clear();
+    }
+    cached = getCurrentRecipeCache();
+    if (cached != null) {
+      cached.clear();
+    }
   }
 }

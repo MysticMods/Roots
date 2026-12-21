@@ -150,4 +150,14 @@ public class BiRecipeCache<V, R extends RecipeInput, T extends Recipe<R> & IRoot
   @Override
   public void resetLastValidated() {
     lastValidated = -1;  }
+
+  @Override
+  public @Nullable RecipeCache<V, R, T> getCachedRecipeCache() {
+    return cachedRecipe;
+  }
+
+  @Override
+  public @Nullable RecipeCache<V, R, T> getLastRecipeCache() {
+    return lastRecipe;
+  }
 }

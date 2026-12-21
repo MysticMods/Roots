@@ -22,6 +22,7 @@ public class RecipeCache<V, R extends RecipeInput, T extends Recipe<R> & IRootsR
   private final Supplier<R> craftingSupplier;
   private final ResolvingRecipeType<V, R, T> resolver;
   private final String name;
+  private Runnable callback;
 
   public RecipeCache(String name, ResolvingRecipeType<V, R, T> resolver, Supplier<R> craftingSupplier) {
     this.name = name;
@@ -32,6 +33,15 @@ public class RecipeCache<V, R extends RecipeInput, T extends Recipe<R> & IRootsR
   public void setRecipe(RecipeHolder<T> recipe) {
     this.holder = recipe;
     this.cachedId = null;
+  }
+
+  public void setCallback (Runnable runnable) {
+    this.callback = runnable;
+  }
+
+  @Nullable
+  public Runnable getCallback () {
+    return this.callback;
   }
 
   @Nullable
@@ -73,8 +83,8 @@ public class RecipeCache<V, R extends RecipeInput, T extends Recipe<R> & IRootsR
 
   public void loadAdditional(CompoundTag pTag, HolderLookup.Provider provider) {
     this.cachedId = null;
+    this.holder = null;
     if (pTag.contains(this.name)) {
-      this.holder = null;
       this.cachedId = ResourceLocation.parse(pTag.getString(this.name));
     }
   }
@@ -102,6 +112,10 @@ public class RecipeCache<V, R extends RecipeInput, T extends Recipe<R> & IRootsR
   public void clear() {
     this.holder = null;
     this.cachedId = null;
+
+    if (this.getCallback() != null) {
+      this.getCallback().run();
+    }
   }
 
   public boolean matches(R playerlessCrafting, Level level) {

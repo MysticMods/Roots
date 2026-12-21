@@ -8,6 +8,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collection;
@@ -24,7 +25,8 @@ public class TriRecipeCache<V, R extends RecipeInput, T extends Recipe<R> & IRoo
 
   @Override
   public boolean checkMatches(Level level, boolean changed) {
-    if ((currentRecipe.hasRecipe() && currentRecipe.matches(craftingSupplier.get(), level) || currentRecipe.search(level))) {
+    if (currentRecipe.hasRecipe() && !currentRecipe.matches(craftingSupplier.get(), level)) {
+      clearCurrentRecipe();
       changed = true;
     }
 
@@ -61,5 +63,11 @@ public class TriRecipeCache<V, R extends RecipeInput, T extends Recipe<R> & IRoo
   @Override
   public void clearCurrentRecipe() {
     currentRecipe.clear();
+  }
+
+  @Override
+  @NotNull
+  public RecipeCache<V, R, T> getCurrentRecipeCache() {
+    return currentRecipe;
   }
 }

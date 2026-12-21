@@ -125,6 +125,10 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
 
   public FungalTransmuterBlockEntity(BlockPos pWorldPosition, BlockState pBlockState) {
     super(ModBlockEntities.FUNGAL_TRANSMUTER.get(), pWorldPosition, pBlockState);
+    recipeCache.getCurrentRecipeCache().setCallback(() -> {
+      this.record = null;
+      this.ticksConsumingPower = -1;
+    });
   }
 
   @Override
@@ -146,6 +150,8 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
     for (ItemStack popped : removed) {
       ItemUtil.Spawn.spawnItem(level, getBlockPos(), popped);
     }
+
+    this.recipeCache.clearCurrentRecipe();
 
     revalidateRecipe();
   }
@@ -585,6 +591,7 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
     ticksConsumingPower = -1;
     record = null;
     recipeCache.clearCachedRecipe();
+    recipeCache.clearCurrentRecipe();
     lastPlayer = null;
     lastUuid = null;
     lifetime = -1;
