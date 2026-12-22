@@ -63,7 +63,7 @@ public class EntityUtils {
       }
 
       if (entity instanceof Player otherPlayer && pLevel.getServer() != null && pLevel.getServer()
-          .isPvpAllowed() && (pPlayer.getTeam() == null || pPlayer.getTeam().isAlliedTo(otherPlayer.getTeam()))) {
+          .isPvpAllowed() && (pPlayer.getTeam() == null || !pPlayer.getTeam().isAlliedTo(otherPlayer.getTeam()))) {
         return true;
       }
 
