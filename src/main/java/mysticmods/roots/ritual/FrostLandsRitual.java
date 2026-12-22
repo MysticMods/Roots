@@ -171,7 +171,7 @@ public class FrostLandsRitual extends Ritual {
 
       i = 0;
       for (BlockPos chosen : pCache.iterate(MAGMA, randomSource)) {
-        if (i >= fluidCount) {
+        if (i < fluidCount) {
           BlockState state = pLevel.getBlockState(chosen);
           if (state.is(Blocks.MAGMA_BLOCK)) {
             pLevel.setBlockAndUpdate(chosen, Blocks.BASALT.defaultBlockState());
