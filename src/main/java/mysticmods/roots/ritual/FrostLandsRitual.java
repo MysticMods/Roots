@@ -113,7 +113,7 @@ public class FrostLandsRitual extends Ritual {
     return state.is(BlockTags.FIRE);
   };
 
-  private static final List<BiPredicate<Level, BlockPos>> PREDICATES = List.of(WATER_OR_LAVA, FROST_LANDS_PREDICATE, IS_FARMLAND, IS_FIRE, TWO_AIR_ABOVE_SOLID);
+  private static final List<BiPredicate<Level, BlockPos>> PREDICATES = List.of(WATER_OR_LAVA, FROST_LANDS_PREDICATE, IS_FARMLAND, IS_FIRE, TWO_AIR_ABOVE_SOLID, MAGMA);
 
   public FrostLandsRitual(Properties properties) {
     super(properties);
