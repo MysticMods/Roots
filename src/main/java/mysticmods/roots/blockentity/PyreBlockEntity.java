@@ -608,6 +608,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
             && recipeCache.areSameRecipe() && getLastPlayer() != null) {
           var previous = ritualInstance;
           stopRitual(true);
+          // TODO: Relights need to properly handle where they drop the output
           if (light(getLastPlayer()) != InteractionResult.SUCCESS) {
             previous.finishes(pLevel, pPos, getBlockState(), this, getRandom());
             // TODO: Just change the blockstate, don't do anything else
