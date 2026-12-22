@@ -121,27 +121,30 @@ public class SaturateSpell extends Spell {
       return CastResult.nothing();
     }
 
-    if (data.getSaturationLevel() < newSat) {
-      data.setSaturation(Math.min(20, newSat));
-    }
-    if (data.getFoodLevel() < newFood) {
-      data.setFoodLevel((int) Math.floor(Math.min(20, newFood)));
-    }
+    var newBackupSaturation = (data.getSaturationLevel() < newSat) ? Math.min(20, newSat) : data.getSaturationLevel();
+    var newBackupFood = (data.getFoodLevel() < newFood) ? (int) Math.floor(Math.min(20, newFood)) : data.getFoodLevel();
+    var backupExhaustion = data.getExhaustionLevel();
 
     PacketDistributor.sendToPlayersTrackingEntityAndSelf(pPlayer, new SaturateScreenFXPacket(pPlayer.getId(), currentFood, data.getFoodLevel()));
 
     for (ItemStack stack : consumedItems) {
-      ItemStack result = stack.finishUsingItem(pLevel, pPlayer);
-      if (result.isEmpty()) {
-        continue;
-      }
-      if (result.hasCraftingRemainingItem()) {
-        pPlayer.getInventory().placeItemBackInInventory(result.getCraftingRemainingItem());
-        // TODO:
-      } else if (!result.equals(stack)) {
-        pPlayer.getInventory().placeItemBackInInventory(result);
+      int count = stack.getCount();
+      for (int i = 0; i < count; i++) {
+        ItemStack result = stack.finishUsingItem(pLevel, pPlayer);
+        if (result.isEmpty()) {
+          continue;
+        }
+        if (result.hasCraftingRemainingItem()) {
+          pPlayer.getInventory().placeItemBackInInventory(result.getCraftingRemainingItem());
+        } else if (!result.equals(stack)) {
+          pPlayer.getInventory().placeItemBackInInventory(result);
+        }
       }
     }
+
+    data.setFoodLevel(newBackupFood);
+    data.setSaturation(newBackupSaturation);
+    data.setExhaustion(backupExhaustion);
     return CastResult.success(instance.getCooldown());
   }
 
