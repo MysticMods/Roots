@@ -84,6 +84,8 @@ public class PedestalBlockEntity extends UseDelegatedBlockEntity implements Inve
       this.animationItem = inventory.getStackInSlot(0).copy();
       if (this.animationItem.getItem() instanceof BlockItem blockItem) {
         this.animationState = blockItem.getBlock().defaultBlockState();
+      } else {
+        this.animationState = Blocks.AIR.defaultBlockState();
       }
       setChanged();
       requestUpdateThisTick();
@@ -188,6 +190,8 @@ public class PedestalBlockEntity extends UseDelegatedBlockEntity implements Inve
     }
     if (this.animationItem.getItem() instanceof BlockItem blockItem) {
       this.animationState = blockItem.getBlock().defaultBlockState();
+    } else {
+      this.animationState = Blocks.AIR.defaultBlockState();
     }
     this.animationTicks = pTag.getInt("animationTicks");
     if (this.animationTicks == Constants.PEDESTAL_ANIMATION_TICKS) {
@@ -211,6 +215,7 @@ public class PedestalBlockEntity extends UseDelegatedBlockEntity implements Inve
     return inventory.getStackInSlot(0);
   }
 
+  // TODO: Remove this
   @Nullable
   public BlockState getHeldBlockState() {
     if (this.animationTicks > 0 && !this.animationState.isAir()) {
