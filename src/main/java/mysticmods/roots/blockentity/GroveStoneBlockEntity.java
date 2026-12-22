@@ -397,6 +397,7 @@ public class GroveStoneBlockEntity extends BaseBoundedBlockEntity implements Ser
 
     List<BlockPos> consumerPositions = level.getData(ModAttachments.GROVE_CONSUMERS)
         .query(pPos, getGroveStoneSearchRadius());
+    consumerPositions.removeIf(pos -> !level.isLoaded(pos));
 
     Object2IntMap<BlockPos> powerCount = new Object2IntOpenHashMap<>();
 
