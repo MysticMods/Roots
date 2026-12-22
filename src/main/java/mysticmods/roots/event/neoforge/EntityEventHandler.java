@@ -376,7 +376,7 @@ public class EntityEventHandler {
   public static void onVillagerTrades(VillagerTradesEvent event) {
     if (event.getType() == VillagerProfession.BUTCHER) {
       // Novice
-      event.getTrades().get(1).add(
+      event.getTrades().get(0).add(
           new BasicItemListing(new ItemStack(ModItems.VENISON.get(), 7), new ItemStack(Items.EMERALD), 16, 2, 0.05f)
       );
       // Apprentice
