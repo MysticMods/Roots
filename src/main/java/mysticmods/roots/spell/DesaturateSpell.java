@@ -50,11 +50,11 @@ public class DesaturateSpell extends Spell {
 
     float originalHealth = pPlayer.getHealth();
 
-    float missing = pPlayer.getMaxHealth() - pPlayer.getHealth();
+    float missing = (pPlayer.getMaxHealth() - pPlayer.getHealth()) / multiplier;
     float healed = 0;
     int required = (int) Math.ceil(missing);
 
-    for (int i = 0; i <= required; i++) {
+    for (int i = 0; i < required; i++) {
       if (food > 1) {
         food--;
         healed += multiplier;
@@ -70,7 +70,7 @@ public class DesaturateSpell extends Spell {
 
     pPlayer.heal(healed);
     stats.setFoodLevel(food);
-    stats.setSaturation(Math.min(stats.getExhaustionLevel(), food));
+    stats.setSaturation(Math.min(stats.getSaturationLevel(), food));
     PacketDistributor.sendToPlayer((ServerPlayer) pPlayer, new DesaturateScreenFXPacket(originalHealth, pPlayer.getHealth(), originalFood, food));
     PacketDistributor.sendToPlayersTrackingEntityAndSelf(pPlayer, new HealFXPacket(pPlayer.getId(), healed));
     return CastResult.success(instance.getCooldown());
