@@ -69,7 +69,7 @@ public class LifeDrainSpell extends Spell {
     Util.shuffle(entities, pPlayer.getRandom());
 
     for (LivingEntity entity : entities) {
-      if (count > maxCount) {
+      if (count >= maxCount) {
         break;
       }
       if (entity.hurt(ModDamage.lifeDrain(pPlayer), this.damage)) {

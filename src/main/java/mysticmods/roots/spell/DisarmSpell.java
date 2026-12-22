@@ -66,7 +66,7 @@ public class DisarmSpell extends TwoRadiusSpell {
     int count = 0;
 
     for (LivingEntity entity : entities) {
-      if (count > this.count) {
+      if (count >= this.count) {
         break;
       }
 
@@ -82,22 +82,26 @@ public class DisarmSpell extends TwoRadiusSpell {
           continue;
         }
 
-        float thisChance = dropChance;
+        float thisChance = 1f;
 
-        // We never dropped if the item is tagged as un-droppable
-        if (stack.is(RootsTags.Items.DISABLE_DISARMING) || EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP)) {
-          continue;
-        }
+        if (!entity.getType().is(RootsTags.Entities.PLAYERS)) {
+          thisChance = dropChance;
 
-        if (mob != null) {
-          float defaultChance = ((AccessorMixinMob) mob).roots$getEquipmentDropChance(slot);
-          if (defaultChance == 0.0f) {
+          // We never dropped if the item is tagged as un-droppable
+          if (stack.is(RootsTags.Items.DISABLE_DISARMING) || EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP)) {
             continue;
           }
-          if (defaultChance < dropChance) {
-            defaultChance = dropChance;
+
+          if (mob != null) {
+            float defaultChance = ((AccessorMixinMob) mob).roots$getEquipmentDropChance(slot);
+            if (defaultChance == 0.0f) {
+              continue;
+            }
+            if (defaultChance < dropChance) {
+              defaultChance = dropChance;
+            }
+            thisChance = EnchantmentHelper.processEquipmentDropChance((ServerLevel) pLevel, entity, source, defaultChance);
           }
-          thisChance = EnchantmentHelper.processEquipmentDropChance((ServerLevel) pLevel, entity, source, defaultChance);
         }
 
         count++;
