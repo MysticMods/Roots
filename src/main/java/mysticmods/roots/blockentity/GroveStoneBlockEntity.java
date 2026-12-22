@@ -336,6 +336,7 @@ public class GroveStoneBlockEntity extends BaseBoundedBlockEntity implements Ser
           LivingEntity livingVariant = entity instanceof LivingEntity ? (LivingEntity) entity : null;
           boolean hasLiving = livingVariant != null;
 
+          // TODO: Move this to attachments instead
           if (hasLiving) {
             // If only `removeEffect` accepted `TagKey<MobEffect>`
             livingVariant.removeEffect(ModEffects.POWER_ELIGIBLE_POWERED);
