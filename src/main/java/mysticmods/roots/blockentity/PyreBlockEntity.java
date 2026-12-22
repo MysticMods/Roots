@@ -618,6 +618,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
           stopRitual(false);
         }
       } else {
+        // TODO: Only init the cache if we're actually going to be using it this tick
         if (cache != null) {
           cache.initCache(pLevel, ritualInstance.getPredicates());
         }

@@ -395,6 +395,11 @@ public abstract class Ritual implements IStoredDescriptionInstance<Ritual, IRitu
     this.descriptionStore.handleTooltip(strings);
   }
 
+  // TODO: Override for this
+  public boolean usesCacheThisTick(Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity) {
+    return true;
+  }
+
   // Predicates
   public static class Properties implements TooltipBuilder.AcceptsTooltip {
     private static final Interner<DataComponentMap> COMPONENT_INTERNER = Interners.newStrongInterner();
