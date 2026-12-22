@@ -126,27 +126,22 @@ public class SaturateSpell extends Spell {
     var newBackupFood = (data.getFoodLevel() < newFood) ? (int) Math.floor(Math.min(20, newFood)) : data.getFoodLevel();
     var backupExhaustion = data.getExhaustionLevel();
 
-    PacketDistributor.sendToPlayersTrackingEntityAndSelf(pPlayer, new SaturateScreenFXPacket(pPlayer.getId(), currentFood, data.getFoodLevel()));
-
     // TODO: Check if needed
     for (ItemStack stack : consumedItems) {
       int count = stack.getCount();
       for (int i = 0; i < count; i++) {
         ItemStack result = stack.finishUsingItem(pLevel, pPlayer);
-        if (result.isEmpty()) {
-          continue;
-        }
-/*        if (result.hasCraftingRemainingItem()) {
-          pPlayer.getInventory().placeItemBackInInventory(result.getCraftingRemainingItem());
-        } else if (!result.equals(stack)) {
+        if (!result.equals(stack)) {
           pPlayer.getInventory().placeItemBackInInventory(result);
-        }*/
+        }
       }
     }
 
     data.setFoodLevel(newBackupFood);
     data.setSaturation(newBackupSaturation);
     data.setExhaustion(backupExhaustion);
+
+    PacketDistributor.sendToPlayersTrackingEntityAndSelf(pPlayer, new SaturateScreenFXPacket(pPlayer.getId(), currentFood, data.getFoodLevel()));
     return CastResult.success(instance.getCooldown());
   }
 
