@@ -121,7 +121,7 @@ public class PositionCache {
 
       private final RandomSource random;
       private final IntSet iteratorConsumed = new IntOpenHashSet();
-      private int index;
+      private int index = -1;
 
       protected It(RandomSource random) {
         this.random = random;
