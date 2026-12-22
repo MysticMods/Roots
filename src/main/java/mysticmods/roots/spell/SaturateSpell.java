@@ -20,6 +20,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.items.IItemHandlerModifiable;
 import net.neoforged.neoforge.items.wrapper.PlayerMainInvWrapper;
@@ -127,6 +128,7 @@ public class SaturateSpell extends Spell {
 
     PacketDistributor.sendToPlayersTrackingEntityAndSelf(pPlayer, new SaturateScreenFXPacket(pPlayer.getId(), currentFood, data.getFoodLevel()));
 
+    // TODO: Check if needed
     for (ItemStack stack : consumedItems) {
       int count = stack.getCount();
       for (int i = 0; i < count; i++) {
@@ -134,11 +136,11 @@ public class SaturateSpell extends Spell {
         if (result.isEmpty()) {
           continue;
         }
-        if (result.hasCraftingRemainingItem()) {
+/*        if (result.hasCraftingRemainingItem()) {
           pPlayer.getInventory().placeItemBackInInventory(result.getCraftingRemainingItem());
         } else if (!result.equals(stack)) {
           pPlayer.getInventory().placeItemBackInInventory(result);
-        }
+        }*/
       }
     }
 
