@@ -1,11 +1,10 @@
 package mysticmods.roots.block;
 
 import mysticmods.roots.api.block.StateProperties;
+import mysticmods.roots.api.blockentity.InventoryBlockEntity;
 import mysticmods.roots.api.reference.Shapes;
-import mysticmods.roots.blockentity.FungalTransmuterBlockEntity;
 import mysticmods.roots.blockentity.GroveCrafterBlockEntity;
 import mysticmods.roots.blockentity.template.BaseBlockEntity;
-import mysticmods.roots.init.ModAttachments;
 import mysticmods.roots.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
@@ -59,10 +58,11 @@ public class GroveCrafterBlock extends UseDelegatedBlock implements EntityBlock 
   }
 
   @Override
-  protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
-    super.onRemove(state, level, pos, newState, movedByPiston);
-    if (!level.isClientSide() && level.getBlockEntity(pos) instanceof GroveCrafterBlockEntity gcbe) {
+  protected void onRemove(BlockState pState, Level level, BlockPos pos, BlockState pNewState, boolean movedByPiston) {
+    if (pState.hasBlockEntity() && (!pState.is(pNewState.getBlock()) || !pNewState.hasBlockEntity()) && level.getBlockEntity(pos) instanceof GroveCrafterBlockEntity gcbe) {
       gcbe.outputStoredItems(null);
     }
+
+    super.onRemove(pState, level, pos, pNewState, movedByPiston);
   }
 }
