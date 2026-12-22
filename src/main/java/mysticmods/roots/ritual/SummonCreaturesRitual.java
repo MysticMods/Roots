@@ -59,6 +59,8 @@ public class SummonCreaturesRitual extends Ritual {
             // TODO:
             /*        failedUnlocks.failedUnlocks().forEach(o -> RootsAPI.LOG.info("Failed grant of type " + o.type().name() + " with id " + o.id()));*/
             failedGrants.report();
+            // TODO: I'm not really sure if this is required
+            return;
           }
         }
 
