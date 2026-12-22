@@ -197,7 +197,7 @@ public class LightDrifterEntity extends LivingEntity implements TraceableEntity 
     return HumanoidArm.LEFT;
   }
 
-  public void handleMovePlayer(ServerboundMoveLightDrifterPacket packet) {
+  public void handleMovePlayer(Player sender, ServerboundMoveLightDrifterPacket packet) {
     if (this.isRemoved()) {
       return;
     }
@@ -207,43 +207,48 @@ public class LightDrifterEntity extends LivingEntity implements TraceableEntity 
     }
     if (containsInvalidValues(packet.getX(0.0), packet.getY(0.0), packet.getZ(0.0), packet.getYRot(0.0F), packet.getXRot(0.0F))) {
       return;
-    } else {
-      if (this.moveTickCount == 0) {
-        this.resetPosition();
-      }
-
-      Player player = level().getPlayerByUUID(snapshot.getPlayer());
-      if (player == null) {
-        return;
-      }
-
-      double d0 = clampHorizontal(packet.getX(this.getX()));
-      double d1 = clampVertical(packet.getY(this.getY()));
-      double d2 = clampHorizontal(packet.getZ(this.getZ()));
-      float f = Mth.wrapDegrees(packet.getYRot(this.getYRot()));
-      float f1 = Mth.wrapDegrees(packet.getXRot(this.getXRot()));
-      double d3 = this.getX();
-      double d4 = this.getY();
-      double d5 = this.getZ();
-      if (player.distanceToSqr(d0, d1, d2) > snapshot.getMaxDistance()) {
-        this.absMoveTo(this.firstGoodX, this.firstGoodY, this.firstGoodZ, f, f1);
-        return;
-      }
-
-      double d6 = d0 - this.lastGoodX;
-      double d7 = d1 - this.lastGoodY;
-      double d8 = d2 - this.lastGoodZ;
-      this.move(MoverType.PLAYER, new Vec3(d6, d7, d8));
-
-      this.absMoveTo(d0, d1, d2, f, f1);
-      Vec3 vec3 = new Vec3(this.getX() - d3, this.getY() - d4, this.getZ() - d5);
-      this.setOnGroundWithMovement(packet.isOnGround(), vec3);
-      this.setKnownMovement(vec3);
-      this.lastGoodX = this.getX();
-      this.lastGoodY = this.getY();
-      this.lastGoodZ = this.getZ();
-      this.hasImpulse = true;
     }
+
+    Player player = level().getPlayerByUUID(snapshot.getPlayer());
+    if (player == null) {
+      return;
+    }
+
+    // TODO: Should this be `equals`?
+    if (player != sender) {
+      return;
+    }
+
+    if (this.moveTickCount == 0) {
+      this.resetPosition();
+    }
+
+    double d0 = clampHorizontal(packet.getX(this.getX()));
+    double d1 = clampVertical(packet.getY(this.getY()));
+    double d2 = clampHorizontal(packet.getZ(this.getZ()));
+    float f = Mth.wrapDegrees(packet.getYRot(this.getYRot()));
+    float f1 = Mth.wrapDegrees(packet.getXRot(this.getXRot()));
+    double d3 = this.getX();
+    double d4 = this.getY();
+    double d5 = this.getZ();
+    if (player.distanceToSqr(d0, d1, d2) > snapshot.getMaxDistance()) {
+      this.absMoveTo(this.firstGoodX, this.firstGoodY, this.firstGoodZ, f, f1);
+      return;
+    }
+
+    double d6 = d0 - this.lastGoodX;
+    double d7 = d1 - this.lastGoodY;
+    double d8 = d2 - this.lastGoodZ;
+    this.move(MoverType.PLAYER, new Vec3(d6, d7, d8));
+
+    this.absMoveTo(d0, d1, d2, f, f1);
+    Vec3 vec3 = new Vec3(this.getX() - d3, this.getY() - d4, this.getZ() - d5);
+    this.setOnGroundWithMovement(packet.isOnGround(), vec3);
+    this.setKnownMovement(vec3);
+    this.lastGoodX = this.getX();
+    this.lastGoodY = this.getY();
+    this.lastGoodZ = this.getZ();
+    this.hasImpulse = true;
   }
 
   private void resetPosition() {
