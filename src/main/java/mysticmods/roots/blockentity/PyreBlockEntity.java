@@ -555,23 +555,26 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
     this.revalidateRecipe();
   }
 
-  public void stopRitual() {
-    stopRitual(true);
-  }
-
+  // TODO: See PyreFlags
   @SuppressWarnings("DataFlowIssue")
-  public void stopRitual(boolean doLight) {
+  public void stopRitual(boolean potentiallyGoingToRelight) {
     resetBounds();
     if (ritualInstance != null) {
-      if (!doLight) {
+      if (!potentiallyGoingToRelight) {
+        // TODO: Differentiate between ritual being stopped while still going
+        // and finishing naturally
         ritualInstance.stops(getLevel(), getBlockPos(), getBlockState(), this, getRandom());
       }
       ritualInstance.ends(getLevel(), getBlockPos(), getBlockState(), this, getRandom());
     }
     clearCurrentRitual();
     setChanged();
-    getLevel().setBlock(getBlockPos(), getBlockState().setValue(PyreBlock.ACTIVE, false)
-        .setValue(PyreBlock.LIT, !doLight), 3);
+    var stateAt = getBlockState();
+    if (potentiallyGoingToRelight) {
+      getLevel().setBlock(getBlockPos(), stateAt.setValue(PyreBlock.ACTIVE, false), 3);
+    } else {
+      getLevel().setBlock(getBlockPos(), stateAt.setValue(PyreBlock.ACTIVE, false).setValue(PyreBlock.LIT, false), 3);
+    }
   }
 
   @Nullable
@@ -603,13 +606,15 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
         revalidateRecipe();
         if (stateHolder.is(RecipeState.MATCHING) && !stateHolder.is(InventoryState.EMPTY)
             && recipeCache.areSameRecipe() && getLastPlayer() != null) {
+          var previous = ritualInstance;
           stopRitual(true);
-          // This is broken if light fails because of conditions
-          if (!light(getLastPlayer()).consumesAction()) {
-            stopRitual(true);
+          if (light(getLastPlayer()) != InteractionResult.SUCCESS) {
+            previous.stops(pLevel, pPos, getBlockState(), this, getRandom());
+            // TODO: Just change the blockstate, don't do anything else
+            stopRitual(false);
           }
         } else {
-          stopRitual();
+          stopRitual(false);
         }
       } else {
         if (cache != null) {
