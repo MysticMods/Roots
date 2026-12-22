@@ -51,8 +51,8 @@ public class GeasSpell extends Spell {
     this.maxDistance = dataMap.get(ModSpells.GEAS_MAX_DISTANCE);
   }
 
-  private static final Function<Player, Predicate<Entity>> GEAS_PREDICATE = Util.memoize((pPlayer) -> EntitySelector.NO_SPECTATORS.and(Entity::isAlive)
-      .and(EntityUtils.isHostileTo(pPlayer).and(o -> !o.getType().is(RootsTags.Entities.GEAS_EXCLUDE) && !o.getType().is(RootsTags.Entities.GEAS_INELIGIBLE))));
+  private static final Function<Player, Predicate<Entity>> GEAS_PREDICATE = (pPlayer) -> EntitySelector.NO_SPECTATORS.and(Entity::isAlive)
+      .and(EntityUtils.isHostileTo(pPlayer).and(o -> !o.getType().is(RootsTags.Entities.GEAS_EXCLUDE) && !o.getType().is(RootsTags.Entities.GEAS_INELIGIBLE)));
 
   // TODO: Make this configurable
   private static final AABB bounds = new AABB(-4, -4, -4, 5, 5, 5);
