@@ -72,8 +72,10 @@ public class PurityRitual extends Ritual {
               if (toRemove.isEmpty()) {
                 break;
               }
-              Holder<MobEffect> effectToRemove = toRemove.get(randomSource.nextInt(toRemove.size())).getEffect();
+              int index = randomSource.nextInt(toRemove.size());
+              Holder<MobEffect> effectToRemove = toRemove.get(index).getEffect();
               entity.removeEffect(effectToRemove);
+              toRemove.remove(index);
             }
           }
           toRemove.clear();
