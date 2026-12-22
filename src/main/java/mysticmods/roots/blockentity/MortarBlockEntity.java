@@ -69,7 +69,7 @@ public class MortarBlockEntity extends UseDelegatedBlockEntity implements Server
   };
   private final MortarCrafting playerlessCrafting = new MortarCrafting(inventory, this, null);
   private final List<ItemStack> previousRecipeItems = new ArrayList<>();
-  private int uses = -1;
+  private int uses = 0;
   private BlockCapabilityCache<IItemHandler, Direction> capabilityCache;
   private BiRecipeCache<Spell, MortarCrafting, MortarRecipe> recipeCache = new BiRecipeCache<>(ResolvedRecipes.MORTAR, this::getPlayerlessCrafting);
 
@@ -246,8 +246,8 @@ public class MortarBlockEntity extends UseDelegatedBlockEntity implements Server
               );
               ModActions.CRAFT_RECIPE.get().accept(context);
             }
-            uses = -1;
-            cachedRecipe = null;
+            uses = 0;
+            recipeCache.clearCachedRecipe();
           }
 
           requestUpdateThisTick();
