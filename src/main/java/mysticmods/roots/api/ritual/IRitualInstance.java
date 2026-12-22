@@ -159,12 +159,12 @@ public interface IRitualInstance extends RitualLike, IModified<Ritual, RitualMod
     asRitual().starts(this, pLevel, pPos, pState, blockEntity, random);
   }
 
-  // This function is called when a ritual stops and is not about to immediately restart.
-  default void stops(Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity, RandomSource random) {
-    asRitual().stops(this, pLevel, pPos, pState, blockEntity, random);
+  // This function is called when a ritual naturally completes
+  default void finishes(Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity, RandomSource random) {
+    asRitual().finishes(this, pLevel, pPos, pState, blockEntity, random);
   }
 
-  // This function is always called when a ritual stops, even if it is about to immediately restart; it is also called whenever the pyre is broken.
+  // This function is always called when a ritual stops: if the block entity was removed, the pyre was extinguished, or the ritual naturally completed, etc
   default void ends(Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity, RandomSource random) {
     asRitual().ends(this, pLevel, pPos, pState, blockEntity, random);
   }

@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import mysticmods.roots.api.RootsAPI;
 
+// TODO: Handle synchronization/saving
 public class RitualInformation {
   public static final MapCodec<RitualInformation> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(Codec.BOOL.fieldOf("heavy_storms_active")
               .forGetter(o -> o.heavyStormsActive),

@@ -563,7 +563,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
       if (!potentiallyGoingToRelight) {
         // TODO: Differentiate between ritual being stopped while still going
         // and finishing naturally
-        ritualInstance.stops(getLevel(), getBlockPos(), getBlockState(), this, getRandom());
+        ritualInstance.finishes(getLevel(), getBlockPos(), getBlockState(), this, getRandom());
       }
       ritualInstance.ends(getLevel(), getBlockPos(), getBlockState(), this, getRandom());
     }
@@ -609,7 +609,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
           var previous = ritualInstance;
           stopRitual(true);
           if (light(getLastPlayer()) != InteractionResult.SUCCESS) {
-            previous.stops(pLevel, pPos, getBlockState(), this, getRandom());
+            previous.finishes(pLevel, pPos, getBlockState(), this, getRandom());
             // TODO: Just change the blockstate, don't do anything else
             stopRitual(false);
           }

@@ -212,11 +212,11 @@ public abstract class Ritual implements IStoredDescriptionInstance<Ritual, IRitu
   public void starts(IRitualInstance instance, Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity, RandomSource random) {
   }
 
-  // This function is called when a ritual stops and is not about to immediately restart.
-  public void stops(IRitualInstance instance, Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity, RandomSource random) {
+  // This function is called when a ritual naturally completes
+  public void finishes(IRitualInstance instance, Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity, RandomSource random) {
   }
 
-  // This function is always called when a ritual stops, even if it is about to immediately restart; it is also called whenever the pyre is broken.
+  // This function is always called when a ritual stops: if the block entity was removed, the pyre was extinguished, or the ritual naturally completed, etc
   public void ends(IRitualInstance instance, Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity, RandomSource random) {
   }
 

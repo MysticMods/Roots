@@ -39,11 +39,11 @@ public class ProtectionRitual extends Ritual {
 
     if (dayTime % dayLength >= 0 && dayTime % dayLength < nightThreshold) {
       if (lengthensDay) {
-        server.setDayTimePerTick(nightSpeed);
+        server.setDayTimePerTick(daySpeed);
       }
     } else {
       if (shortensNight) {
-        server.setDayTimePerTick(daySpeed);
+        server.setDayTimePerTick(nightSpeed);
       }
     }
 
@@ -60,16 +60,10 @@ public class ProtectionRitual extends Ritual {
   }
 
   @Override
-  public void stops(IRitualInstance instance, Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity, RandomSource random) {
-    super.stops(instance, pLevel, pPos, pState, blockEntity, random);
-    RitualInformation info = pLevel.getData(ModAttachments.RITUAL_INFORMATION);
-    info.stopProtection();
-  }
-
-  @Override
   public void ends(IRitualInstance instance, Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity, RandomSource random) {
     super.ends(instance, pLevel, pPos, pState, blockEntity, random);
-
+    RitualInformation info = pLevel.getData(ModAttachments.RITUAL_INFORMATION);
+    info.stopProtection();
     ServerLevel server = (ServerLevel) pLevel;
     server.setDayTimePerTick(-1f);
   }

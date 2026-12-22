@@ -71,8 +71,8 @@ public class HeavyStormsRitual extends Ritual {
   }
 
   @Override
-  public void stops(IRitualInstance instance, Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity, RandomSource random) {
-    super.stops(instance, pLevel, pPos, pState, blockEntity, random);
+  public void ends(IRitualInstance instance, Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity, RandomSource random) {
+    super.ends(instance, pLevel, pPos, pState, blockEntity, random);
     RitualInformation info = pLevel.getData(ModAttachments.RITUAL_INFORMATION);
     info.stopHeavyStorms();
   }
