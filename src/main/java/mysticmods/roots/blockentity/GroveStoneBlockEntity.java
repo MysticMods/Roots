@@ -77,10 +77,11 @@ public class GroveStoneBlockEntity extends BaseBoundedBlockEntity implements Ser
     return groveStoneBoundingBox;
   }
 
+  // TODO: All of these searches should be using POIs, etc, instead
   public static int getGroveStoneSearchRadius() {
     if (groveStoneSearchRadius == -1) {
-      groveStoneSearchRadius = ConfigManager.GROVE_STONE_POWER_RANGE_X.getAsInt() *
-          ConfigManager.GROVE_STONE_POWER_RANGE_Y.getAsInt() *
+      groveStoneSearchRadius = ConfigManager.GROVE_STONE_POWER_RANGE_X.getAsInt() +
+          ConfigManager.GROVE_STONE_POWER_RANGE_Y.getAsInt() +
           ConfigManager.GROVE_STONE_POWER_RANGE_Z.getAsInt();
     }
     return groveStoneSearchRadius;
