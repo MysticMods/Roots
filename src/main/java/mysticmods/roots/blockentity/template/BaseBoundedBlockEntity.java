@@ -176,7 +176,7 @@ public abstract class BaseBoundedBlockEntity extends BaseBlockEntity implements 
       if (output != null && (lastOutput == null || lastOutput.getCapability() != output)) {
         stacks = outputAdjacent(stacks, output);
         if (stacks.isEmpty()) {
-          lastOutput = BlockCapabilityCache.create(Capabilities.ItemHandler.BLOCK, (ServerLevel) getLevel(), pos, null);
+          lastOutput = BlockCapabilityCache.create(Capabilities.ItemHandler.BLOCK, (ServerLevel) getLevel(), pos, direction.getOpposite());
           return stacks;
         }
       }
