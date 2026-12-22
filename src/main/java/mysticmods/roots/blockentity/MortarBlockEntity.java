@@ -12,6 +12,7 @@ import mysticmods.roots.api.recipe.cache.BiRecipeCache;
 import mysticmods.roots.api.recipe.cache.IRecipeValidator;
 import mysticmods.roots.api.recipe.inventory.RecipeInventory;
 import mysticmods.roots.api.spell.Spell;
+import mysticmods.roots.block.MortarBlock;
 import mysticmods.roots.blockentity.template.UseDelegatedBlockEntity;
 import mysticmods.roots.config.ConfigManager;
 import mysticmods.roots.init.ModActions;
@@ -61,6 +62,7 @@ public class MortarBlockEntity extends UseDelegatedBlockEntity implements Server
     @Override
     protected void onContentsChanged(int slot) {
       if (MortarBlockEntity.this.hasLevel() && !MortarBlockEntity.this.getLevel().isClientSide()) {
+        MortarBlockEntity.this.uses = 0;
         MortarBlockEntity.this.getLevel().invalidateCapabilities(MortarBlockEntity.this.getBlockPos());
         MortarBlockEntity.this.revalidateRecipe();
         MortarBlockEntity.this.requestUpdateThisTick();
