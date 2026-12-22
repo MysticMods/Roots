@@ -84,13 +84,13 @@ public class DisarmSpell extends TwoRadiusSpell {
 
         float thisChance = 1f;
 
+        // We never dropped if the item is tagged as un-droppable
+        if (stack.is(RootsTags.Items.DISABLE_DISARMING) || EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP)) {
+          continue;
+        }
+
         if (!entity.getType().is(RootsTags.Entities.PLAYERS)) {
           thisChance = dropChance;
-
-          // We never dropped if the item is tagged as un-droppable
-          if (stack.is(RootsTags.Items.DISABLE_DISARMING) || EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP)) {
-            continue;
-          }
 
           if (mob != null) {
             float defaultChance = ((AccessorMixinMob) mob).roots$getEquipmentDropChance(slot);
