@@ -27,6 +27,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.HandlerThread;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
@@ -59,7 +60,9 @@ public class PacketHandler {
     registrar.play(ServerboundFakeMenuPacket.TYPE, ServerboundFakeMenuPacket.CODEC);
     registrar.play(ServerboundClearContainerPacket.TYPE, ServerboundClearContainerPacket.CODEC);
     registrar.play(ServerboundToggleSpellModifierPacket.TYPE, ServerboundToggleSpellModifierPacket.CODEC);
-    registrar.play(ServerboundDebugScreenTick.TYPE, ServerboundDebugScreenTick.CODEC);
+    if (!FMLEnvironment.production) {
+      registrar.play(ServerboundDebugScreenTick.TYPE, ServerboundDebugScreenTick.CODEC);
+    }
     registrar.play(ServerboundCycleStaffSpellPacket.TYPE, ServerboundCycleStaffSpellPacket.CODEC);
   }
 

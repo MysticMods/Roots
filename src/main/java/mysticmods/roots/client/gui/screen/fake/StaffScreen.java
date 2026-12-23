@@ -22,6 +22,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import javax.annotation.Nullable;
@@ -207,7 +208,7 @@ public class StaffScreen extends RootsScreen {
 
   @Override
   public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-    if (keyCode == BoundKeys.OPEN_POUCH.getKey().getValue()) {
+    if (!FMLEnvironment.production && keyCode == BoundKeys.OPEN_POUCH.getKey().getValue()) {
       PacketDistributor.sendToServer(new ServerboundDebugScreenTick(hand, inventorySlot));
       return true;
     }
