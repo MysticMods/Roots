@@ -116,7 +116,10 @@ public class GroveCrafterBlockEntity extends UseDelegatedBlockEntity implements 
     }
     lastPlayer = null;
     lastUuid = null;
-    level.setBlock(getBlockPos(), getBlockState().setValue(GroveCrafterBlock.CRAFTING, false), 3);
+    BlockState current = level.getBlockState(getBlockPos());
+    if (current.hasProperty(GroveCrafterBlock.CRAFTING)) {
+      level.setBlock(getBlockPos(), current.setValue(GroveCrafterBlock.CRAFTING, false), 3);
+    }
   }
 
   public boolean isCrafting() {
