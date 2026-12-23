@@ -615,8 +615,12 @@ public final class RootsLangProvider extends LanguageProvider {
     addItem(ModItems.WILDWOOD_BOW);
     addItem(ModItems.WILDWOOD_QUIVER);
     addItem(ModItems.WOODEN_SHEARS);
+    addItem(ModItems.WOODEN_KNIFE);
     addItem(ModItems.STONE_KNIFE);
+    addItem(ModItems.COPPER_KNIFE);
     addItem(ModItems.IRON_KNIFE);
+    addItem(ModItems.GOLDEN_KNIFE);
+    addItem(ModItems.SILVER_KNIFE);
     addItem(ModItems.DIAMOND_KNIFE);
     addItem(ModItems.NETHERITE_KNIFE);
     addItem(ModItems.RELIQUARY);

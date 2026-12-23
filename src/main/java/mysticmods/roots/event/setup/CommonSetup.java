@@ -58,8 +58,12 @@ public class CommonSetup {
       DispenserBlock.registerProjectileBehavior(ModItems.LIVING_ARROW.get());
 
       KnifeItem.KnifeDispenseBehaviour behaviour = new KnifeItem.KnifeDispenseBehaviour();
+      DispenserBlock.registerBehavior(ModItems.WOODEN_KNIFE.get(), behaviour);
       DispenserBlock.registerBehavior(ModItems.STONE_KNIFE.get(), behaviour);
+      DispenserBlock.registerBehavior(ModItems.COPPER_KNIFE.get(), behaviour);
       DispenserBlock.registerBehavior(ModItems.IRON_KNIFE.get(), behaviour);
+      DispenserBlock.registerBehavior(ModItems.GOLDEN_KNIFE.get(), behaviour);
+      DispenserBlock.registerBehavior(ModItems.SILVER_KNIFE.get(), behaviour);
       DispenserBlock.registerBehavior(ModItems.DIAMOND_KNIFE.get(), behaviour);
       DispenserBlock.registerBehavior(ModItems.NETHERITE_KNIFE.get(), behaviour);
 

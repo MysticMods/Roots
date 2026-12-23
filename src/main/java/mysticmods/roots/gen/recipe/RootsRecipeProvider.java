@@ -1523,6 +1523,16 @@ public final class RootsRecipeProvider extends RecipeProvider {
         .unlockedBy("has_grove_moss", has(RootsTags.Items.GROVE_MOSS_HERB))
         .save(c, RootsAPI.rl("moss_block_from_grove_moss"));
 
+    ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.WOODEN_KNIFE.get())
+        .pattern("  X")
+        .pattern(" W ")
+        .pattern("S  ")
+        .define('W', RootsTags.Items.WILDROOT_HERB)
+        .define('S', Tags.Items.RODS_WOODEN)
+        .define('X', ItemTags.PLANKS)
+        .unlockedBy("has_planks", has(ItemTags.PLANKS))
+        .save(c, RootsAPI.rl("wooden_knife"));
+
     ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.IRON_KNIFE.get())
         .pattern("  X")
         .pattern(" S ")
@@ -1531,6 +1541,15 @@ public final class RootsRecipeProvider extends RecipeProvider {
         .define('X', Tags.Items.INGOTS_IRON)
         .unlockedBy("has_iron_ingot", has(Tags.Items.INGOTS_IRON))
         .save(c, RootsAPI.rl("iron_knife"));
+
+    ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.GOLDEN_KNIFE.get())
+        .pattern("  X")
+        .pattern(" S ")
+        .pattern("S  ")
+        .define('S', Tags.Items.RODS_WOODEN)
+        .define('X', Tags.Items.INGOTS_GOLD)
+        .unlockedBy("has_gold_ingot", has(Tags.Items.INGOTS_GOLD))
+        .save(c, RootsAPI.rl("golden_knife"));
 
     ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.DIAMOND_KNIFE.get())
         .pattern("  X")
@@ -1544,13 +1563,11 @@ public final class RootsRecipeProvider extends RecipeProvider {
     // TODO: This is in the meincraft namespace
     netheriteSmithing(c, ModItems.DIAMOND_KNIFE.get(), RecipeCategory.COMBAT, ModItems.NETHERITE_KNIFE.get());
 
-/*
     // Copper
     ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.COPPER_KNIFE.get())
         .pattern("  X")
-        .pattern(" W ")
+        .pattern(" S ")
         .pattern("S  ")
-        .define('W', RootsTags.Items.WILDROOT_HERB)
         .define('S', Tags.Items.RODS_WOODEN)
         .define('X', Tags.Items.INGOTS_COPPER)
         .unlockedBy("has_copper_ingot", has(Tags.Items.INGOTS_COPPER))
@@ -1559,14 +1576,12 @@ public final class RootsRecipeProvider extends RecipeProvider {
     // Silver
     ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.SILVER_KNIFE.get())
         .pattern("  X")
-        .pattern(" W ")
+        .pattern(" S ")
         .pattern("S  ")
-        .define('W', RootsTags.Items.WILDROOT_HERB)
         .define('S', Tags.Items.RODS_WOODEN)
         .define('X', RootsTags.Items.SILVER_INGOT)
         .unlockedBy("has_silver_ingot", has(RootsTags.Items.SILVER_INGOT))
         .save(c, RootsAPI.rl("silver_knife"));
-*/
 
     // Stone
     ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.STONE_KNIFE.get())
