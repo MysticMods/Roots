@@ -179,7 +179,7 @@ public interface IRitualInstance extends RitualLike, IModified<Ritual, RitualMod
   }
 
   default boolean usesCacheThisTick (Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity) {
-    return asRitual().usesCacheThisTick(pLevel, pPos, pState, blockEntity);
+    return asRitual().usesCacheThisTick(this, pLevel, pPos, pState, blockEntity);
   }
 
   default void functionalTick(Level pLevel, BlockPos pPos, BlockState pState, @Nullable PositionCache pCache, PyreBlockEntity blockEntity, int duration, RandomSource randomSource) {

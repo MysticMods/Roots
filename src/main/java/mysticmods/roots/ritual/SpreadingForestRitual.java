@@ -25,4 +25,9 @@ public class SpreadingForestRitual extends Ritual {
   protected void initialize(Holder<Ritual> holder) {
 
   }
+
+  @Override
+  public boolean usesCacheThisTick(IRitualInstance iRitualInstance, Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity) {
+    return false;
+  }
 }

@@ -240,4 +240,9 @@ public class AnimalHarvestRitual extends Ritual {
     itemStackCountLimit = properties.get(ModRituals.ANIMAL_HARVEST_STACK_COUNT_LIMIT);
     itemStackLimit = properties.get(ModRituals.ANIMAL_HARVEST_STACK_LIMIT);
   }
+
+  @Override
+  public boolean usesCacheThisTick(IRitualInstance iRitualInstance, Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity) {
+    return false;
+  }
 }

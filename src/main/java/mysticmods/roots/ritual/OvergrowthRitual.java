@@ -113,4 +113,9 @@ public class OvergrowthRitual extends Ritual {
   protected void initialize(Holder<Ritual> holder) {
 
   }
+
+  @Override
+  public boolean usesCacheThisTick(IRitualInstance iRitualInstance, Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity) {
+    return duration % iRitualInstance.getInterval() == 0;
+  }
 }

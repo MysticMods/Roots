@@ -49,6 +49,11 @@ public class WindwallRitual extends Ritual {
   }
 
   @Override
+  public boolean usesCacheThisTick(IRitualInstance iRitualInstance, Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity) {
+    return false;
+  }
+
+  @Override
   protected void functionalTick(IRitualInstance instance, Level pLevel, BlockPos pPos, BlockState pState, @Nullable PositionCache pCache, PyreBlockEntity blockEntity, int duration, RandomSource randomSource) {
     assert pCache != null;
 

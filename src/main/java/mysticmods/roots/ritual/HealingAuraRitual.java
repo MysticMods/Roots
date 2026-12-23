@@ -64,4 +64,9 @@ public class HealingAuraRitual extends Ritual {
   public boolean requiresCache(IRitualInstance iRitualInstance) {
     return true;
   }
+
+  @Override
+  public boolean usesCacheThisTick(IRitualInstance iRitualInstance, Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity) {
+    return false;
+  }
 }

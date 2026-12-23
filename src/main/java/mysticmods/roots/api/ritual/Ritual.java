@@ -396,9 +396,7 @@ public abstract class Ritual implements IStoredDescriptionInstance<Ritual, IRitu
   }
 
   // TODO: Override for this
-  public boolean usesCacheThisTick(Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity) {
-    return true;
-  }
+  public abstract boolean usesCacheThisTick(IRitualInstance iRitualInstance, Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity);
 
   // Predicates
   public static class Properties implements TooltipBuilder.AcceptsTooltip {

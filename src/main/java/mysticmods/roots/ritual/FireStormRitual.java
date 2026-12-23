@@ -31,6 +31,11 @@ public class FireStormRitual extends Ritual {
   }
 
   @Override
+  public boolean usesCacheThisTick(IRitualInstance iRitualInstance, Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity) {
+    return duration % iRitualInstance.getInterval() == 0;
+  }
+
+  @Override
   protected void functionalTick(IRitualInstance instance, Level pLevel, BlockPos pPos, BlockState pState, @Nullable PositionCache pCache, PyreBlockEntity blockEntity, int duration, RandomSource randomSource) {
     assert pCache != null;
 

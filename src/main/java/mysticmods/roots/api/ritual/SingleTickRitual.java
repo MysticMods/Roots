@@ -16,9 +16,14 @@ public abstract class SingleTickRitual extends Ritual {
   @Override
   protected void functionalTick(IRitualInstance instance, Level pLevel, BlockPos pPos, BlockState pState, @Nullable PositionCache pCache, PyreBlockEntity blockEntity, int duration, RandomSource randomSource) {
     if (duration % instance.getInterval() == 0) {
-      singleTick(instance ,pLevel, pPos, pState, pCache, blockEntity, duration, randomSource);
+      singleTick(instance, pLevel, pPos, pState, pCache, blockEntity, duration, randomSource);
     }
   }
 
   protected abstract void singleTick(IRitualInstance instance, Level pLevel, BlockPos pPos, BlockState pState, @Nullable PositionCache pCache, PyreBlockEntity blockEntity, int duration, RandomSource randomSource);
+
+  @Override
+  public boolean usesCacheThisTick(IRitualInstance iRitualInstance, Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity) {
+    return duration % iRitualInstance.getInterval() == 0;
+  }
 }

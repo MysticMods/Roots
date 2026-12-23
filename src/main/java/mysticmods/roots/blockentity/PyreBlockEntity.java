@@ -642,7 +642,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
         }
       } else {
         // TODO: Only init the cache if we're actually going to be using it this tick
-        if (cache != null) {
+        if (cache != null && ritualInstance.usesCacheThisTick(pLevel, pPos, pState, this)) {
           cache.initCache(pLevel, ritualInstance.getPredicates());
         }
         ritualInstance.tick(pLevel, pPos, pState, this, cache, this.getRandom());

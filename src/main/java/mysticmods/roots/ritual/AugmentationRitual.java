@@ -118,4 +118,9 @@ public class AugmentationRitual extends Ritual {
     glowDuration = properties.get(ModRituals.AUGMENTATION_GLOW_DURATION);
     count = properties.get(ModRituals.AUGMENTATION_COUNT);
   }
+
+  @Override
+  public boolean usesCacheThisTick(IRitualInstance iRitualInstance, Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity) {
+    return false;
+  }
 }

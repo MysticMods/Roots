@@ -55,6 +55,11 @@ public class BloomingRitual extends Ritual {
     return PREDICATES;
   }
 
+  @Override
+  public boolean usesCacheThisTick(IRitualInstance iRitualInstance, Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity) {
+    return duration % iRitualInstance.getInterval() == 0;
+  }
+
   // TODO:
   @SuppressWarnings("deprecation")
   @Override

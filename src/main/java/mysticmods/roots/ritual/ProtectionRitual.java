@@ -95,4 +95,9 @@ public class ProtectionRitual extends Ritual {
       nightSpeed = 1;
     }
   }
+
+  @Override
+  public boolean usesCacheThisTick(IRitualInstance iRitualInstance, Level pLevel, BlockPos pPos, BlockState pState, PyreBlockEntity blockEntity) {
+    return false;
+  }
 }
