@@ -4,6 +4,7 @@ import mysticmods.roots.api.RootsAPI;
 import mysticmods.roots.api.RootsTags;
 import mysticmods.roots.api.block.StateProperties;
 import mysticmods.roots.api.blockentity.InventoryBlockEntity;
+import mysticmods.roots.api.blockentity.PyreFlags;
 import mysticmods.roots.api.reference.Shapes;
 import mysticmods.roots.blockentity.PyreBlockEntity;
 import mysticmods.roots.blockentity.template.BaseBlockEntity;
@@ -13,6 +14,7 @@ import mysticmods.roots.init.ModBlocks;
 import mysticmods.roots.init.ModParticles;
 import mysticmods.roots.init.ModSounds;
 import mysticmods.roots.particle.RootsParticleOptions;
+import mysticmods.roots.util.ItemUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
@@ -49,6 +51,7 @@ import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.ItemAbility;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -118,7 +121,7 @@ public class PyreBlock extends UseDelegatedBlock implements EntityBlock, SimpleW
               RootsAPI.LOG.info("Actually stopping ritual at {} in {} as item ability {} was triggered by player {}", context.getClickedPos(), level.dimension()
                   .location(), itemAbility, context.getPlayer());
             }
-            pyre.stopRitual(false);
+            pyre.stopRitual(EnumSet.of(PyreFlags.PYRE_EXTINGUISHED, PyreFlags.SET_UNLIT, PyreFlags.SET_INACTIVE));
             pyre.updateStateHolder();
           } else {
             RootsAPI.LOG.info("Simulated stopping ritual at {} in {} as item ability {} was triggered by player {}", context.getClickedPos(), level.dimension()
@@ -156,15 +159,9 @@ public class PyreBlock extends UseDelegatedBlock implements EntityBlock, SimpleW
       Containers.dropContents(pLevel, pPos, ibe.getItems());
 
       if (ibe instanceof PyreBlockEntity pyre) {
-        pyre.removed();
-        List<ItemStack> popped = pyre.popStoredItems();
-        if (!popped.isEmpty()) {
-          NonNullList<ItemStack> items = NonNullList.withSize(popped.size(), ItemStack.EMPTY);
-          for (int i = 0; i < popped.size(); i++) {
-            items.set(i, popped.get(i));
-          }
-          Containers.dropContents(pLevel, pPos, items);
-        }
+        // This handles stopping the ritual, we don't care about the states though
+        pyre.stopRitual(EnumSet.of(PyreFlags.PYRE_BROKEN));
+        ItemUtil.Spawn.spawnItems(pLevel, pPos, pyre.popStoredItems());
       }
     }
     super.onRemove(pState, pLevel, pPos, pNewState, pIsMoving);

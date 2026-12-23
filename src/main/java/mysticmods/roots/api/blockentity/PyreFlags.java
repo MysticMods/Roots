@@ -1,9 +1,8 @@
 package mysticmods.roots.api.blockentity;
 
 public enum PyreFlags {
-  // TODO:
-  MAY_RELIGHT,
-  NO_RELIGHT,
-  EXTINGUISH,
-  NATURAL_FINISH
+  SET_INACTIVE,
+  SET_UNLIT,
+  PYRE_BROKEN,
+  PYRE_EXTINGUISHED
 }

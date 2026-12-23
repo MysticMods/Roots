@@ -63,10 +63,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import net.neoforged.neoforge.items.IItemHandler;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 import java.util.function.Function;
 import java.util.function.IntSupplier;
 
@@ -202,7 +199,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
             RootsAPI.LOG.info("Stopping ritual on PyreBlockEntity at {} in {} as player {} used an item with a suitable water fluid ({})", pos, level.dimension()
                 .location(), player, inHand);
           }
-          stopRitual(false);
+          stopRitual(EnumSet.of(PyreFlags.SET_INACTIVE, PyreFlags.SET_UNLIT, PyreFlags.PYRE_EXTINGUISHED));
           if (!player.isCreative()) {
             fluidHandler.drain(toDrain, IFluidHandler.FluidAction.EXECUTE);
             player.setItemInHand(hand, fluidHandler.getContainer());
@@ -555,25 +552,54 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
     this.revalidateRecipe();
   }
 
-  // TODO: See PyreFlags
-  @SuppressWarnings("DataFlowIssue")
-  public void stopRitual(boolean potentiallyGoingToRelight) {
+  public void stopRitual (EnumSet<PyreFlags> flags) {
     resetBounds();
-    if (ritualInstance != null) {
-      if (!potentiallyGoingToRelight) {
-        // TODO: Differentiate between ritual being stopped while still going
-        // and finishing naturally
-        ritualInstance.finishes(getLevel(), getBlockPos(), getBlockState(), this, getRandom());
-      }
-      ritualInstance.ends(getLevel(), getBlockPos(), getBlockState(), this, getRandom());
+
+    var level = getLevel();
+
+    if (level == null) {
+      RootsAPI.LOG.error("Level was somehow null when trying to stop a ritual for {} at {}", this, getBlockPos());
+      return;
     }
-    clearCurrentRitual();
+
+    var pos = getBlockPos();
+    var random = getRandom();
+    BlockState state = getBlockState();
+
+    if (ritualInstance != null) {
+      // The ritual didn't end naturally if the pyre was broken or extinguished
+      if (!flags.contains(PyreFlags.PYRE_BROKEN) && !flags.contains(PyreFlags.PYRE_EXTINGUISHED)) {
+        ritualInstance.finishes(level, pos, state, this, random);
+      }
+
+      // This one is always called
+      ritualInstance.ends(level, pos, state, this, random);
+
+      // This one is only called if the pyre has been broken
+      if (flags.contains(PyreFlags.PYRE_BROKEN)) {
+        ritualInstance.removed(level, pos, state, this, random);
+      }
+
+      // We always clear the current ritual
+      clearCurrentRitual();
+    }
+
+    var newState = state;
+
+    // Only set inactive if requested (default: true)
+    if (flags.contains(PyreFlags.SET_INACTIVE) && newState.hasProperty(PyreBlock.ACTIVE) && newState.getValue(PyreBlock.ACTIVE)) {
+      newState = newState.setValue(PyreBlock.ACTIVE, false);
+    }
+
+    // Only unlight if requested (if we're going to relight etc etc)
+    if (flags.contains(PyreFlags.SET_UNLIT) && newState.hasProperty(PyreBlock.LIT) && newState.getValue(PyreBlock.LIT)) {
+      newState = newState.setValue(PyreBlock.LIT, false);
+    }
+
     setChanged();
-    var stateAt = getBlockState();
-    if (potentiallyGoingToRelight) {
-      getLevel().setBlock(getBlockPos(), stateAt.setValue(PyreBlock.ACTIVE, false), 3);
-    } else {
-      getLevel().setBlock(getBlockPos(), stateAt.setValue(PyreBlock.ACTIVE, false).setValue(PyreBlock.LIT, false), 3);
+
+    if (state != newState) {
+      level.setBlock(getBlockPos(), newState, 3);
     }
   }
 
@@ -606,16 +632,12 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
         revalidateRecipe();
         if (stateHolder.is(RecipeState.MATCHING) && !stateHolder.is(InventoryState.EMPTY)
             && recipeCache.areSameRecipe() && getLastPlayer() != null) {
-          var previous = ritualInstance;
-          stopRitual(true);
-          // TODO: Relights need to properly handle where they drop the output
+          stopRitual(EnumSet.of(PyreFlags.SET_INACTIVE));
           if (light(getLastPlayer()) != InteractionResult.SUCCESS) {
-            previous.finishes(pLevel, pPos, getBlockState(), this, getRandom());
-            // TODO: Just change the blockstate, don't do anything else
-            stopRitual(false);
+            stopRitual(EnumSet.of(PyreFlags.SET_UNLIT));
           }
         } else {
-          stopRitual(false);
+          stopRitual(EnumSet.of(PyreFlags.SET_INACTIVE, PyreFlags.SET_UNLIT));
         }
       } else {
         // TODO: Only init the cache if we're actually going to be using it this tick
@@ -648,15 +670,6 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
 
     if (recomputeState() || changed) {
       requestUpdateThisTick();
-    }
-  }
-
-  public void removed() {
-    if (getLevel() != null && !getLevel().isClientSide()) {
-      if (ritualInstance != null) {
-        ritualInstance.ends(getLevel(), getBlockPos(), getBlockState(), this, getRandom());
-        ritualInstance.removed(getLevel(), getBlockPos(), getBlockState(), this, getRandom());
-      }
     }
   }
 
