@@ -22,6 +22,7 @@ import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 // TODO: Let's just reimplement this conceptually
+@Deprecated
 public class JauntSpell extends Spell {
   private int jauntDistance;
 

@@ -50,7 +50,8 @@ public class HarvestSpell extends TwoRadiusSpell {
     final Block block = tempBlock;
 
     FakePlayerUtil.buildItems(pLevel, pLevel.getRandom());
-    BoundingBox search = getBoundingBox().moved((int) pPlayer.getX(), (int) pPlayer.getY(), (int) pPlayer.getZ());
+    BlockPos playerPos = pPlayer.blockPosition();
+    BoundingBox search = getBoundingBox().moved(playerPos.getX(), playerPos.getY(), playerPos.getZ());
     List<BlockPos> positions = new ArrayList<>();
     BlockPos.betweenClosedStream(search).forEach(pos -> {
       BlockState state = pLevel.getBlockState(pos);
