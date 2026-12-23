@@ -59,8 +59,11 @@ public class ServerNetworkHooks {
     ItemStack stack;
     if (hand != null) {
       stack = player.getItemInHand(hand);
-    } else {
+    } else if (inventorySlot >= 0) {
       stack = player.getInventory().getItem(inventorySlot);
+    } else {
+      RootsAPI.LOG.error("Invalid inventory slot and no specified hand for setSpellSlot for {} with spell {}", player, spell);
+      return;
     }
     if (!stack.is(RootsTags.Items.CASTING_TOOLS) || !stack.has(ModAttachments.SPELL_STORAGE)) {
       if (ConfigManager.DEBUG_KEYBINDS.getAsBoolean()) {
@@ -92,8 +95,11 @@ public class ServerNetworkHooks {
     ItemStack stack;
     if (hand != null) {
       stack = player.getItemInHand(hand);
-    } else {
+    } else if (inventorySlot >= 0) {
       stack = player.getInventory().getItem(inventorySlot);
+    } else {
+      RootsAPI.LOG.error("No specified hand and an invalid inventorySlot");
+      return;
     }
     if (!stack.is(RootsTags.Items.CASTING_TOOLS) || !stack.has(ModAttachments.SPELL_STORAGE)) {
       if (ConfigManager.DEBUG_KEYBINDS.getAsBoolean()) {
@@ -120,8 +126,11 @@ public class ServerNetworkHooks {
     ItemStack stack;
     if (hand != null) {
       stack = player.getItemInHand(hand);
-    } else {
+    } else if (inventorySlot >= 0){
       stack = player.getInventory().getItem(inventorySlot);
+    } else {
+      RootsAPI.LOG.error("Invalid inventory slot and no specified hand for swapSpells for {}", player);
+      return;
     }
     if (!stack.is(RootsTags.Items.CASTING_TOOLS) || !stack.has(ModAttachments.SPELL_STORAGE)) {
       if (ConfigManager.DEBUG_KEYBINDS.getAsBoolean()) {
@@ -216,8 +225,11 @@ public class ServerNetworkHooks {
     ItemStack stack;
     if (hand != null) {
       stack = player.getItemInHand(hand);
-    } else {
+    } else if (inventorySlot >= 0){
       stack = player.getInventory().getItem(inventorySlot);
+    } else {
+      RootsAPI.LOG.error("Invalid inventory slot and no specified hand for toggleSpellModifier for {} with spell {} and modifier {}", player, spell, modifier);
+      return;
     }
     if (!stack.is(RootsTags.Items.CASTING_TOOLS) || !stack.has(ModAttachments.SPELL_STORAGE)) {
       if (ConfigManager.DEBUG_KEYBINDS.getAsBoolean()) {
