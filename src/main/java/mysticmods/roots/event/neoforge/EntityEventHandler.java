@@ -432,7 +432,7 @@ public class EntityEventHandler {
       if (instance == null) {
         return;
       }
-      if (!event.getSource().is(RootsTags.DamageTypes.PETAL_SHELL_IGNORES)) {
+      if (!event.getSource().is(RootsTags.DamageTypes.PETAL_SHELL_IGNORES) && !event.getSource().is(RootsTags.DamageTypes.BYPASSES_PETAL_SHELL)) {
         if (instance.getAmplifier() == 0) {
           entity.removeEffect(ModEffects.PETAL_SHELL);
         } else {
@@ -441,7 +441,9 @@ public class EntityEventHandler {
           entity.addEffect(newInstance, entity);
         }
       }
-      event.setCanceled(true);
+      if (!event.getSource().is(RootsTags.DamageTypes.BYPASSES_PETAL_SHELL)) {
+        event.setCanceled(true);
+      }
     }
   }
 
