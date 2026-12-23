@@ -63,7 +63,7 @@ public abstract class ServerboundMoveLightDrifterPacket implements IRootsPacket 
   public void handle(IPayloadContext context) {
     Entity e = context.player().level().getEntity(this.entityId);
     if (e instanceof LightDrifterEntity drifter) {
-      drifter.handleMovePlayer(this);
+      drifter.handleMovePlayer(context.player(), this);
     }
   }
 
