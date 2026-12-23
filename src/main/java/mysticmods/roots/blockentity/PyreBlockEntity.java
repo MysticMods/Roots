@@ -633,6 +633,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
         if (stateHolder.is(RecipeState.MATCHING) && !stateHolder.is(InventoryState.EMPTY)
             && recipeCache.areSameRecipe() && getLastPlayer() != null) {
           stopRitual(EnumSet.of(PyreFlags.SET_INACTIVE));
+          // TODO: light also needs to accept PyreFlags
           if (light(getLastPlayer()) != InteractionResult.SUCCESS) {
             stopRitual(EnumSet.of(PyreFlags.SET_UNLIT));
           }
