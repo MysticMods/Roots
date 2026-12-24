@@ -73,7 +73,7 @@ public class MortarBlockEntity extends UseDelegatedBlockEntity implements Server
   private final List<ItemStack> previousRecipeItems = new ArrayList<>();
   private int uses = 0;
   private BlockCapabilityCache<IItemHandler, Direction> capabilityCache;
-  private BiRecipeCache<Spell, MortarCrafting, MortarRecipe> recipeCache = new BiRecipeCache<>(ResolvedRecipes.MORTAR, this::getPlayerlessCrafting);
+  private final BiRecipeCache<Spell, MortarCrafting, MortarRecipe> recipeCache = new BiRecipeCache<>(ResolvedRecipes.MORTAR, this::getPlayerlessCrafting);
 
   private MortarCrafting getPlayerlessCrafting() {
     return playerlessCrafting;

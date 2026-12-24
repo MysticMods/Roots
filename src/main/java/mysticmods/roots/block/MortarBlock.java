@@ -4,6 +4,7 @@ import mysticmods.roots.api.block.StateProperties;
 import mysticmods.roots.api.blockentity.InventoryBlockEntity;
 import mysticmods.roots.api.reference.Shapes;
 import mysticmods.roots.blockentity.MortarBlockEntity;
+import mysticmods.roots.blockentity.template.BaseBlockEntity;
 import mysticmods.roots.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Containers;
@@ -11,11 +12,14 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.Nullable;
 
 public class MortarBlock extends UseDelegatedBlock {
   public static final BooleanProperty PESTLE_INSIDE = StateProperties.Mortar.PESTLE_INSIDE;
@@ -48,5 +52,14 @@ public class MortarBlock extends UseDelegatedBlock {
       Containers.dropContents(pLevel, pPos, ibe.getItems());
     }
     super.onRemove(pState, pLevel, pPos, pNewState, pIsMoving);
+  }
+
+  @Override
+  public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
+    if (!level.isClientSide()) {
+      return BaseBlockEntity::serverTick;
+    } else {
+      return BaseBlockEntity::clientTick;
+    }
   }
 }
