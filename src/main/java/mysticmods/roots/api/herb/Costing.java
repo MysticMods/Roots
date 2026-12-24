@@ -242,7 +242,7 @@ public class Costing {
 
       if (total < ConfigManager.HERB_MINIMUM_ALERT.getAsDouble() && !isCreative && !tick) {
         // TODO: Translation key
-        player.displayClientMessage(Component.literal("Low on " + herb.getName() + "!"), !sentAlert);
+        player.displayClientMessage(Component.translatable("roots.message.low_herb", herb.getName()), !sentAlert);
         sentAlert = true;
       }
       totals.put(herb, total + (isCreative ? totalCosts.getDouble(herb) : 0));

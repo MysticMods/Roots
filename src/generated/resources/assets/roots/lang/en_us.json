@@ -776,6 +776,7 @@
   "roots.message.dandelion_cordial": "You feel well-rested!",
   "roots.message.dewgonia_not_waterlogged": "Unless using elemental soil, this crop must be planted on a waterlogged block.",
   "roots.message.grants_failed": "You've already learned everything this recipe can teach you!",
+  "roots.message.low_herb": "Low on %s!",
   "roots.message.modifier.already_learned": "You already know the modifier: %s",
   "roots.message.modifier.learned": "Learned new modifier: %s",
   "roots.message.recipe.failures": "A number of conditions were not met:",

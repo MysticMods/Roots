@@ -147,6 +147,7 @@ public final class RootsLangProvider extends LanguageProvider {
     add("roots.drinks.wakefulness", "Perks you up, night or day; shoos those scary phantoms away!");
     add("roots.drinks.sour", "Sour and awful to drink! Leaves you hungry.");
     add("roots.message.dandelion_cordial", "You feel well-rested!");
+    add("roots.message.low_herb", "Low on %s!");
 
     add("roots.message.recipe.requires", "Requires: %s");
     add("roots.message.recipe.failures", "A number of conditions were not met:");
