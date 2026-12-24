@@ -127,6 +127,7 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
     super(ModBlockEntities.FUNGAL_TRANSMUTER.get(), pWorldPosition, pBlockState);
     recipeCache.getCurrentRecipeCache().setCallback(() -> {
       this.record = null;
+      this.ticket = null;
       this.ticksConsumingPower = -1;
     });
   }
@@ -145,6 +146,7 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
   // TODO: Hud overlay should display sneak-use to cancel craft
   public void emergencyEject() {
     this.record = null;
+    this.ticket = null;
 
     List<ItemStack> removed = inventory.getItemsAndClear();
     for (ItemStack popped : removed) {
@@ -278,6 +280,7 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
     recipeCache.clearCachedRecipe();
     lifetime = 100;
     record = null;
+    ticket = null;
     ticksConsumingPower = -1;
 
     setChanged();
@@ -593,6 +596,7 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
     storedInputs.clear();
     ticksConsumingPower = -1;
     record = null;
+    ticket = null;
     recipeCache.clearCachedRecipe();
     recipeCache.clearCurrentRecipe();
     lastPlayer = null;
