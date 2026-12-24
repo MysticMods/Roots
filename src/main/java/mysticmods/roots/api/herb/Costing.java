@@ -240,7 +240,7 @@ public class Costing {
         total += herbEntry.count;
       }
 
-      if (total < ConfigManager.HERB_MINIMUM_ALERT.getAsDouble() && !isCreative && !tick) {
+      if (total < ConfigManager.HERB_MINIMUM_ALERT.getAsDouble() && !isCreative) {
         // TODO: Translation key
         player.displayClientMessage(Component.translatable("roots.message.low_herb", herb.getName()), !sentAlert);
         sentAlert = true;
