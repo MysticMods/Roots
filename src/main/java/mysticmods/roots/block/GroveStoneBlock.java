@@ -99,7 +99,7 @@ public class GroveStoneBlock extends HorizontalDirectionalBlock implements Simpl
   public BlockState getStateForPlacement(BlockPlaceContext pContext) {
     BlockPos blockpos = pContext.getClickedPos();
     boolean waterlogged = pContext.getLevel().getFluidState(blockpos).isSourceOfType(Fluids.WATER);
-    BlockState newState = blockpos.getY() < pContext.getLevel().getMaxBuildHeight() - 1 && pContext.getLevel()
+    BlockState newState = blockpos.getY() < pContext.getLevel().getMaxBuildHeight() - 2 && pContext.getLevel()
         .getBlockState(blockpos.above())
         .canBeReplaced(pContext) && pContext.getLevel().getBlockState(blockpos.above().above())
         .canBeReplaced(pContext) ? super.getStateForPlacement(pContext) : null;
@@ -121,8 +121,10 @@ public class GroveStoneBlock extends HorizontalDirectionalBlock implements Simpl
   @Override
   public void setPlacedBy(Level pLevel, BlockPos pPos, BlockState pState, LivingEntity pPlacer, ItemStack pStack) {
     pLevel.setBlock(pPos.above(), this.defaultBlockState().setValue(PART, StateProperties.Part.MIDDLE)
+        .setValue(WATERLOGGED, pLevel.getFluidState(pPos.above()).isSourceOfType(Fluids.WATER))
         .setValue(FACING, pState.getValue(FACING)), 3);
     pLevel.setBlock(pPos.above().above(), this.defaultBlockState().setValue(PART, StateProperties.Part.TOP)
+        .setValue(WATERLOGGED, pLevel.getFluidState(pPos.above().above()).isSourceOfType(Fluids.WATER))
         .setValue(FACING, pState.getValue(FACING)), 3);
   }
 
@@ -173,16 +175,17 @@ public class GroveStoneBlock extends HorizontalDirectionalBlock implements Simpl
   }
 
   protected void breakLinkedBlocks(LevelAccessor pLevel, BlockPos pPos, BlockState pState, @Nullable Player pPlayer) {
-    boolean creative = pPlayer != null && pPlayer.isCreative();
+    boolean drop = pPlayer == null || !pPlayer.isCreative() && pState.canHarvestBlock(pLevel, pPos, pPlayer);
     if (pState.getValue(PART) == StateProperties.Part.BOTTOM) {
+      pLevel.destroyBlock(pPos, drop);
       pLevel.destroyBlock(pPos.above(), false);
       pLevel.destroyBlock(pPos.above().above(), false);
     } else if (pState.getValue(PART) == StateProperties.Part.MIDDLE) {
-      pLevel.destroyBlock(pPos.below(), !creative);
+      pLevel.destroyBlock(pPos.below(), drop);
       pLevel.destroyBlock(pPos.above(), false);
     } else {
+      pLevel.destroyBlock(pPos.below().below(), drop);
       pLevel.destroyBlock(pPos.below(), false);
-      pLevel.destroyBlock(pPos.below().below(), !creative);
     }
   }
 
