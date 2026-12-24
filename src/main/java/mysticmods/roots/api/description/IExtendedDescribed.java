@@ -21,7 +21,9 @@ public interface IExtendedDescribed extends ITooltipDescribed {
         result.add(Component.translatable(getOrCreateTooltipExtendedDescriptionId() + "_" + i, (Object[]) getOrCreateDescriptionComponents()));
         result.add(Component.empty());
       }
-      result.removeLast();
+      if (!result.isEmpty()) {
+        result.removeLast();
+      }
     }
     return result;
   }
