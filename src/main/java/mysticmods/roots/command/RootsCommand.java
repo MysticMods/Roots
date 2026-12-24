@@ -317,6 +317,19 @@ public class RootsCommand {
         }
         level.setBlock(pos.below(), Blocks.CHEST.defaultBlockState(), 3);
 
+        // Iterate over world conditions and create them using /place
+        List<Holder<ICondition>> conditions = recipe.value().getConditions();
+        for (int i = 0; i < conditions.size(); i++) {
+          Holder<ICondition> condition = conditions.get(i);
+          if (condition.value() instanceof ILevelCondition levelCondition) {
+            if (!levelCondition.place(level, pos.relative(Direction.NORTH, i + 1))) {
+              c.getSource()
+                  .sendFailure(Component.translatable("roots.commands.pyre.failed_condition", ICondition.getName(condition)));
+              return 1;
+            }
+          }
+        }
+
         // Place a chest below the pyre
         InvWrapper chest = new InvWrapper((ChestBlockEntity) level.getBlockEntity(pos.below()));
         PyreBlockEntity pyre = (PyreBlockEntity) level.getBlockEntity(pos);
@@ -336,18 +349,6 @@ public class RootsCommand {
         // Give the player a flint and steel
         ItemHandlerHelper.insertItemStacked(playerInv, new ItemStack(Items.FLINT_AND_STEEL), false);
 
-        // Iterate over world conditions and create them using /place
-        List<Holder<ICondition>> conditions = recipe.value().getConditions();
-        for (int i = 0; i < conditions.size(); i++) {
-          Holder<ICondition> condition = conditions.get(i);
-          if (condition.value() instanceof ILevelCondition levelCondition) {
-            if (!levelCondition.place(level, pos.relative(Direction.NORTH, i + 1))) {
-              c.getSource()
-                  .sendFailure(Component.translatable("roots.commands.pyre.failed_condition", ICondition.getName(condition)));
-              return 1;
-            }
-          }
-        }
         return 1;
       })));
     }
@@ -395,21 +396,6 @@ public class RootsCommand {
         // Place a chest below the pyre
         InvWrapper chest = new InvWrapper((ChestBlockEntity) level.getBlockEntity(pos.below()));
         PyreBlockEntity pyre = (PyreBlockEntity) level.getBlockEntity(pos);
-        // Fill the pyre with the ritual recipe
-
-        for (Ingredient ingredient : recipe.value().getIngredients()) {
-          pyre.getInventory().insert(ingredient.getItems()[0].copy());
-          ItemStack stack = ingredient.getItems()[0].copy();
-          stack.setCount(stack.getMaxStackSize());
-          for (int i = 0; i < 5; i++) {
-            // Fill the chest with ingredients
-            ItemHandlerHelper.insertItemStacked(chest, stack.copy(), false);
-          }
-        }
-
-        PlayerMainInvWrapper playerInv = new PlayerMainInvWrapper(c.getSource().getPlayer().getInventory());
-        // Give the player a flint and steel
-        ItemHandlerHelper.insertItemStacked(playerInv, new ItemStack(Items.FLINT_AND_STEEL), false);
 
         // Iterate over world conditions and create them using /place
         List<Holder<ICondition>> conditions = recipe.value().getConditions();
@@ -423,6 +409,21 @@ public class RootsCommand {
             }
           }
         }
+
+        // Fill the pyre with the ritual recipe
+        for (Ingredient ingredient : recipe.value().getIngredients()) {
+          pyre.getInventory().insert(ingredient.getItems()[0].copy());
+          ItemStack stack = ingredient.getItems()[0].copy();
+          stack.setCount(stack.getMaxStackSize());
+          for (int i = 0; i < 5; i++) {
+            // Fill the chest with ingredients
+            ItemHandlerHelper.insertItemStacked(chest, stack.copy(), false);
+          }
+        }
+
+        PlayerMainInvWrapper playerInv = new PlayerMainInvWrapper(c.getSource().getPlayer().getInventory());
+        // Give the player a flint and steel
+        ItemHandlerHelper.insertItemStacked(playerInv, new ItemStack(Items.FLINT_AND_STEEL), false);
 
         return 1;
       })));

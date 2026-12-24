@@ -8,6 +8,7 @@ import mysticmods.roots.api.recipe.IRootsRecipe;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
@@ -61,6 +62,16 @@ public class ResolvingRecipeType<V, C extends RecipeInput, T extends Recipe<C> &
     }
     //noinspection unchecked
     return (RecipeHolder<T>) manager.byKey(location).orElse(null);
+  }
+
+  @Nullable
+  public RecipeHolder<T> getRandomRecipe (Level level, RandomSource random) {
+    List<RecipeHolder<T>> recipes = getRecipes(level);
+    if (recipes.isEmpty()) {
+      return null;
+    }
+
+    return recipes.get(random.nextInt(recipes.size()));
   }
 
   @Override

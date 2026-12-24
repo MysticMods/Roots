@@ -215,6 +215,10 @@ public class PedestalBlockEntity extends UseDelegatedBlockEntity implements Inve
     return inventory.getStackInSlot(0);
   }
 
+  public void setHeldItem (ItemStack newItem) {
+    inventory.setStackInSlot(0, newItem);
+  }
+
   // TODO: Remove this
   @Nullable
   public BlockState getHeldBlockState() {
