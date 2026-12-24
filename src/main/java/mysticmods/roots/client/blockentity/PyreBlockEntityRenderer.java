@@ -79,7 +79,7 @@ public class PyreBlockEntityRenderer extends BoundedBlockEntityRenderer<PyreBloc
 
     ItemStack inSlot;
     RecipeHolder<PyreRecipe> recipe = pBlockEntity.getCachedRecipe();
-    if (pBlockEntity.getCurrentRitual() == ModRituals.CRAFTING.get()) {
+    if (pBlockEntity.getCurrentRitual() != null && pBlockEntity.getCurrentRitual().is(ModRituals.CRAFTING)) {
       if (recipe == null) {
         recipe = pBlockEntity.getLastRecipe();
       }
