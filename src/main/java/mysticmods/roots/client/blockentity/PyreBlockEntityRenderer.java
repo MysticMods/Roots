@@ -91,7 +91,7 @@ public class PyreBlockEntityRenderer extends BoundedBlockEntityRenderer<PyreBloc
     } else if (pBlockEntity.getCurrentRitual() == null) {
       if (recipe == null) {
         inSlot = ItemStack.EMPTY;
-      } else if (recipe.value().getRitual() == null) {
+      } else if (recipe.value().getRitual().is(ModRituals.CRAFTING)) {
         inSlot = recipe.value().getResultItem(Minecraft.getInstance().getConnection().registryAccess());
       } else {
         inSlot = recipe.value().getRitual().getRitualIcon();

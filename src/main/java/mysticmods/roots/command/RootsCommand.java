@@ -23,10 +23,7 @@ import mysticmods.roots.api.spell.Spell;
 import mysticmods.roots.block.GroveStoneBlock;
 import mysticmods.roots.block.PyreBlock;
 import mysticmods.roots.blockentity.PyreBlockEntity;
-import mysticmods.roots.init.ModAttachments;
-import mysticmods.roots.init.ModBlocks;
-import mysticmods.roots.init.ModItems;
-import mysticmods.roots.init.ResolvedRecipes;
+import mysticmods.roots.init.*;
 import mysticmods.roots.network.client.ClientboundNotifyKeybind;
 import mysticmods.roots.network.client.ClientboundReputationAlertPacket;
 import mysticmods.roots.network.client.ClientboundReputationMessagePacket;
@@ -102,7 +99,7 @@ public class RootsCommand {
     if (craftingRecipeIds == null) {
       ServerLevel level = ServerLifecycleHooks.getCurrentServer().overworld();
       craftingRecipeIds = ResolvedRecipes.PYRE.getRecipes(level).stream()
-          .filter(o -> o.value().getRitual() == null).map(RecipeHolder::id)
+          .filter(o -> o.value().getRitual() == ModRituals.CRAFTING.value()).map(RecipeHolder::id)
           .collect(Collectors.toList());
     }
 

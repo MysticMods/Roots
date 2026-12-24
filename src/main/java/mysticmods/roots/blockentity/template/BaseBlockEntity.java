@@ -18,6 +18,7 @@ import java.util.function.Consumer;
 
 public abstract class BaseBlockEntity extends BlockEntity {
   private boolean syncRequested = false;
+  private boolean validateRequested = false;
 
   public BaseBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState blockState) {
     super(type, pos, blockState);
@@ -33,8 +34,12 @@ public abstract class BaseBlockEntity extends BlockEntity {
     if (!pLevel.isClientSide() && pBlockEntity instanceof ServerTickBlockEntity serverBlockEntity) {
       serverBlockEntity.serverTick((ServerLevel) pLevel, pPos, pState);
     }
-    if (!pLevel.isClientSide() && pBlockEntity instanceof BaseBlockEntity base) {
-      base.maybeDoThisTickUpdate();
+    if (pBlockEntity instanceof BaseBlockEntity base) {
+      base.maybeDoValidateThisTick();
+
+      if (!pLevel.isClientSide()) {
+        base.maybeDoThisTickUpdate();
+      }
     }
   }
 
@@ -42,6 +47,13 @@ public abstract class BaseBlockEntity extends BlockEntity {
     if (syncRequested) {
       transmitUpdatePacket();
       syncRequested = false;
+    }
+  }
+
+  protected void maybeDoValidateThisTick () {
+    if (validateRequested) {
+      revalidateRecipe();
+      validateRequested = false;
     }
   }
 
@@ -101,6 +113,10 @@ public abstract class BaseBlockEntity extends BlockEntity {
     BlockPos pos = getBlockPos();
     ((ServerLevel) level).getServer().getPlayerList()
         .broadcast(null, pos.getX(), pos.getY(), pos.getZ(), 64, level.dimension(), packet);
+  }
+
+  public void requestValidateThisTick () {
+    validateRequested = true;
   }
 
   public void requestUpdateThisTick() {

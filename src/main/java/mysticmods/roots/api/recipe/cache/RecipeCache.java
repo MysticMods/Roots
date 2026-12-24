@@ -103,6 +103,10 @@ public class RecipeCache<V, R extends RecipeInput, T extends Recipe<R> & IRootsR
     if (this.cachedId != null) {
       this.holder = resolver.getRecipe(level, this.cachedId);
 
+      if (this.holder != null) {
+        this.cachedId = null;
+      }
+
       return this.holder != null;
     }
 

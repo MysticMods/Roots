@@ -110,7 +110,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
       //noinspection DataFlowIssue
       if (PyreBlockEntity.this.hasLevel() && !PyreBlockEntity.this.getLevel().isClientSide()) {
         PyreBlockEntity.this.getLevel().invalidateCapabilities(PyreBlockEntity.this.getBlockPos());
-        PyreBlockEntity.this.revalidateRecipe();
+        PyreBlockEntity.this.requestValidateThisTick();
         PyreBlockEntity.this.requestUpdateThisTick();
       }
     }
@@ -549,7 +549,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
   @Override
   public void onLoad() {
     super.onLoad();
-    this.revalidateRecipe();
+    this.requestValidateThisTick();
   }
 
   public void stopRitual (EnumSet<PyreFlags> flags) {
@@ -596,10 +596,12 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
       newState = newState.setValue(PyreBlock.LIT, false);
     }
 
-    setChanged();
+    if (!flags.contains(PyreFlags.PYRE_BROKEN)) {
+      setChanged();
 
-    if (state != newState) {
-      level.setBlock(getBlockPos(), newState, 3);
+      if (state != newState) {
+        level.setBlock(getBlockPos(), newState, 3);
+      }
     }
   }
 
@@ -665,6 +667,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
     }
 
     if (tryRefill(pLevel, getBlockPos().below())) {
+      // TODO: This might conflict with ::634
       revalidateRecipe();
       changed = true;
     }
@@ -707,6 +710,12 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
       setChanged();
       requestUpdateThisTick();
     }
+  }
+
+  @Override
+  public CompoundTag getUpdateTag(HolderLookup.Provider lookup) {
+    var result = super.getUpdateTag(lookup);
+    return result;
   }
 
   @Override

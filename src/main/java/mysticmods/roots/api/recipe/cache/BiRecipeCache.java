@@ -34,7 +34,7 @@ public class BiRecipeCache<V, R extends RecipeInput, T extends Recipe<R> & IRoot
       return false;
     }
 
-    if (lastValidated == level.getGameTime()) {
+    if (lastValidated == level.getGameTime() && !level.isClientSide()) {
       return false;
     }
 
