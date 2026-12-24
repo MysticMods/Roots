@@ -161,7 +161,7 @@ public class TooltipUtil {
             continue;
           }
           Component name = modifierGroup.size() == 1 ? first.getName() : first.getGroupName(modifierGroup.size());
-          result.add(Component.translatable("roots.tooltip.modifier.modifier_description", name, TooltipUtil.describeModifier(context, result, first, flag)));
+          result.addAll(applyModifierDesc(name, TooltipUtil.describeModifier(context, result, first, flag)));
           result.add(CommonComponents.EMPTY);
           TooltipUtil.baseModifierCostTooltip(context, result, modifierGroup, flag);
         }
@@ -185,6 +185,18 @@ public class TooltipUtil {
         }
       }
     }
+  }
+
+  private static List<Component> applyModifierDesc (Component name, List<Component> modifierComponents) {
+    List<Component> result = new ArrayList<>();
+    for (int i = 0; i < modifierComponents.size(); i++) {
+      if (i == 0) {
+        result.add(Component.translatable("roots.tooltip.modifier.modifier_description", name, modifierComponents.get(i)));
+      } else {
+        result.add(modifierComponents.get(i));
+      }
+    }
+    return result;
   }
 
   public static void spellInstanceCostModeModifiersTooltip(Item.TooltipContext context, List<Component> result, ISpellInstance spell, TooltipFlag flag) {
@@ -353,7 +365,7 @@ public class TooltipUtil {
             continue;
           }
           Component name = modifierGroup.size() == 1 ? first.getName() : first.getGroupName(modifierGroup.size());
-          result.add(Component.translatable("roots.tooltip.modifier.modifier_description", name, TooltipUtil.describeModifier(context, result, first, flag)));
+          result.addAll(applyModifierDesc(name, TooltipUtil.describeModifier(context, result, first, flag)));
           result.add(CommonComponents.EMPTY);
 /*          TooltipUtil.baseModifierCostTooltip(context, result, modifierGroup, flag);*/
         }
