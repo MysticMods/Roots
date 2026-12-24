@@ -458,6 +458,7 @@ public class PyreBlockEntity extends UseDelegatedBlockEntity implements ClientTi
     } else {
       boundPosition = BlockPos.ZERO;
     }
+    revalidateRecipe();
   }
 
   @Override

@@ -31,6 +31,7 @@ import mysticmods.roots.blockentity.PyreBlockEntity;
 import mysticmods.roots.client.BoundKeys;
 import mysticmods.roots.client.RenderUtil;
 import mysticmods.roots.config.ConfigManager;
+import mysticmods.roots.init.ModRituals;
 import mysticmods.roots.item.GramaryItem;
 import mysticmods.roots.recipe.grove.GroveRecipe;
 import mysticmods.roots.recipe.mortar.MortarRecipe;
@@ -299,6 +300,8 @@ public class HudOverlay {
       Ritual lastRitual = lastRecipe != null ? lastRecipe.getRitual() : null;
       Ritual nextRitual = cachedRecipe != null ? cachedRecipe.getRitual() : null;
 
+      boolean isCrafting = nextRitual != null && nextRitual.is(ModRituals.CRAFTING);
+
       ItemStack output = ItemStack.EMPTY;
       Component comp1 = CommonComponents.EMPTY;
       Component comp2 = CommonComponents.EMPTY;
@@ -306,22 +309,22 @@ public class HudOverlay {
       List<VariableOutput> outputs = Collections.emptyList();
 
       if (cachedRecipe != null && activeRitual == null) {
-        output = nextRitual != null ? nextRitual.getRitualIcon() : cachedRecipe.getResultItem(mc.level.registryAccess());
+        output = isCrafting ? cachedRecipe.getResultItem(mc.level.registryAccess()) : nextRitual.getRitualIcon();
         comp1 = Component.translatable("roots.hud.pyre.begin1");
-        comp2 = Component.translatable(nextRitual != null ? "roots.hud.pyre.begin2" : "roots.hud.pyre.begin3", nextRitual != null ? nextRitual.getName() : output.getHoverName());
+        comp2 = Component.translatable(isCrafting ? "roots.hud.pyre.begin3" : "roots.hud.pyre.begin2", isCrafting ? output.getHoverName() : nextRitual.getName());
         outputs = cachedRecipe.getVaryingOutputs();
       } else if (cachedRecipe != null && cachedRecipe == lastRecipe) {
-        output = nextRitual != null ? nextRitual.getRitualIcon() : cachedRecipe.getResultItem(mc.level.registryAccess());
+        output = isCrafting ? cachedRecipe.getResultItem(mc.level.registryAccess()) : nextRitual.getRitualIcon();
         outputs = cachedRecipe.getVaryingOutputs();
         if (active) {
-          comp1 = nextRitual != null ? nextRitual.getName() : output.getHoverName();
+          comp1 = isCrafting ? output.getHoverName() : nextRitual.getName();
           comp2 = Component.translatable("roots.hud.pyre.auto1");
         } else {
           comp1 = Component.translatable("roots.hud.pyre.begin1");
-          comp2 = Component.translatable(nextRitual != null ? "roots.hud.pyre.begin2" : "roots.hud.pyre.begin3", nextRitual != null ? nextRitual.getName() : output.getHoverName());
+          comp2 = Component.translatable(isCrafting ? "roots.hud.pyre.begin3" : "roots.hud.pyre.begin2", isCrafting ? output.getHoverName() : nextRitual.getName());
         }
       } else if (lastRecipe != null && empty) {
-        output = lastRitual != null ? lastRitual.getRitualIcon() : lastRecipe.getResultItem(mc.level.registryAccess());
+        output = lastRitual.is(ModRituals.CRAFTING) ? lastRecipe.getResultItem(mc.level.registryAccess()) : lastRitual.getRitualIcon();
         outputs = lastRecipe.getVaryingOutputs();
         comp1 = Component.translatable("roots.hud.pyre.restart1");
         comp2 = Component.translatable("roots.hud.pyre.restart2");
