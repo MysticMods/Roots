@@ -131,3 +131,43 @@
 - Foraging is now an attribute rather than a property of knives
 - The outputs of foraging is now properly displayed in JEI
 - Decorative variants of reinforced pyres now exist
+
+## 4.0.0.33-alpha
+
+- Fix crash
+
+## 4.0.0.34-alpha
+
+- Invisible block states (such as heads) now use items when displaying in JEI
+- Breaking blocks should now properly spawn their inventories & stored items
+- Team alignment is now correct for hostility checks
+- Protection ritual is no longer inverted
+- Stopping rituals should now be more reliable
+- Grove stones no longer search as widely for consumers
+- Grove stones no longer load unloaded blocks
+- Ritual caches should update less frequently
+- Frost lands now converts magma to basalt
+- Saturation no longer applies food items twice
+- Desaturate is no longer off-by-one and should be more reliable in what it consumes
+- Geas no longer leaks memory
+- Disarmed players always drop their items instead of them having a chance to be deleted
+- Summon Creatures recipes properly end if unlocks fail
+- Purity no longer tries to remove the same effect multiple times
+- Light drifters can now only be steered by the originating player
+- The mortar's uses parameter should is no longer artificially increased, but is now reset when finishing recipes
+- Butcher trades have been corrected
+- Grove entity power should be improved
+- Spell bounding boxes should be properly sized
+- Several off-by-one errors have been fixed
+- The server should no longer crash when trying to deal with invalid set staff packets
+- Void and out-of-world and /kill damage is no longer bypassed by petal shell
+- Golden knives, etc, have been restored
+- Furnace amplifiers are now correctly tagged as requiring pickaxes
+- Pyres now correctly display their output when created by a command
+- Mortars now correctly synchronize their recipes
+- Extended tooltips should no longer cause crashes
+- Modifier descriptions should be correctly added to the tooltip
+- Fungal transmuters no longer spam the chat when recipes are complete
+- Low herb alerts are now displayed on ticks
+- Grove stones and pillars now correctly drop in creative mode
+
