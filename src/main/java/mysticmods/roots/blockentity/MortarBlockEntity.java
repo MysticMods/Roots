@@ -64,7 +64,7 @@ public class MortarBlockEntity extends UseDelegatedBlockEntity implements Server
       if (MortarBlockEntity.this.hasLevel() && !MortarBlockEntity.this.getLevel().isClientSide()) {
         MortarBlockEntity.this.uses = 0;
         MortarBlockEntity.this.getLevel().invalidateCapabilities(MortarBlockEntity.this.getBlockPos());
-        MortarBlockEntity.this.revalidateRecipe();
+        MortarBlockEntity.this.requestValidateThisTick();
         MortarBlockEntity.this.requestUpdateThisTick();
       }
     }
@@ -153,6 +153,7 @@ public class MortarBlockEntity extends UseDelegatedBlockEntity implements Server
     if (pTag.contains("MortarInventory", Tag.TAG_COMPOUND)) {
       inventory.deserializeNBT(provider, pTag.getCompound("MortarInventory"));
     }
+    revalidateRecipe();
   }
 
   @Override

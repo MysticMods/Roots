@@ -410,6 +410,7 @@ public class FungalTransmuterBlockEntity extends UseDelegatedBlockEntity impleme
     } else {
       this.ticksWithoutPower = 0;
     }
+    revalidateRecipe();
   }
 
   @Override
