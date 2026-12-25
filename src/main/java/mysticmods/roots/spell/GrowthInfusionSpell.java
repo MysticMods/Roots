@@ -29,6 +29,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.BoneMealItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -169,8 +170,9 @@ public class GrowthInfusionSpell extends TwoRadiusSpell {
       if (instance.has(ModModifiers.GROWTH_INFUSION_FERTILIZER)) {
         if (GrowthUtil.applyBoneMeal(boneMealCount, pLevel, pos, pPlayer)) {
           tryMoisturizeGround(pLevel, costs, instance, pos);
-          // TODO: Visual
+          // TODO: Improve visual
 
+          pLevel.levelEvent(1505, pos, 15);
           costs.charge(ModModifiers.GROWTH_INFUSION_FERTILIZER);
           costs.operations(1);
         } else {
