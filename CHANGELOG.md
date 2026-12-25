@@ -171,3 +171,4 @@
 - Low herb alerts are now displayed on ticks
 - Grove stones and pillars now correctly drop in creative mode
 
+## 4.0.0.35-alpha
