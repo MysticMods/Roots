@@ -990,7 +990,7 @@ public final class RootsLangProvider extends LanguageProvider {
       add(formatter.key(), formatter.translation());
     }
 
-    add(Symmetry.RADIAL_NOT_MATCHING.getTranslationKey() + ".description", "Requires a non-matching block positioned radially around the grove stone.");
+    add(Symmetry.RADIAL_NOT_MATCHING.getTranslationKey() + ".description", "Requires a different (neither the same block nor in the same tag as the original block) block radially positioned around the grove stone.");
     add(Symmetry.RADIAL_SAME_BLOCK_OR_TAG.getTranslationKey() + ".description", "Requires a matching block or a block from the same tag positioned radially around the grove stone.");
     add(Symmetry.RADIAL_SAME_BLOCK.getTranslationKey() + ".description", "Requires an identical block positioned radially around the grove stone.");
     add(Symmetry.RADIAL_DIFFERENT_SAME_TAG.getTranslationKey() + ".description", "Requires a different block from the same tag positioned radially around the grove stone.");

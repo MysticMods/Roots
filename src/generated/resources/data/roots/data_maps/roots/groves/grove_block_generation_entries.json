@@ -76,7 +76,7 @@
     "roots:twilight": [
       {
         "max_count": 1,
-        "symmetry": "radial_not_matching",
+        "symmetry": "radial_different_same_tag",
         "tag": "roots:grove_generators/twilight"
       }
     ],

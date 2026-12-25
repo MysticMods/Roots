@@ -4,6 +4,20 @@
     "minecraft:dragon_head",
     "minecraft:piglin_head",
     "minecraft:player_head",
-    "minecraft:zombie_head"
+    "minecraft:zombie_head",
+    "roots:drowned_head",
+    "roots:enderman_head",
+    "roots:husk_head",
+    "roots:illusioner_head",
+    "roots:iron_golem_head",
+    "roots:piglin_brute_head",
+    "roots:pillager_head",
+    "roots:villager_head",
+    "roots:wandering_trader_head",
+    "roots:witch_head",
+    "roots:zombie_villager_head",
+    "roots:zombified_piglin_head",
+    "roots:bogged_skull",
+    "roots:stray_skull"
   ]
 }

@@ -607,7 +607,7 @@ public final class RootsDataMapProvider extends DataMapProvider {
         new BlockGenerationInfo(RootsTags.Blocks.ANIMATE_GROVE_EGG_GENERATORS, 3, Symmetry.NONE)
     ), false);
     builder25.add(ModGroves.TWILIGHT, List.of(
-        new BlockGenerationInfo(RootsTags.Blocks.TWILIGHT_GROVE_GENERATORS, 1, Symmetry.RADIAL_NOT_MATCHING)
+        new BlockGenerationInfo(RootsTags.Blocks.TWILIGHT_GROVE_GENERATORS, 1, Symmetry.RADIAL_DIFFERENT_SAME_TAG)
     ), false);
 
     builder25.add(RootsTags.Groves.ANY_POWERABLE, List.of(
