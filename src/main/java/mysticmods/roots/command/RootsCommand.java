@@ -368,7 +368,7 @@ public class RootsCommand {
         if (recipe == null) {
           c.getSource()
               .sendFailure(Component.translatable("roots.commands.ritual.recipe_not_found", ritual.getKey()
-                  .location()));
+                  .location().toString()));
           return 1;
         }
 
