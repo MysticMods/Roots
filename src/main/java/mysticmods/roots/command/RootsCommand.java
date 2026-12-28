@@ -595,7 +595,7 @@ public class RootsCommand {
         PacketDistributor.sendToPlayer(player, new ClientboundReputationMessagePacket(grove.value(), diff, storage.getProgress(grove)));
         c.getSource()
             .sendSuccess(() -> Component.translatable("roots.commands.reputation.set", player.getDisplayName(), grove.value()
-                .getStyledName(), storage.getRank(grove.value()), amount), false);
+                .getStyledName(), storage.getRank(grove.value()).getName(), amount), false);
         return 1;
       }))))));
     }
