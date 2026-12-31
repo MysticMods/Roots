@@ -202,14 +202,14 @@ public class MortarBlockEntity extends UseDelegatedBlockEntity implements Server
               .checkConditions(level, player, PyreBlockEntity.getPyreBoundingBox(), pos);
           if (conditionResult.anyFailed()) {
             conditionResult.report(player);
-            return InteractionResult.FAIL;
+            return InteractionResult.SUCCESS_NO_ITEM_USED;
           }
           UnlockResult failedUnlocks = cachedRecipe.value().checkUnlocks(level, (ServerPlayer) player);
           if (failedUnlocks.anyFailed() && !cachedRecipe.value().hasOutput(level.registryAccess())) {
             RootsAPI.LOG.info("Grants failed and recipe has no output");
             failedUnlocks.failedUnlocks().forEach(o -> RootsAPI.LOG.info("Failed grant {}", o));
             failedUnlocks.report();
-            return InteractionResult.FAIL;
+            return InteractionResult.SUCCESS_NO_ITEM_USED;
           }
 
           uses++;
