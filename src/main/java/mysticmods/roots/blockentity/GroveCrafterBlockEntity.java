@@ -165,12 +165,12 @@ public class GroveCrafterBlockEntity extends UseDelegatedBlockEntity implements 
         .checkConditions(level, player, PyreBlockEntity.getPyreBoundingBox(), pos);
     if (conditionResult.anyFailed()) {
       conditionResult.report(player);
-      return InteractionResult.FAIL;
+      return InteractionResult.SUCCESS_NO_ITEM_USED;
     }
     UnlockResult failedGrants = cachedRecipe.value().checkUnlocks(level, (ServerPlayer) player);
     if (failedGrants.anyFailed() && !cachedRecipe.value().hasOutput(level.registryAccess())) {
       failedGrants.report();
-      return InteractionResult.FAIL;
+      return InteractionResult.SUCCESS_NO_ITEM_USED;
     }
     lastPlayer = player;
     lastUuid = null;

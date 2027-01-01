@@ -41,9 +41,9 @@ public interface IUseDelegatedBlock {
     return switch (result) {
       case CONSUME -> ItemInteractionResult.CONSUME;
       case SUCCESS -> ItemInteractionResult.SUCCESS;
-      case CONSUME_PARTIAL -> ItemInteractionResult.CONSUME_PARTIAL;
+      case CONSUME_PARTIAL, SUCCESS_NO_ITEM_USED -> ItemInteractionResult.CONSUME_PARTIAL;
       case FAIL -> ItemInteractionResult.FAIL;
-      default -> ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+      case PASS -> ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     };
   }
 }
